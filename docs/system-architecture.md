@@ -118,6 +118,8 @@
 | `PUT`·`DELETE /estate/member/kakao/link`, `PUT /enabled`, `POST /test` | 같음 | `member.estate_kakao` + 카카오 API | 연결 · 해제 · 켜고 끄기 · 시험 발송 |
 | `GET`·`DELETE /estate/member/recent`, `POST /estate/member/recent/{aptSeq}` | 같음 | `member.estate_recent` | 최근 본 단지 |
 | `GET /estate/member/notes`, `GET`·`PUT`·`DELETE /estate/member/notes/{aptSeq}` | 같음 | `member.estate_note` | 단지 메모 |
+| `GET /estate/member/reviews`, `GET`·`PUT`·`DELETE /estate/member/reviews/{aptSeq}` | 같음 | `member.estate_review` | 임장 체크리스트(`VisitReview.js`·`ComplexCompare.js`) |
+| `POST`·`GET /estate/member/reviews/{aptSeq}/files`, `GET`·`DELETE .../files/{fileId}` | 같음 | `member.estate_review_file`(바이너리) | 임장 사진·동영상(`VisitReview.js`) |
 
 **공개 API(`sj-lab-openapi`, 게이트웨이 `/open-api/**`)**: 지도·시설물 데이터를 외부에서 쓸 수 있게 여는 서비스다. `GET /open-api/catalog` 가 공개 API 목록(경로·파라미터·예시)을 내려주고, 활용 페이지는 그 JSON으로 화면을 그린다. `GET /open-api/v1/...` 는 카탈로그에 **정의된 경로·파라미터만** mapservice-rest 로 올려보내고 응답을 그대로 전달한다 (정의 밖은 404·400). **DB를 직접 읽지 않는다** — 같은 SQL이 두 저장소에 생기면 뷰가 바뀔 때 한쪽만 고쳐지기 때문이다.
 - 공개 범위는 `src/main/resources/catalog/api-catalog.json` 한 파일이 정한다(현재 12개, 모두 GET). 공공데이터 6종 · 시설물 목록/상세/아이콘 · 행정구역 3단계. **내업 쓰기·사진·첨부 중계는 열지 않는다.**
@@ -281,6 +283,40 @@
       간격으로 훑고, 조건이 "연결한 사람 × 목표가를 정한 단지 × 아직 안 알린 도달" 이라 평소에는
       행이 0개다. **보내기 전에 DB 에 먼저 적고 보낸다** — 순서를 바꾸면 서버가 여러 대일 때
       같은 알림이 두 번 간다(카카오톡은 취소할 수 없다).
+  - **임장 체크리스트가 있다**(2026-12-01, `member.estate_review`). 단지를 직접 보고 매긴
+    **교통·학군·소음·관리 점수(1~5) + 다녀온 날 + 한 줄평**이다. 메모는 자유 글이라 **단지끼리
+    비교가 안 되는데**, 점수를 붙이면 이미 있는 비교 창(`ComplexCompare.js`)에서 가격 옆에
+    그대로 선다 — **공공데이터(객관) 옆에 내가 가 보고 매긴 것(주관)** 이 서는 것이 목적이다.
+    - **항목을 JSON 한 칸이 아니라 컬럼으로 둔다.** 이 표의 존재 이유가 비교라서, JSON 이면
+      정렬·평균·견주기가 안 된다. 항목을 늘리면 `MemberService.reviewTableReady()` 가 세는
+      컬럼 개수도 **함께** 고칠 것(일부만 있는 상태로 질의하면 목록 전체가 오류다).
+    - **안 매긴 항목은 null 이다(0 이 아니다).** 0 이면 "최악" 과 "안 봤음" 이 같은 값이 되어
+      평균이 깎인다. 평균은 **DB 가 낸다** — 화면 두 곳이 같은 식을 따로 쓰면 언젠가 어긋난다.
+    - **표가 없으면 그 기능만 꺼진다** — `GET /member/status` 가 `review_ready:false` 로 답하고
+      화면이 그 영역을 숨긴다. 스크립트는 `db/estate/estate_member_review.sql`
+      (**2026-12-01 실행 완료**).
+    - **비교 창은 `document.body` 로 내보낸다**(`createPortal`). 왼쪽 패널이 접고 펴는 데 쓰는
+      `transform` 이 **그 안의 `position: fixed` 를 가두는 기준**이 되어, 창이 폭 380px 패널 안에
+      갇혀 단지 셋째 칸이 잘렸다(2026-12-01 실제 발생). 패널의 transform 은 없앨 수 없다.
+    - 비교 창은 단지마다 따로 묻지 않고 **`GET /reviews` 한 번**으로 받아 단지 키로 찾아 쓴다.
+    - **사진·동영상을 붙인다**(2026-12-01, `member.estate_review_file`). 점수와 한 줄평만으로는
+      나중에 기억이 안 난다. **DB 에 바이너리로 담는다** — 같은 방식이 이미 있고
+      (`map.facility_office_work_photo`), 이 양에 파일 서버를 새로 들이는 것은 과하다.
+      - **사진 10MB · 동영상 30MB**, 단지당 사진 10장 · 동영상 2개. 서비스 상한과
+        `application.yml` 의 `spring.servlet.multipart.*` 를 **함께** 고칠 것(톰캣이 먼저
+        거절하면 화면이 이유를 알릴 수 없다).
+      - **확장자·Content-Type 을 믿지 않고 파일 앞부분(시그니처)으로 가린다**(JPG·PNG·WebP /
+        MP4·WebM). 내려줄 때는 **`username` 까지 조건에 넣는다** — 번호만으로 내려주면 번호를
+        바꿔 가며 남의 사진을 받아 갈 수 있다.
+      - **주소에 토큰을 싣지 않는다.** 화면이 `fetch` 로 받아 blob 으로 재생한다(`<img src>` 에는
+        헤더를 붙일 수 없다). 동영상 상한이 작은 것도 이 때문이다 — 통째로 받아 재생한다.
+      - **점수를 다 지워도 첨부가 있으면 행을 남긴다.** 별을 모두 끄면 기록이 사라지는데 그때
+        사진까지 없어지면 안 된다. "지우기" 를 누를 때만 함께 지우고, 몇 개가 사라지는지 먼저 묻는다.
+    - **화면은 단추 밑 쪽지가 아니라 화면 가운데 모달이다**(2026-12-01 사용자 지적: "너무 왼쪽에
+      몰려 있어" · "사진이 아직도 작다"). 쪽지는 **패널 폭 420px 에 갇혀** 사진을 키울 자리가
+      없었다. 모달(720px)로 내보내니 사진이 78×58 → **221×165** 가 됐다.
+      `document.body` 로 내보내고(패널 `transform` 함정), 큰 창(사진 전체 보기)은 **헤더(1000)
+      보다 위(1100)** 에 둔다 — 닫기 단추가 헤더에 가렸다.
   - **"새 거래" 알림은 저장하지 않고 그때그때 센다** — 관심 단지마다 "담은(또는 마지막으로 열어 본)
     시점의 최근 계약일"을 적어 두고 그보다 뒤의 거래를 센다. 단지마다 따로 묻지 않고
     `left join lateral` 로 한 질의에 가져오며, **2026-11-17 의 `(sgg_cd, apt_seq)` 인덱스가 전제다**
