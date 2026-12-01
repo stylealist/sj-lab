@@ -550,7 +550,8 @@
       <button type="button" class="vchip" role="tab" data-ver="4.37" aria-controls="pane-v4.37" title="지도에서 CCTV를 누르면 그 자리에서 실시간 도로 영상이 재생된다 — 지도 서비스와 같은 재생 프로그램을 복사해 쓰고 처음 누를 때만 내려받아 본 화면 크기는 그대로 · https 전환·연결 끊기·주소 만료까지 막아 둠"><span class="pv">v4.37</span><span class="pt">CCTV 영상</span></button>
       <button type="button" class="vchip" role="tab" data-ver="4.38" aria-controls="pane-v4.38" title="주변시설 정보 창을 머리말로 끌어 옮기고, CCTV 창은 기본 400px에 모서리로 300~900px 조절 · 옮긴 뒤에도 아이콘을 따라가고, 자리를 다시 계산하는 규칙이 사용자가 놓아 둔 자리를 덮어쓰던 세 가지를 고침"><span class="pv">v4.38</span><span class="pt">끌어 옮기기 · 크기</span></button>
       <button type="button" class="vchip" role="tab" data-ver="4.39" aria-controls="pane-v4.39" title="단지를 가 보고 느낀 점을 교통·학군·소음·관리 별점으로 남긴다 — 메모는 자유 글이라 비교가 안 된다 · 이미 있던 비교 창에 가격 옆으로 줄만 더함 · 안 매긴 항목은 빈칸(0 아님) · 비교 창이 패널 안에 갇히던 문제도 함께 고침"><span class="pv">v4.39</span><span class="pt">임장 체크리스트</span></button>
-      <button type="button" class="vchip" role="tab" data-ver="4.40" aria-controls="pane-v4.40" title="임장 기록에 사진·동영상을 붙인다(사진 10MB·동영상 30MB, 파일 앞부분으로 형식 검사, 내려줄 때 계정까지 확인) · 마이페이지를 탭으로 나눔 · 자리를 세 번 옮겨 화면 가운데 모달로, 사진은 78×58에서 221×165로"><span class="pv">v4.40<span class="dot" title="최신" aria-label="최신"></span></span><span class="pt">사진·동영상 · 모달</span></button>
+      <button type="button" class="vchip" role="tab" data-ver="4.40" aria-controls="pane-v4.40" title="임장 기록에 사진·동영상을 붙인다(사진 10MB·동영상 30MB, 파일 앞부분으로 형식 검사, 내려줄 때 계정까지 확인) · 마이페이지를 탭으로 나눔 · 자리를 세 번 옮겨 화면 가운데 모달로, 사진은 78×58에서 221×165로"><span class="pv">v4.40</span><span class="pt">사진·동영상 · 모달</span></button>
+      <button type="button" class="vchip" role="tab" data-ver="4.41" aria-controls="pane-v4.41" title="메모·임장·목표가를 남기면 관심 단지에 함께 담긴다 — “메모만 남긴 단지”라는 어정쩡한 상태를 없앴다 · 막지 않고 담는 쪽을 골랐고, 숨어 있던 목표가 단추도 담기 전에 보이게 했다"><span class="pv">v4.41<span class="dot" title="최신" aria-label="최신"></span></span><span class="pt">적으면 관심에 담기</span></button>
     </div>
   </div>
 </nav>
@@ -11962,6 +11963,84 @@ response = requests.get("https://api.sj-lab.co.kr/open-api/v1/convenience-store"
   </div>
 </section>
 </div>
+<!-- ===================== v4.41 ===================== -->
+<div class="vpane" data-ver="4.41" id="pane-v4.41" hidden>
+<header class="masthead">
+  <div class="wrap">
+    <div class="stamp">
+      <span class="ver">v4.41</span>
+      <span>2026-12-01 ~ 12-02</span>
+      <span>내 단지를 한 곳으로</span>
+    </div>
+    <h1>메모·임장·목표가를 남기면<br>관심 단지에 함께 담깁니다</h1>
+    <p class="plainline">무언가를 적는다는 건 <b>이미 그 단지에 관심이 있다는 뜻</b>입니다</p>
+    <p class="dek">
+      관심에 담지 않고도 메모를 남길 수 있어 <b>“메모만 남긴 단지”</b> 라는 어정쩡한 상태가
+      있었습니다. 적으면 담기도록 바꿔 내 기록이 한 곳으로 모입니다.
+    </p>
+    <dl class="facts">
+      <div><dt>막기</dt><dd class="bad">고르지 않음</dd></div>
+      <div><dt>담기</dt><dd class="ok">적으면 자동</dd></div>
+      <div><dt>단추</dt><dd class="ok">담기 전에도 전부</dd></div>
+      <div><dt>상태</dt><dd class="ok">동작 확인</dd></div>
+    </dl>
+  </div>
+</header>
+
+<section class="band">
+  <div class="wrap">
+    <p class="eyebrow">하나</p>
+    <h2>어정쩡한 상태가 있었습니다</h2>
+    <div class="tbl">
+      <table>
+        <thead><tr><th></th><th>전</th><th>후</th></tr></thead>
+        <tbody>
+          <tr><td>메모만 남긴 단지</td><td class="bad">따로 관리 — 마이페이지에 탭이 하나 더, 지도 표시도 둘을 따로 들고 다님</td><td class="ok">생기지 않음(적으면 담김)</td></tr>
+          <tr><td>목표가 단추</td><td class="bad">관심 단지라야 보임 — <b>그런 기능이 있는 줄도 모르고</b> 지나감</td><td class="ok">담기 전에도 보임</td></tr>
+          <tr><td>담은 사실</td><td>다음에 열었을 때 알게 됨</td><td class="ok">저장하는 순간 별이 켜지고 안내가 뜸</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <ul class="notes">
+      <li><b>막지 않고 담는 쪽을 골랐습니다</b> — “먼저 별부터 누르세요” 로 막으면 걸음만 하나 늘고 얻는 것이 없습니다</li>
+    </ul>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <p class="eyebrow">둘</p>
+    <h2>신경 쓴 것</h2>
+    <div class="flow">
+      <div class="frow"><span class="fk">서버 한 곳</span><span class="fv">화면(단지 상세·마이페이지·지도)이 저마다 담기를 먼저 부르게 하면 <b>한 곳만 빠뜨려도 규칙이 깨집니다</b></span></div>
+      <div class="frow"><span class="fk">이름 채우기</span><span class="fv">메모 저장은 단지 키만 받습니다 — 이름 없이 담으면 목록에 <b>11680-573</b> 이 찍힙니다. 단지 표에서 채웁니다</span></div>
+      <div class="frow"><span class="fk">꽉 찼을 때</span><span class="fv">관심 200개가 찼다고 <b>메모 저장이 실패하면</b> 곤란합니다 — 조용히 넘어갑니다. 하려던 일이 먼저입니다</span></div>
+      <div class="frow"><span class="fk">끄는 동작</span><span class="fv">목표가를 <b>지우려는</b> 동작이 담기로 이어지면 이상합니다 — 그때는 담지 않습니다</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap">
+    <p class="eyebrow">셋</p>
+    <h2>확인</h2>
+    <div class="tbl">
+      <table>
+        <thead><tr><th>관심에 없는 단지에서</th><th>결과</th></tr></thead>
+        <tbody>
+          <tr><td>메모 저장</td><td class="ok">담김 · 별 켜짐 · “메모를 저장하고 관심 단지에 담았습니다”</td></tr>
+          <tr><td>임장 기록 저장 · 사진 올리기</td><td class="ok">담김</td></tr>
+          <tr><td>목표가 정하기</td><td class="ok">담김 · 단추가 <b>🎯 15억</b> 으로 · 별 켜짐</td></tr>
+          <tr><td>담기 전 머리말</td><td class="ok">☆ · 🎯목표가 · ✎메모 · 📋 — 넷 다 보임</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <ul class="notes">
+      <li>콘솔 오류 <b>0건</b>. “메모만 남긴 단지” 탭은 <b>기존 데이터 때문에 남겨 뒀습니다</b> — 새로 생기지는 않습니다</li>
+    </ul>
+  </div>
+</section>
+</div>
 <footer>
   <div class="wrap">
     <p class="k">접속 URL</p>
@@ -11973,7 +12052,7 @@ response = requests.get("https://api.sj-lab.co.kr/open-api/v1/convenience-store"
       <li><em>운영 로그인 페이지</em><span class="url">https://api.sj-lab.co.kr/auth/login.html</span></li>
       <li><em>sj-lab-authserver</em><span class="url">https://github.com/stylealist/sj-lab-authserver</span></li>
       <li><em>API 센터</em><span class="url">https://sj-lab.co.kr/openapi/</span></li>
-      <li><em>기록 원본</em><span class="url">sj-lab/history/history_v1.0.md ~ v1.35.md, v2.0.md ~ v4.40.md</span></li>
+      <li><em>기록 원본</em><span class="url">sj-lab/history/history_v1.0.md ~ v1.35.md, v2.0.md ~ v4.41.md</span></li>
     </ul>
     <p class="colophon">
       총괄 허브 <code>C:\developer\workspace\sj-lab</code> 기준 · 커밋과 push는 사용자가 요청할 때만 수행합니다 ·
