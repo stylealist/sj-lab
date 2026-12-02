@@ -552,7 +552,8 @@
       <button type="button" class="vchip" role="tab" data-ver="4.39" aria-controls="pane-v4.39" title="단지를 가 보고 느낀 점을 교통·학군·소음·관리 별점으로 남긴다 — 메모는 자유 글이라 비교가 안 된다 · 이미 있던 비교 창에 가격 옆으로 줄만 더함 · 안 매긴 항목은 빈칸(0 아님) · 비교 창이 패널 안에 갇히던 문제도 함께 고침"><span class="pv">v4.39</span><span class="pt">임장 체크리스트</span></button>
       <button type="button" class="vchip" role="tab" data-ver="4.40" aria-controls="pane-v4.40" title="임장 기록에 사진·동영상을 붙인다(사진 10MB·동영상 30MB, 파일 앞부분으로 형식 검사, 내려줄 때 계정까지 확인) · 마이페이지를 탭으로 나눔 · 자리를 세 번 옮겨 화면 가운데 모달로, 사진은 78×58에서 221×165로"><span class="pv">v4.40</span><span class="pt">사진·동영상 · 모달</span></button>
       <button type="button" class="vchip" role="tab" data-ver="4.41" aria-controls="pane-v4.41" title="메모·임장·목표가를 남기면 관심 단지에 함께 담긴다 — “메모만 남긴 단지”라는 어정쩡한 상태를 없앴다 · 막지 않고 담는 쪽을 골랐고, 숨어 있던 목표가 단추도 담기 전에 보이게 했다"><span class="pv">v4.41</span><span class="pt">적으면 관심에 담기</span></button>
-      <button type="button" class="vchip" role="tab" data-ver="4.42" aria-controls="pane-v4.42" title="지도 말풍선에 ★점수를 붙이고 조건에 “내 기록” 줄을 더했다 · 내 단지를 안 보이게 만들던 두 군데(서버 상한·화면 declutter)를 고침 · 낮은 배율 예외는 되돌림"><span class="pv">v4.42<span class="dot" title="최신" aria-label="최신"></span></span><span class="pt">지도에 내 단지</span></button>
+      <button type="button" class="vchip" role="tab" data-ver="4.42" aria-controls="pane-v4.42" title="지도 말풍선에 ★점수를 붙이고 조건에 “내 기록” 줄을 더했다 · 내 단지를 안 보이게 만들던 두 군데(서버 상한·화면 declutter)를 고침 · 낮은 배율 예외는 되돌림"><span class="pv">v4.42</span><span class="pt">지도에 내 단지</span></button>
+      <button type="button" class="vchip" role="tab" data-ver="4.43" aria-controls="pane-v4.43" title="임장 체크리스트에 주차 점수를 더하고 사진에 한 줄 설명을 붙인다 · DB 변경은 한 번 · 칸만 더하면 주차에 7점이 들어가고 주차만 매긴 기록이 거부되므로 기존 제약을 다시 건다"><span class="pv">v4.43<span class="dot" title="최신" aria-label="최신"></span></span><span class="pt">주차 · 사진 설명</span></button>
     </div>
   </div>
 </nav>
@@ -12122,6 +12123,88 @@ response = requests.get("https://api.sj-lab.co.kr/open-api/v1/convenience-store"
   </div>
 </section>
 </div>
+<!-- ===================== v4.43 ===================== -->
+<div class="vpane" data-ver="4.43" id="pane-v4.43" hidden>
+<header class="masthead">
+  <div class="wrap">
+    <div class="stamp">
+      <span class="ver">v4.43</span>
+      <span>2026-12-02</span>
+      <span>주차 · 사진 설명</span>
+    </div>
+    <h1>임장에 주차 점수와<br>사진 한 줄 설명</h1>
+    <p class="plainline">임장에서 <b>가장 많이 보는 항목</b>이 빠져 있었습니다</p>
+    <p class="dek">
+      교통·학군·소음·관리 넷뿐이던 체크리스트에 <b>주차</b>를 더하고, 사진에는
+      <b>한 줄 설명</b>을 붙일 수 있게 했습니다. DB 변경은 <b>한 번</b>입니다.
+    </p>
+    <dl class="facts">
+      <div><dt>항목</dt><dd>4개 → 5개</dd></div>
+      <div><dt>사진 설명</dt><dd>200자</dd></div>
+      <div><dt>DB 변경</dt><dd class="ok">한 스크립트</dd></div>
+      <div><dt>실행 전</dt><dd class="ok">그대로 동작</dd></div>
+    </dl>
+  </div>
+</header>
+
+<section class="band">
+  <div class="wrap">
+    <p class="eyebrow">하나</p>
+    <h2>무엇이 늘었나</h2>
+    <div class="flow">
+      <div class="frow"><span class="fk">주차</span><span class="fv">별 1~5 로 매깁니다. 평균도 주차를 포함해 <b>서버가 계산</b>합니다</span></div>
+      <div class="frow"><span class="fk">사진 설명</span><span class="fv">사진이 여러 장 쌓이면 <b>“이게 어디였지” </b>가 됩니다. 한 줄이면 충분합니다</span></div>
+      <div class="frow"><span class="fk">적는 자리</span><span class="fv"><b>크게 보는 창</b>에서 적습니다 — 썸네일 아래에 칸을 두면 작은 칸이 줄줄이 늘어서 사진을 훑기 어렵습니다. 적어 두면 썸네일 아래에 한 줄로 깔립니다</span></div>
+      <div class="frow"><span class="fk">저장</span><span class="fv"><b>칸을 벗어날 때만</b> 보냅니다(메모와 같은 규칙 — 글자마다 보내지 않습니다)</span></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <p class="eyebrow">둘</p>
+    <h2>제약을 다시 거는 것이 핵심입니다</h2>
+    <p>표에 칸만 더하면 두 가지가 조용히 어긋납니다.</p>
+    <div class="tbl">
+      <table>
+        <thead><tr><th>칸만 더하면</th><th>무슨 일이</th></tr></thead>
+        <tbody>
+          <tr><td>점수 범위 제약이 <b>새 칸을 검사하지 않습니다</b></td><td class="bad">주차에 7점도 들어갑니다</td></tr>
+          <tr><td>빈 행 금지 제약이 <b>새 칸을 세지 않습니다</b></td><td class="bad"><b>주차만 매긴 기록이 거부</b>됩니다</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <ul class="notes">
+      <li>표가 둘이지만 <b>한 스크립트</b>에 담았습니다 — 나눠 두면 한쪽만 돌아간 상태가 생기고, 서비스가 그 둘을 함께 확인합니다</li>
+    </ul>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap">
+    <p class="eyebrow">셋</p>
+    <h2>다음에 항목을 또 늘릴 때를 위해</h2>
+    <p>
+      점수 칸 목록을 <b>한 곳</b>에서 가져다 저장·조회·평균 질의를 <b>만들어 쓰게</b> 바꿨습니다.
+      종전에는 평균 식에 네 칸이 손으로 적혀 있어, 항목을 늘리면 거기를 빠뜨리기 쉬웠습니다.
+    </p>
+    <div class="tbl">
+      <table>
+        <thead><tr><th>DB 변경 전에 확인한 것</th><th>결과</th></tr></thead>
+        <tbody>
+          <tr><td>준비 상태</td><td>주차·설명만 <b>꺼짐</b></td></tr>
+          <tr><td>기존 임장 조회</td><td class="ok">정상(평균 3.0)</td></tr>
+          <tr><td>주차 점수를 보내면</td><td class="ok">조용히 무시, 저장은 정상</td></tr>
+          <tr><td>화면</td><td class="ok">주차 줄·사진 설명 칸만 숨김</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <ul class="notes">
+      <li>비교 창·마이페이지도 <b>아무도 매기지 않은 항목의 줄은 그리지 않습니다</b> — 안 그러면 “주차 -” 만 늘어선 줄이 영영 남습니다</li>
+    </ul>
+  </div>
+</section>
+</div>
 <footer>
   <div class="wrap">
     <p class="k">접속 URL</p>
@@ -12133,7 +12216,7 @@ response = requests.get("https://api.sj-lab.co.kr/open-api/v1/convenience-store"
       <li><em>운영 로그인 페이지</em><span class="url">https://api.sj-lab.co.kr/auth/login.html</span></li>
       <li><em>sj-lab-authserver</em><span class="url">https://github.com/stylealist/sj-lab-authserver</span></li>
       <li><em>API 센터</em><span class="url">https://sj-lab.co.kr/openapi/</span></li>
-      <li><em>기록 원본</em><span class="url">sj-lab/history/history_v1.0.md ~ v1.35.md, v2.0.md ~ v4.42.md</span></li>
+      <li><em>기록 원본</em><span class="url">sj-lab/history/history_v1.0.md ~ v1.35.md, v2.0.md ~ v4.43.md</span></li>
     </ul>
     <p class="colophon">
       총괄 허브 <code>C:\developer\workspace\sj-lab</code> 기준 · 커밋과 push는 사용자가 요청할 때만 수행합니다 ·
