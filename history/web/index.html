@@ -76,6 +76,37 @@
   }
   a { color: var(--accent); }
   .table-scroll { overflow-x: auto; }
+
+  /*
+    휴대폰 보정 (2026-12-03) — 기준 760px 은 sj-lab 프론트 전체가 쓰는 값이다.
+    폰에서 문서가 555px 로 넓어져 글자가 축소돼 보였다(화면 390px). 원인은 두 가지다:
+    표가 줄어들지 않는 것과, 긴 명령어·주소가 한 줄로 버티는 것.
+  */
+  @media (max-width: 760px) {
+    body { padding: 0 12px 48px; }
+
+    /*
+      **표 안의 긴 주소를 끊는다.** 처음에는 표를 가로로 미는 상자(`display: block` +
+      `white-space: nowrap`)로 만들었는데, 그 `nowrap` 이 아래 `overflow-wrap` 을 무력화해
+      셀이 529px 까지 뻗었다(실측). 폰에서는 주소가 여러 줄이 되더라도 **화면 안에 들어오는
+      쪽**이 낫다 — 옆으로 밀어야 보이는 표는 읽기 어렵다.
+    */
+    table { table-layout: fixed; width: 100%; }
+    th, td, code, a { overflow-wrap: anywhere; word-break: break-word; }
+
+    /*
+      한글은 단어 단위로 끊되(`keep-all`), **넘칠 때는 어디서든 끊는다**(`anywhere`).
+      `keep-all` 만 주면 긴 영문 한 덩어리(파일 이름·주소)가 통째로 버텨 목록이 화면을
+      넘긴다(실측: li 의 내용 폭이 496px / 화면 390px).
+    */
+    h1, h2, p, li, .sub, .ver-title {
+      word-break: keep-all;
+      overflow-wrap: anywhere;
+    }
+
+    h1 { font-size: 22px; }
+    .card { padding: 16px 14px; }
+  }
   .note { background: var(--warn-bg); border: 1px solid var(--warn-line); border-radius: 8px; padding: 14px 18px; }
   footer { margin-top: 40px; color: var(--muted); font-size: 13px; border-top: 1px solid var(--line); padding-top: 16px; }
     .ver-note{display:block;font-size:.8rem;font-weight:400;color:#94a3b8;margin-top:2px}
@@ -110,6 +141,23 @@
 
   <section>
     <h2>버전 이력</h2>
+
+    <div class="card">
+      <div class="ver-head">
+        <span class="tag">v4.54</span>
+        <span class="ver-title">작업 로그의 버전 목록을 휴대폰에서 접을 수 있게<span class="ver-note">목록이 화면의 78%</span></span>
+        <span class="date">2026-12-04</span>
+      </div>
+      <ul>
+        <li><b>휴대폰에서 목록이 화면의 78%</b>를 차지했습니다(844px 중 657px) — 정작 읽으려던 내용이 한참 아래로 밀렸습니다</li>
+        <li><b>접은 채로 열립니다.</b> 왼쪽 위 "목록 ›" 으로 펴고, 버전을 고르면 <b>저절로 다시 접힙니다</b> — 657px → <b>50px</b></li>
+        <li><b>접었는데 높이가 그대로였던 일</b> — 이 페이지는 열릴 때 칩을 15개씩 다시 묶는데, 그 코드가 묶음을 <b>접기 영역 바깥</b>에 붙여 빈 상자만 접히고 있었습니다</li>
+        <li><b>단추 자리를 한 번 옮겼습니다</b> — 오른쪽에 두니 접었을 때 "지금 보는 버전" 글자와 붙어 보여, 폰에서 비는 왼쪽 자리로</li>
+        <li><b>이 오프라인 페이지도 함께</b> 고쳤습니다 — 긴 주소가 줄바꿈되지 않아 문서가 543px 로 넓어졌습니다(화면 390px) → 네 폭 모두 <b>가로 넘침 0</b></li>
+        <li><b>데스크톱은 그대로</b>입니다 — 자리가 넉넉해 접기 단추를 숨기고 늘 펼쳐 둡니다</li>
+      </ul>
+      <p><a href="../history_v4.54.md">history_v4.54.md 원문 보기</a></p>
+    </div>
 
     <div class="card">
       <div class="ver-head">

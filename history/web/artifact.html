@@ -382,6 +382,34 @@
   }
   .colophon { margin-top: 1.25rem; padding-top: 1rem; border-top: 1px solid var(--line-soft); font-size: .82rem; color: var(--faint); }
 
+  /* ---- 버전 목록 접기 (2026-12-03) ---- */
+
+  /*
+    접기 단추는 **폰에서만** 보인다. 큰 화면은 자리가 넉넉해 접을 이유가 없고, 단추가 하나
+    더 있으면 그만큼 읽을 것이 는다.
+  */
+  .vfold { display: none; }
+
+  /*
+    접힘은 `max-height` 로 한다 — 칩이 160개가 넘어 실제 높이를 재는 것보다 넉넉한 상한을
+    두는 쪽이 간단하고, 펼침 쪽에서만 상한이 걸리므로 애니메이션도 자연스럽다.
+  */
+  .vchip-area {
+    overflow: hidden;
+    max-height: 60vh;
+    transition: max-height .3s cubic-bezier(.4,0,.2,1), opacity .2s ease;
+  }
+
+  .vchip-area[hidden] { display: block; }
+
+  .vswitch.is-folded .vchip-area {
+    max-height: 0;
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  .vswitch.is-folded .vgroups { display: none; }
+
   @media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
 
   /*
@@ -391,6 +419,45 @@
   */
   @media (max-width: 760px) {
     .vswitch-label { display: none; }
+
+    /* 폰에서만 접기 단추를 보여 준다 */
+    .vfold {
+      display: inline-flex;
+      align-items: center;
+      gap: .3rem;
+      padding: .3rem .55rem;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      background: transparent;
+      color: var(--muted);
+      font-family: var(--f-body);
+      font-size: .72rem;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .vfold:hover { color: var(--ink); border-color: var(--accent); }
+    .vfold:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+    /* 접혀 있을 때 화살표를 돌려 "펼치기" 임을 알린다 */
+    .vfold-caret { transition: transform .25s ease; }
+    .vswitch.is-folded .vfold-caret { transform: rotate(-90deg); }
+
+    /* 접은 뒤에는 지금 보고 있는 버전이 더 중요해진다 — 그때만 보여 준다 */
+    .vnow { display: none; }
+    .vswitch.is-folded .vnow {
+      display: inline;
+      /* 글이 길어지면 줄이고, 이전/다음 단추와 붙지 않게 띄운다 */
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      max-width: 9rem;
+    }
+
+    /* 접힌 줄에서 단추와 글자가 서로 밀려 붙지 않게 */
+    .vswitch-top { justify-content: space-between; }
+    .vstep { gap: .3rem; min-width: 0; }
+
     .vswitch-inner { padding-left: .8rem; padding-right: .8rem; }
     .vswitch-top { gap: .5rem; }
     .vnow { display: none; }
@@ -411,6 +478,21 @@
   <div class="vswitch-inner">
     <div class="vswitch-top">
       <span class="vswitch-label">sj-lab 작업 로그</span>
+      <!--
+        **폰에서 목록을 접는다**(2026-12-03 사용자 요청: "위의 개발 로그 리스트들이 상단을
+        가려서 내용이 잘 보이지 않는다"). 버전이 160개가 넘어 묶음 탭 + 칩 목록이 화면
+        위쪽을 크게 차지한다.
+
+        자리는 **맨 왼쪽**이다 — 오른쪽(이전/다음 옆)에 두었더니 접었을 때 "지금 보는
+        버전" 글자와 붙어 보였다. 폰에서는 왼쪽 라벨이 숨으므로 그 자리가 비어 있다.
+        큰 화면에서는 자리가 넉넉하므로 이 단추를 숨긴다(CSS).
+      -->
+      <button type="button" class="vfold" aria-expanded="true" aria-controls="vchipArea" title="목록 접기">
+        <span class="vfold-text">목록</span>
+        <svg class="vfold-caret" width="12" height="12" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </button>
       <div class="vgroups" role="tablist" aria-label="버전 묶음">
         <button type="button" role="tab" id="gtab-0" aria-controls="vgroup-0" aria-selected="false" tabindex="-1">v1.0 – v1.14</button>
         <button type="button" role="tab" id="gtab-1" aria-controls="vgroup-1" aria-selected="false" tabindex="-1">v1.15 – v1.29</button>
@@ -423,6 +505,7 @@
         <button type="button" class="vstep-next" aria-label="다음 버전">&rsaquo;</button>
       </div>
     </div>
+    <div class="vchip-area" id="vchipArea">
     <div class="vgroup" id="vgroup-0" role="tabpanel" aria-labelledby="gtab-0" hidden>
       <button type="button" class="vchip" role="tab" data-ver="1.0" aria-controls="pane-v1.0" title="왼쪽 패널 시설물 탭 — QField 시설물 데이터 표출"><span class="pv">v1.0</span><span class="pt">시설물 탭 데이터 표출</span></button>
       <button type="button" class="vchip" role="tab" data-ver="1.1" aria-controls="pane-v1.1" title="sj-lab 멀티 저장소 총괄 환경 구성"><span class="pv">v1.1</span><span class="pt">멀티 저장소 총괄 환경</span></button>
@@ -590,7 +673,9 @@
       <button type="button" class="vchip" role="tab" data-ver="4.50" aria-controls="pane-v4.50" title="옮겨 둔 범례가 왼쪽 패널 뒤로 숨던 것과, 지도 설정이 검색창에서 너무 멀어지던 것 — 둘 다 숫자를 손으로 적어 둔 것이 원인이었다"><span class="pv">v4.50</span><span class="pt">숫자 대신 재기</span></button>
       <button type="button" class="vchip" role="tab" data-ver="4.51" aria-controls="pane-v4.51" title="게이트웨이가 지금 살아 있는지 첫 화면이 직접 물어보고 알려 준다 · 허브에 개발 로그·GeoServer 카드 · 로그 페이지가 휴대폰에서 980px로 그려지던 것"><span class="pv">v4.51</span><span class="pt">게이트웨이 상태 띠</span></button>
       <button type="button" class="vchip" role="tab" data-ver="4.52" aria-controls="pane-v4.52" title="첫 화면 네 묶음의 카드 자리를 정리했다 — 게이트웨이 상태 띠를 시스템 안으로, 개발 로그를 관리로, GeoServer 를 마지막으로, 부동산을 포트폴리오 맨 앞으로"><span class="pv">v4.52</span><span class="pt">카드 자리 정리</span></button>
-      <button type="button" class="vchip" role="tab" data-ver="4.53" aria-controls="pane-v4.53" title="게이트웨이를 새 빌드로 재기동하고, 상태 표시를 다른 카드와 똑같은 크기로 맞췄다 — 작은 카드에서 넓은 띠를 거쳐 세 번 만에 자리를 잡았다"><span class="pv">v4.53<span class="dot" title="최신" aria-label="최신"></span></span><span class="pt">같은 모양으로</span></button>
+      <button type="button" class="vchip" role="tab" data-ver="4.53" aria-controls="pane-v4.53" title="게이트웨이를 새 빌드로 재기동하고, 상태 표시를 다른 카드와 똑같은 크기로 맞췄다 — 작은 카드에서 넓은 띠를 거쳐 세 번 만에 자리를 잡았다"><span class="pv">v4.53</span><span class="pt">같은 모양으로</span></button>
+      <button type="button" class="vchip" role="tab" data-ver="4.54" aria-controls="pane-v4.54" title="작업 로그를 휴대폰에서 열면 버전 목록이 화면 위쪽을 거의 다 차지했다 — 접은 채로 열리고 고르면 저절로 접힌다"><span class="pv">v4.54<span class="dot" title="최신" aria-label="최신"></span></span><span class="pt">목록 접기</span></button>
+    </div>
     </div>
   </div>
 </nav>
@@ -13053,6 +13138,106 @@ response = requests.get("https://api.sj-lab.co.kr/open-api/v1/convenience-store"
 </section>
 </div>
 
+<!-- ===================== v4.54 ===================== -->
+<div class="vpane" data-ver="4.54" id="pane-v4.54" hidden>
+<header class="masthead">
+  <div class="wrap">
+    <div class="stamp">
+      <span class="ver">v4.54</span>
+      <span>2026-12-04</span>
+      <span>목록 접기</span>
+    </div>
+    <h1>읽으러 왔는데<br>목록이 먼저 차지했습니다</h1>
+    <p class="plainline">휴대폰에서 이 로그를 열면 <b>버전 목록이 화면 위쪽을 거의 다 먹었습니다</b></p>
+    <p class="dek">
+      버전이 161개까지 늘면서, 정작 읽으려던 내용이 한참 아래로 밀렸습니다.
+      이제 목록은 접힌 채로 열리고, 필요할 때만 펴면 됩니다.
+    </p>
+    <dl class="facts">
+      <div><dt>머리말 높이</dt><dd class="ok">657px → 50px</dd></div>
+      <div><dt>오프라인 페이지</dt><dd class="ok">543px → 390px</dd></div>
+      <div><dt>데스크톱</dt><dd class="ok">그대로</dd></div>
+      <div><dt>콘솔 오류</dt><dd class="ok">0건</dd></div>
+    </dl>
+  </div>
+</header>
+
+<section class="band">
+  <div class="wrap">
+    <p class="eyebrow">하나</p>
+    <h2>무엇이 불편했나</h2>
+    <p>
+      휴대폰 화면은 세로 844px 인데, 그중 <b>657px</b> 을 버전 목록이 쓰고 있었습니다.
+      화면의 <b>78%</b> 입니다. 글을 읽으려면 매번 한참 내려야 했습니다.
+    </p>
+    <div class="flow">
+      <div class="frow"><span class="fk">처음</span><span class="fv">목록이 <b>접힌 채</b> 열립니다 — 들어오자마자 볼 것은 목록이 아니라 그 버전의 내용입니다</span></div>
+      <div class="frow"><span class="fk">펼 때</span><span class="fv">왼쪽 위 <b>“목록 ›”</b> 를 누르면 펴집니다</span></div>
+      <div class="frow"><span class="fk">고른 뒤</span><span class="fv">버전을 하나 고르면 <b>저절로 다시 접힙니다</b> — 목록이 할 일을 마쳤기 때문입니다</span></div>
+      <div class="frow"><span class="fk">접혀 있을 때</span><span class="fv">지금 보는 버전(<b>v4.54 · 162/162</b>)과 이전·다음 단추는 그대로 남습니다</span></div>
+      <div class="frow"><span class="fk">큰 화면</span><span class="fv">접기 단추를 <b>숨기고 늘 펼쳐</b> 둡니다 — 자리가 넉넉해 접을 이유가 없습니다</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="band alt">
+  <div class="wrap">
+    <p class="eyebrow">둘</p>
+    <h2>접었는데 높이가 그대로였던 이유</h2>
+    <p>
+      접기를 만들고 재 보니 <b>657px 그대로</b>였습니다. 접기 영역은 분명히 0이 됐는데
+      말입니다.
+    </p>
+    <div class="flow">
+      <div class="frow"><span class="fk">원인</span><span class="fv">이 페이지는 열릴 때 <b>칩을 15개씩 다시 묶습니다</b>. 그 코드가 묶음을 접기 영역 <b>바깥</b>에 붙이고 있었습니다</span></div>
+      <div class="frow"><span class="fk">증상</span><span class="fv">접기 영역 안의 칩 묶음이 <b>0개</b> — 빈 상자만 접히고 있었습니다</span></div>
+      <div class="frow"><span class="fk">고침</span><span class="fv">다시 묶은 것을 <b>접기 영역 안</b>에 넣도록 한 줄 수정 → 657px → <b>50px</b></span></div>
+    </div>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap">
+    <p class="eyebrow">셋</p>
+    <h2>단추 자리도 한 번 옮겼습니다</h2>
+    <p>
+      처음에는 접기 단추를 오른쪽 이전·다음 옆에 두었는데, 접었을 때
+      <b>“지금 보는 버전” 글자와 붙어</b> 보였습니다. 폰에서는 왼쪽 제목이 숨으므로
+      그 빈자리로 옮겼습니다.
+    </p>
+  </div>
+</section>
+
+<section class="band alt">
+  <div class="wrap">
+    <p class="eyebrow">넷</p>
+    <h2>오프라인 요약 페이지도 함께</h2>
+    <p>
+      인터넷 없이 보는 요약 페이지는 폰에서 문서가 <b>543px</b> 로 넓어져 글자가
+      통째로 축소돼 보였습니다(화면 390px).
+    </p>
+    <div class="flow">
+      <div class="frow"><span class="fk">원인</span><span class="fv">목록 안의 <b>긴 영문 한 덩어리</b>(파일 이름·주소)가 줄바꿈되지 않고 버텼습니다</span></div>
+      <div class="frow"><span class="fk">곁다리</span><span class="fv">표를 옆으로 미는 상자로 만들어 보기도 했는데, 그 설정이 줄바꿈을 <b>되레 막아</b> 더 나빠졌습니다 — 되돌렸습니다</span></div>
+      <div class="frow"><span class="fk">결과</span><span class="fv">360 · 390 · 768 · 1500 네 폭 모두 <b>가로 넘침 0</b></span></div>
+    </div>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap">
+    <p class="eyebrow">다섯</p>
+    <h2>확인한 것</h2>
+    <dl class="facts">
+      <div><dt>폰 · 처음</dt><dd class="ok">접힘 · 50px</dd></div>
+      <div><dt>폰 · 펼침</dt><dd class="ok">557px</dd></div>
+      <div><dt>고르면</dt><dd class="ok">다시 접힘</dd></div>
+      <div><dt>데스크톱</dt><dd class="ok">단추 숨김 · 228px</dd></div>
+    </dl>
+  </div>
+</section>
+</div>
+
 <footer>
   <div class="wrap">
     <p class="k">접속 URL</p>
@@ -13064,7 +13249,7 @@ response = requests.get("https://api.sj-lab.co.kr/open-api/v1/convenience-store"
       <li><em>운영 로그인 페이지</em><span class="url">https://api.sj-lab.co.kr/auth/login.html</span></li>
       <li><em>sj-lab-authserver</em><span class="url">https://github.com/stylealist/sj-lab-authserver</span></li>
       <li><em>API 센터</em><span class="url">https://sj-lab.co.kr/openapi/</span></li>
-      <li><em>기록 원본</em><span class="url">sj-lab/history/history_v1.0.md ~ v1.35.md, v2.0.md ~ v4.53.md</span></li>
+      <li><em>기록 원본</em><span class="url">sj-lab/history/history_v1.0.md ~ v1.35.md, v2.0.md ~ v4.54.md</span></li>
     </ul>
     <p class="colophon">
       총괄 허브 <code>C:\developer\workspace\sj-lab</code> 기준 · 커밋과 push는 사용자가 요청할 때만 수행합니다 ·
@@ -13081,7 +13266,13 @@ response = requests.get("https://api.sj-lab.co.kr/open-api/v1/convenience-store"
     // 마크업의 묶음이 어긋나도(한 탭에 15개 초과 등) 칩 순서대로 15개씩 다시 묶는다.
     // 새 버전은 마지막 묶음 끝에 칩만 추가하면 탭이 자동으로 나뉜다.
     (function regroupChips() {
-      var inner = document.querySelector('.vswitch-inner');
+      /*
+        **다시 만든 묶음은 접기 영역(`.vchip-area`) 안에 넣는다**(2026-12-03).
+        종전처럼 `.vswitch-inner` 에 바로 붙이면 **접기 영역 밖으로 나가** 접어도 높이가
+        줄지 않는다(실측: 접어도 머리 높이 657px 그대로였다).
+        그 영역이 없는 옛 문서에서도 돌아가도록 없으면 종전 자리에 붙인다.
+      */
+      var inner = document.querySelector('.vchip-area') || document.querySelector('.vswitch-inner');
       var tabList = document.querySelector('.vgroups');
       var allChips = Array.prototype.slice.call(document.querySelectorAll('.vchip'));
       if (!inner || !tabList || allChips.length === 0) return;
@@ -13153,8 +13344,51 @@ response = requests.get("https://api.sj-lab.co.kr/open-api/v1/convenience-store"
       next.disabled = index === chips.length - 1;
     }
 
+    /*
+      **폰에서 목록을 접고 편다**(2026-12-03 사용자 요청).
+
+      버전이 160개가 넘어 묶음 탭 + 칩 목록이 화면 위쪽을 크게 차지했다 — 정작 읽으려던
+      내용이 아래로 밀렸다.
+
+      - 폰에서는 **접은 채로 연다.** 들어오자마자 읽을 것은 목록이 아니라 그 버전의 내용이다.
+      - **버전을 고르면 자동으로 접는다.** 고른 뒤에는 목록이 할 일을 마쳤다.
+      - 큰 화면에서는 접기 단추를 숨기고(CSS) 늘 펼쳐 둔다 — 자리가 넉넉하다.
+      - 기준 760px 은 sj-lab 프론트 전체가 쓰는 값이다.
+    */
+    var switcher = document.querySelector('.vswitch');
+    var foldBtn = document.querySelector('.vfold');
+    var phoneQuery = window.matchMedia ? window.matchMedia('(max-width: 760px)') : null;
+
+    function isPhone() {
+      return phoneQuery ? phoneQuery.matches : false;
+    }
+
+    function setFolded(folded) {
+      if (!switcher || !foldBtn) return;
+      switcher.classList.toggle('is-folded', folded);
+      foldBtn.setAttribute('aria-expanded', folded ? 'false' : 'true');
+      foldBtn.title = folded ? '목록 펼치기' : '목록 접기';
+    }
+
+    if (foldBtn) {
+      foldBtn.addEventListener('click', function () {
+        setFolded(!switcher.classList.contains('is-folded'));
+      });
+    }
+
+    // 폰이면 접은 채로 시작. 큰 화면으로 넓히면 다시 펼친다(접기 단추가 사라지기 때문).
+    setFolded(isPhone());
+    if (phoneQuery) {
+      var onPhoneChange = function (e) { setFolded(e.matches); };
+      if (phoneQuery.addEventListener) phoneQuery.addEventListener('change', onPhoneChange);
+      else if (phoneQuery.addListener) phoneQuery.addListener(onPhoneChange);
+    }
+
     chips.forEach(function (c, i) {
-      c.addEventListener('click', function () { show(i); });
+      c.addEventListener('click', function () {
+        show(i);
+        if (isPhone()) setFolded(true);
+      });
     });
     groupTabs.forEach(function (t, i) {
       t.addEventListener('click', function () { showGroup(i); });
