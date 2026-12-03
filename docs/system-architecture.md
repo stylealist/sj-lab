@@ -362,6 +362,18 @@
     `left join lateral` 로 한 질의에 가져오며, **2026-11-17 의 `(sgg_cd, apt_seq)` 인덱스가 전제다**
     (없으면 단지 하나에 2초). 밀어 주는 알림(푸시·메일)은 아니고 화면 배지다.
 - **지도용 좌표는 따로 받는다**(2026-10-14 준비 완료, 키 발급 대기). 실거래 API 가 좌표를 주지 않아 단지 4.5만 개를 지오코딩해 `estate.apt_complex` 에 넣는다 — scheduler 의 `/scheduler/estate/complex/*` 와 `scripts/estate-geocode.ps1`. 절차·함정은 `docs/estate-geocode-workflow.md`, 왜 그 API 인지는 `docs/estate-map-plan.md`.
+- **휴대폰에서 쓸 수 있다**(2026-12-02). 그 전에는 화면 폭 390px 에서 **문서가 794px 로 넓어져
+  전체가 축소**돼 보였다(헤더가 가로로 넘쳐서). **임장 체크리스트는 현장에서 폰으로 쓰는
+  기능**인데 정작 폰에서 못 쓰던 상태였다 — 만든 것이 제 몫을 못 하고 있었다.
+  - 기준은 **`src/useIsPhone.js` 한 곳**(`max-width: 760px`)이다. CSS 파일 없이 인라인
+    스타일만 쓰므로 `matchMedia` 로 직접 본다. 760px 은 **왼쪽 패널(380~420px)과 지도를
+    나란히 둘 수 있는 한계**다.
+  - 폰에서 **패널은 옆칸이 아니라 지도를 덮는 창**이다(폭 100%, 접은 채로 열린다). 지도 위
+    겹침(검색창·"내 단지")은 펼치면 감추고, 패널 폭만큼 밀지 않는다 — 밀면 화면 밖으로 나가
+    다시 가로로 넓어진다.
+  - 헤더는 **두 줄**(로고 + 메뉴)이고 메뉴는 가로로 민다. **오른쪽 묶음 안에 줄어들지 않는
+    안쪽 줄이 늘 있어야 한다** — 없으면 큰 화면에서 메뉴가 네 줄로 쌓인다(실제 발생).
+  - 360 · 390 · 430 · 844(가로) · 768 · 1024 · 1500 에서 **가로 넘침 0** 을 확인했다.
 - **프론트(`sj-lab-estate-web`, 로컬 4200)**: 활용 페이지와 같은 구성(React 18 + Webpack, 인라인 스타일, 차트 라이브러리 없이 SVG). 헤더와 접기 버튼은 지도 사이트와 같은 톤이고 **실거래 · 소개 · 저장소 · 문의** 세 화면이 있다. API 는 dev server 프록시(`/estate` → 8100)로 넘긴다. **authserver `login.html` 의 `ALLOWED_REDIRECT_ORIGINS` 에 주소를 넣어야** 로그인 후 되돌아온다(2026-10-12 `localhost:4200` 누락 때문에 허브 카드를 눌러도 페이지가 열리지 않았다).
 
 **로그인 및 SSO(`sj-lab-authserver`, 게이트웨이 `/auth/**`)**: 별도 회원 DB 없이 QFieldCloud 계정을 그대로 쓴다. `POST /auth/login {username,password}` → QFieldCloud `POST /api/v1/auth/login/`에 위임 검증(위 중계 흐름과 같은 계약) → 성공 시 이 서버가 서명한 sj-lab 전용 JWT 발급(`{accessToken, tokenType, expiresIn, username}`). `GET /auth/me`(`Authorization: Bearer`)로 토큰 유효성 확인.
