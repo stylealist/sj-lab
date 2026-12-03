@@ -113,6 +113,53 @@
 
     <div class="card">
       <div class="ver-head">
+        <span class="tag">v4.53</span>
+        <span class="ver-title">게이트웨이 재기동, 상태를 다른 카드와 같은 모양으로<span class="ver-note">세 번 고침</span></span>
+        <span class="date">2026-12-03</span>
+      </div>
+      <ul>
+        <li><b>게이트웨이를 새 빌드로 재기동</b>했습니다 — /check 200, 기존 라우팅(/map/check·/estate/status·/open-api/catalog)도 모두 그대로</li>
+        <li><b>상태 표시가 자리를 잡기까지 세 번</b> — 작은 카드(폭이 모자라 "API 게 이 트 웨 이"로 쪼개짐) → 넓은 띠(혼자만 폭이 달라 따로 놂) → <b>다른 카드와 똑같은 크기</b>(211×99 = GitHub)</li>
+        <li><b>한 번 잘못 알아들었습니다</b> — "아이콘 크기를 맞춰 달라"로 읽었는데 실제로는 카드 자체의 가로·세로였습니다</li>
+        <li><b>카드 어디를 눌러도 응답 원문</b>이 열립니다(다른 카드와 같게). <b>새로고침만 따로</b> 동작하고, 분리하지 않으면 누를 때 새 탭까지 함께 열립니다</li>
+        <li><b>단추 안의 단추는 올바른 구조가 아니라</b> 상태 카드만 다른 요소로 두고, 링크 역할과 Enter·Space 처리를 붙여 키보드로도 똑같이 열리게 했습니다</li>
+      </ul>
+      <p><a href="../history_v4.53.md">history_v4.53.md 원문 보기</a></p>
+    </div>
+
+    <div class="card">
+      <div class="ver-head">
+        <span class="tag">v4.52</span>
+        <span class="ver-title">첫 화면 카드 자리 정리<span class="ver-note">4곳</span></span>
+        <span class="date">2026-12-03</span>
+      </div>
+      <ul>
+        <li><b>게이트웨이 상태 띠를 시스템 묶음 안으로</b> 내렸습니다 — 제목 바로 아래 있으니 서비스보다 먼저 눈에 들어와 <b>처음 오는 사람이 가장 먼저 보는 것이 인프라 상태</b>가 됐습니다</li>
+        <li><b>포트폴리오</b>는 부동산 실거래가 먼저, <b>관리</b>는 어드민 다음에 개발 변경 로그</li>
+        <li><b>GeoServer</b>는 시스템 묶음 마지막이고 주소를 <b>/geoserver 하위</b>로 고쳤습니다(루트가 아니라 그쪽이 관리 화면)</li>
+        <li><b>"정상 연결 186ms"</b> 까지 확인했습니다. 평소 쓰는 자리(8100)는 아직 옛 빌드라 별도 포트에 새 빌드를 띄워 확인한 뒤 껐습니다 — 게이트웨이만 다시 띄우면 바로 반영됩니다</li>
+      </ul>
+      <p><a href="../history_v4.52.md">history_v4.52.md 원문 보기</a></p>
+    </div>
+
+    <div class="card">
+      <div class="ver-head">
+        <span class="tag">v4.51</span>
+        <span class="ver-title">게이트웨이 상태 띠 · 허브에 로그·GeoServer · 로그 페이지 모바일<span class="ver-note">새 API 1개</span></span>
+        <span class="date">2026-12-03</span>
+      </div>
+      <ul>
+        <li><b>게이트웨이가 지금 살아 있는지</b> 첫 화면이 직접 물어보고 띠로 보여 줍니다 — 확인 중 / 정상 연결(걸린 시간 ms) / 응답 없음. <b>색만으로 알리지 않고 글자로도</b> 적습니다. 게이트웨이가 내려가도 첫 화면은 그대로 열립니다</li>
+        <li><b>카드로는 안 됐습니다</b> — 시스템 그룹의 작은 카드로 만들었더니 "API 게 이 트 웨 이"로 세로로 쪼개졌습니다. 넓은 띠로 옮겼습니다</li>
+        <li><b>CORS 함정</b> — 게이트웨이의 CORS 설정은 라우팅에만 붙고 직접 답하는 주소에는 안 붙어 브라우저가 막습니다. 같은 설정을 값 복사 없이 그대로 읽어 입혔습니다</li>
+        <li><b>로그 페이지가 휴대폰에서 읽히지 않던 이유</b> — 브라우저가 980px 짜리 화면으로 그린 뒤 통째로 축소하고 있었습니다(화면은 390px). 한 줄 넣어 해결</li>
+        <li><b>허브에 개발 로그·GeoServer 카드 추가</b>. 넣지 말아야 할 것 7가지도 이유와 함께 정리했습니다(상태 JSON은 값이 false면 첫 화면이 고장 난 것처럼 보입니다)</li>
+      </ul>
+      <p><a href="../history_v4.51.md">history_v4.51.md 원문 보기</a></p>
+    </div>
+
+    <div class="card">
+      <div class="ver-head">
         <span class="tag">v4.50</span>
         <span class="ver-title">범례가 패널 뒤로 숨던 것, 지도 설정이 너무 내려가던 것<span class="ver-note">숫자 대신 재기</span></span>
         <span class="date">2026-12-03</span>

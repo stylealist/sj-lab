@@ -84,6 +84,7 @@
 | `GET /map/qfield/office-works/{workId}/photos` | `QfieldOfficeWorkPhotoController` | `map.facility_office_work_photo` | 프론트 내업 화면 |
 | `GET /map/qfield/office-works/{workId}/photos/{photoId}` | `QfieldOfficeWorkPhotoController` | `map.facility_office_work_photo.content` | 프론트 내업 화면 (`<img src>`) |
 | `DELETE /map/qfield/office-works/{workId}/photos/{photoId}` | `QfieldOfficeWorkPhotoController` | `map.facility_office_work_photo` (소프트 삭제) | 프론트 내업 화면 |
+| `GET /check` | `GatewayCheckController`(sj-lab-apigateway) | 없음(게이트웨이가 직접 답함) | `sj-lab-hub` 첫 화면 상태 띠 |
 | `GET /open-api/catalog` | `ApiCatalogController`(sj-lab-openapi) | 없음(정적 JSON) | `sj-lab-openapi-web` 전체 화면 |
 | `GET /open-api/v1/...` (12개) | `ApiProxyController`(sj-lab-openapi) | mapservice-rest `/map/**` 중계 | `sj-lab-openapi-web` 실행해보기 |
 | `GET /open-api/v1/{편의점·버스정류장·CCTV·약국·병원·관공서}?bbox=&limit=` | `ApiProxyController` | 위와 같음 | **`bbox` 필수**(없으면 400 `MISSING_PARAMETER`) |
@@ -121,6 +122,20 @@
 | `GET /estate/member/reviews`, `GET`·`PUT`·`DELETE /estate/member/reviews/{aptSeq}` | 같음 | `member.estate_review` | 임장 체크리스트(`VisitReview.js`·`ComplexCompare.js`) |
 | `POST`·`GET /estate/member/reviews/{aptSeq}/files`, `GET`·`DELETE .../files/{fileId}` | 같음 | `member.estate_review_file`(바이너리) | 임장 사진·동영상(`VisitReview.js`) |
 
+**게이트웨이 접속 확인(`GET /check`, 2026-12-03 신설)**: 게이트웨이가 **라우팅을 타지 않고 직접**
+답한다. 종전에는 `/map/check`(mapservice-rest)로만 확인할 수 있어 응답이 없을 때 **게이트웨이가
+죽은 것인지 백엔드가 죽은 것인지 구분되지 않았다.** 응답은
+`{service, status, message, checkedAt}` 이고 허브 첫 화면이 이 키를 그대로 읽는다.
+
+- **컨트롤러가 라우팅보다 먼저 잡힌다** — `RequestMappingHandlerMapping`(order 0)이
+  `RoutePredicateHandlerMapping`(order 1)보다 앞이다. `/check` 를 받는 라우트도 없다.
+- **`globalcors` 는 컨트롤러 응답에 붙지 않는다**(라우팅 핸들러와 웹소켓 매핑에만 붙는다).
+  그래서 `ControllerCorsConfig` 가 `'[/**]'` 설정을 **값 복사 없이 그대로 읽어** 컨트롤러에
+  입힌다 — 오리진 목록이 두 군데로 갈라지면 한쪽만 고쳐진다.
+- 허브 dev server(3000)가 이 API 를 부르므로 `'[/**]'` 의 `allowedOrigins` 에 `http://localhost:3000`
+  을 더했다. 블록 순서(`/open-api/**` · 키 API 가 `/**` 보다 먼저)는 그대로 둘 것.
+- 실측(별도 포트 8101 격리 검증): `localhost:3000`·`sj-lab.co.kr` → 200 + `Access-Control-Allow-Origin`,
+  허용 밖 오리진 → 403(기존 정책 유지), 기존 `/map/check` 라우팅도 그대로 200.
 **공개 API(`sj-lab-openapi`, 게이트웨이 `/open-api/**`)**: 지도·시설물 데이터를 외부에서 쓸 수 있게 여는 서비스다. `GET /open-api/catalog` 가 공개 API 목록(경로·파라미터·예시)을 내려주고, 활용 페이지는 그 JSON으로 화면을 그린다. `GET /open-api/v1/...` 는 카탈로그에 **정의된 경로·파라미터만** mapservice-rest 로 올려보내고 응답을 그대로 전달한다 (정의 밖은 404·400). **DB를 직접 읽지 않는다** — 같은 SQL이 두 저장소에 생기면 뷰가 바뀔 때 한쪽만 고쳐지기 때문이다.
 - 공개 범위는 `src/main/resources/catalog/api-catalog.json` 한 파일이 정한다(현재 12개, 모두 GET). 공공데이터 6종 · 시설물 목록/상세/아이콘 · 행정구역 3단계. **내업 쓰기·사진·첨부 중계는 열지 않는다.**
 - **공공데이터 6종은 `bbox` 필수(카탈로그 v1.1, 2026-09-30)** — 없이 부르면 `400 MISSING_PARAMETER`. 전국을 통째로 조립하면 응답이 수십 MB(버스정류장 85MB·병원 61MB)라 원천 호출이 `read-timeout-ms: 20000`을 넘기고, 외부에 열린 API라 호출자 한 명이 서비스를 흔들 수 있다. `limit`은 선택(기본 3000·최대 20000). 되돌리려면 `sj-lab-openapi/CLAUDE.md`의 같은 항목도 함께 볼 것.

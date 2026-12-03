@@ -1,3 +1,10 @@
+<!--
+  **휴대폰에서 열 수 있어야 한다**(2026-12-03 사용자 요청).
+  이 줄이 없으면 브라우저가 980px 짜리 화면으로 그린 뒤 통째로 축소해 글자가 읽히지 않는다
+  (실측: 화면 390px인데 레이아웃 980px). 발행 페이지는 claude.ai 가 같은 줄을 넣어 주지만,
+  이 파일을 그대로 열거나 다른 곳에 올릴 때를 위해 **여기에도 둔다.**
+-->
+<meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>sj-lab 작업 로그</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -376,6 +383,26 @@
   .colophon { margin-top: 1.25rem; padding-top: 1rem; border-top: 1px solid var(--line-soft); font-size: .82rem; color: var(--faint); }
 
   @media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
+
+  /*
+    휴대폰 보정 (2026-12-03) — 기준 760px 은 sj-lab 프론트 전체가 쓰는 값이다.
+    맨 위 "sj-lab 작업 로그" 라벨이 좁은 화면에서 **네 줄로 쪼개져** 묶음 탭 자리를 먹었다.
+    그 라벨은 제목이 바로 아래 또 있으므로 폰에서는 뺀다.
+  */
+  @media (max-width: 760px) {
+    .vswitch-label { display: none; }
+    .vswitch-inner { padding-left: .8rem; padding-right: .8rem; }
+    .vswitch-top { gap: .5rem; }
+    .vnow { display: none; }
+    /* 묶음 탭의 가로 스크롤 막대는 숨기고 오른쪽 끝을 흐리게 — sj-lab 프론트 공통 방식 */
+    .vgroups {
+      scrollbar-width: none;
+      -ms-overflow-style: none;
+      -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 24px), transparent 100%);
+      mask-image: linear-gradient(to right, #000 calc(100% - 24px), transparent 100%);
+    }
+    .vgroups::-webkit-scrollbar { display: none; }
+  }
     .plainline{font-size:1.05rem;line-height:1.55;color:#cfe0ff;background:rgba(59,130,246,.10);border-left:3px solid #3b82f6;border-radius:0 8px 8px 0;padding:.65rem .9rem;margin:0 0 .9rem;max-width:60ch;word-break:keep-all}
     .plainline b{color:#fff}
 </style>
@@ -560,7 +587,10 @@
       <button type="button" class="vchip" role="tab" data-ver="4.47" aria-controls="pane-v4.47" title="허브 카드를 포트폴리오 · API · 관리 세 그룹으로 나누고, 지도와 API 센터도 휴대폰에서 쓸 수 있게 했다 · 앞으로도 지키도록 프론트 네 곳과 총괄 문서에 규칙을 적었다"><span class="pv">v4.47</span><span class="pt">허브 개편 · 모바일</span></button>
       <button type="button" class="vchip" role="tab" data-ver="4.48" aria-controls="pane-v4.48" title="머리말에 붙던 가로 스크롤 막대, 서로 가리던 범례, 폰에서 자리가 달랐던 API 목록을 정리하고 허브에 시스템 묶음(빌드·배포·클러스터)을 더했다"><span class="pv">v4.48</span><span class="pt">겹침 정리 · 시스템</span></button>
       <button type="button" class="vchip" role="tab" data-ver="4.49" aria-controls="pane-v4.49" title="범례 겹침과 기본 펼침, 세 번 고치고 결국 지운 가로 스크롤 막대, 부동산 검색창·배경지도 겹침, 허브 GitHub 링크, 소개 저장소 README 현행화"><span class="pv">v4.49</span><span class="pt">자리 다툼 정리</span></button>
-      <button type="button" class="vchip" role="tab" data-ver="4.50" aria-controls="pane-v4.50" title="옮겨 둔 범례가 왼쪽 패널 뒤로 숨던 것과, 지도 설정이 검색창에서 너무 멀어지던 것 — 둘 다 숫자를 손으로 적어 둔 것이 원인이었다"><span class="pv">v4.50<span class="dot" title="최신" aria-label="최신"></span></span><span class="pt">숫자 대신 재기</span></button>
+      <button type="button" class="vchip" role="tab" data-ver="4.50" aria-controls="pane-v4.50" title="옮겨 둔 범례가 왼쪽 패널 뒤로 숨던 것과, 지도 설정이 검색창에서 너무 멀어지던 것 — 둘 다 숫자를 손으로 적어 둔 것이 원인이었다"><span class="pv">v4.50</span><span class="pt">숫자 대신 재기</span></button>
+      <button type="button" class="vchip" role="tab" data-ver="4.51" aria-controls="pane-v4.51" title="게이트웨이가 지금 살아 있는지 첫 화면이 직접 물어보고 알려 준다 · 허브에 개발 로그·GeoServer 카드 · 로그 페이지가 휴대폰에서 980px로 그려지던 것"><span class="pv">v4.51</span><span class="pt">게이트웨이 상태 띠</span></button>
+      <button type="button" class="vchip" role="tab" data-ver="4.52" aria-controls="pane-v4.52" title="첫 화면 네 묶음의 카드 자리를 정리했다 — 게이트웨이 상태 띠를 시스템 안으로, 개발 로그를 관리로, GeoServer 를 마지막으로, 부동산을 포트폴리오 맨 앞으로"><span class="pv">v4.52</span><span class="pt">카드 자리 정리</span></button>
+      <button type="button" class="vchip" role="tab" data-ver="4.53" aria-controls="pane-v4.53" title="게이트웨이를 새 빌드로 재기동하고, 상태 표시를 다른 카드와 똑같은 크기로 맞췄다 — 작은 카드에서 넓은 띠를 거쳐 세 번 만에 자리를 잡았다"><span class="pv">v4.53<span class="dot" title="최신" aria-label="최신"></span></span><span class="pt">같은 모양으로</span></button>
     </div>
   </div>
 </nav>
@@ -12814,6 +12844,215 @@ response = requests.get("https://api.sj-lab.co.kr/open-api/v1/convenience-store"
 </section>
 </div>
 
+<!-- ===================== v4.51 ===================== -->
+<div class="vpane" data-ver="4.51" id="pane-v4.51" hidden>
+<header class="masthead">
+  <div class="wrap">
+    <div class="stamp">
+      <span class="ver">v4.51</span>
+      <span>2026-12-03</span>
+      <span>게이트웨이 상태 띠</span>
+    </div>
+    <h1>살아 있다고<br>말하게 하기</h1>
+    <p class="plainline">글로 "돌고 있습니다" 가 아니라 <b>방금 받은 값</b>으로</p>
+    <p class="dek">
+      첫 화면이 API 게이트웨이에 직접 물어보고 그 답을 띠 하나로 보여 줍니다. 그리고 허브에
+      개발 로그와 GeoServer 카드를 더하고, 휴대폰에서 읽히지 않던 로그 페이지를 고쳤습니다.
+    </p>
+    <dl class="facts">
+      <div><dt>새 API</dt><dd>GET /check</dd></div>
+      <div><dt>로그 페이지</dt><dd class="ok">980px → 390px</dd></div>
+      <div><dt>허브 카드</dt><dd class="ok">+2개</dd></div>
+      <div><dt>콘솔 오류</dt><dd class="ok">0건</dd></div>
+    </dl>
+  </div>
+</header>
+
+<section class="band">
+  <div class="wrap">
+    <p class="eyebrow">하나</p>
+    <h2>게이트웨이가 지금 살아 있는지</h2>
+    <p class="lead">
+      종전에는 확인 주소가 하나뿐이라, 응답이 없을 때 <b>게이트웨이가 죽은 것인지 뒤의 서버가
+      죽은 것인지 구분되지 않았습니다.</b> 게이트웨이가 라우팅을 타지 않고 직접 답하는 주소를
+      새로 만들었습니다.
+    </p>
+    <div class="flow">
+      <div class="frow"><span class="fk">세 가지</span><span class="fv">확인 중 / <b>정상 연결</b> / 응답 없음 — 그 이상 말하지 않습니다</span></div>
+      <div class="frow"><span class="fk">값으로</span><span class="fv">정상이면 서버가 돌려준 문구와 <b>걸린 시간(ms)</b>을 함께 — "되는 것 같다" 가 아니라 방금 받은 값입니다</span></div>
+      <div class="frow"><span class="fk">색만으로 X</span><span class="fv">초록 점 옆에 <b>“정상 연결” 이라고 글자로도</b> 적습니다</span></div>
+      <div class="frow"><span class="fk">내려가도</span><span class="fv">첫 화면은 그대로 열립니다 — <b>띠의 글자만</b> 바뀝니다(6초 안에 답이 없으면 끊습니다)</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="band alt">
+  <div class="wrap">
+    <p class="eyebrow">만난 것</p>
+    <h2>카드로는 안 되는 것이 있습니다</h2>
+    <div class="flow">
+      <div class="frow"><span class="fk">쪼개진 제목</span><span class="fv">처음에는 시스템 그룹의 <b>작은 카드</b>로 만들었더니 폭이 모자라 “API 게 이 트 웨 이” 로 세로로 쪼개지고 글자가 겹쳤습니다 → <b>넓은 띠</b>로</span></div>
+      <div class="frow"><span class="fk">막히는 호출</span><span class="fv">게이트웨이의 CORS 설정은 <b>라우팅에만</b> 붙고 직접 답하는 주소에는 안 붙습니다 — 응답은 오는데 브라우저가 막습니다. 같은 설정을 <b>값 복사 없이 그대로 읽어</b> 입혔습니다</span></div>
+      <div class="frow"><span class="fk">검증</span><span class="fv">쓰고 있는 서버는 건드리지 않고 <b>별도 포트에 새 빌드를 띄워</b> 확인한 뒤 껐습니다 — 허용 주소 200 · 허용 밖 403 · 기존 주소도 그대로 200</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap">
+    <p class="eyebrow">둘</p>
+    <h2>로그 페이지가 휴대폰에서 읽히지 않던 이유</h2>
+    <p class="lead">
+      브라우저가 <b>980px 짜리 화면으로 그린 뒤 통째로 축소</b>하고 있었습니다(실제 화면은
+      390px). 화면 폭에 맞추라는 한 줄이 빠져 있었던 것입니다. 넣고 나니 글자가 제 크기로
+      읽힙니다. 맨 위 라벨이 네 줄로 쪼개져 탭 자리를 먹던 것도 폰에서 숨겼습니다.
+    </p>
+    <p class="lead">
+      첫 화면에는 <b>개발 변경 로그</b> 카드를 더했습니다 — 로그인 없이 열리고 “무엇을 왜
+      바꿨는지” 를 보여 주는 유일한 자료인데 <b>하위 사이트에만 있었습니다.</b>
+    </p>
+  </div>
+</section>
+
+<section class="band alt">
+  <div class="wrap">
+    <p class="eyebrow">셋</p>
+    <h2>더 넣을 사이트를 찾아봤습니다</h2>
+    <div class="flow">
+      <div class="frow"><span class="fk">넣음</span><span class="fv"><b>개발 변경 로그</b>(포트폴리오) · <b>GeoServer</b>(시스템) — 지도가 배경으로 매번 부르는데 링크 목록 어디에도 없었습니다</span></div>
+      <div class="frow"><span class="fk">안 넣음</span><span class="fv">로그인 화면(허브가 이미 거쳐야 열립니다) · 카탈로그 원문 JSON(사람이 볼 화면이 이미 있습니다)</span></div>
+      <div class="frow"><span class="fk">넣지 말 것</span><span class="fv">컨테이너 레지스트리 · Jenkins JSON · 운영 주소가 문서에 없는 Swagger · 개별 저장소 15개 · 상태 JSON(<b>값이 false 면 첫 화면이 고장 난 것처럼 보입니다</b>) · 외부 포털</span></div>
+    </div>
+  </div>
+</section>
+</div>
+
+<!-- ===================== v4.52 ===================== -->
+<div class="vpane" data-ver="4.52" id="pane-v4.52" hidden>
+<header class="masthead">
+  <div class="wrap">
+    <div class="stamp">
+      <span class="ver">v4.52</span>
+      <span>2026-12-03</span>
+      <span>카드 자리 정리</span>
+    </div>
+    <h1>먼저 보여 주고 싶은 것이<br>먼저 오도록</h1>
+    <p class="plainline">첫 화면에서 <b>무엇이 가장 먼저 눈에 들어오는가</b>를 다시 맞췄습니다</p>
+    <p class="dek">
+      게이트웨이 상태 띠가 제목 바로 아래 있으니, 처음 오는 사람이 가장 먼저 보는 것이
+      <b>인프라 상태</b>가 됐습니다. 네 묶음의 카드 자리를 모두 정리했습니다.
+    </p>
+    <dl class="facts">
+      <div><dt>바뀐 자리</dt><dd>4곳</dd></div>
+      <div><dt>게이트웨이</dt><dd class="ok">정상 연결 186ms</dd></div>
+      <div><dt>GeoServer</dt><dd class="ok">/geoserver 로</dd></div>
+      <div><dt>콘솔 오류</dt><dd class="ok">0건</dd></div>
+    </dl>
+  </div>
+</header>
+
+<section class="band">
+  <div class="wrap">
+    <p class="eyebrow">자리</p>
+    <h2>네 묶음, 지금 순서</h2>
+    <div class="flow">
+      <div class="frow"><span class="fk">포트폴리오</span><span class="fv"><b>부동산 실거래</b> → 시설물 관리</span></div>
+      <div class="frow"><span class="fk">API</span><span class="fv">OpenAPI</span></div>
+      <div class="frow"><span class="fk">관리</span><span class="fv">어드민(개발 예정) → <b>개발 변경 로그</b></span></div>
+      <div class="frow"><span class="fk">시스템</span><span class="fv"><b>게이트웨이 상태 띠</b> → GitHub · Jenkins · ArgoCD · 쿠버네티스 · Eureka · QFieldCloud → <b>GeoServer</b></span></div>
+    </div>
+  </div>
+</section>
+
+<section class="band alt">
+  <div class="wrap">
+    <p class="eyebrow">왜</p>
+    <h2>상태는 서비스보다 뒤에</h2>
+    <p class="lead">
+      게이트웨이 상태 띠는 제목 바로 아래 있을 때 서비스 카드보다 먼저 눈에 들어왔습니다 —
+      <b>처음 오는 사람이 가장 먼저 보는 것이 인프라 상태</b>가 되는 셈입니다. 성격상 시스템
+      묶음에 속하므로 그 안으로 내렸습니다. GeoServer 주소도 루트가 아니라
+      <b>/geoserver 하위</b>가 관리 화면이라 고쳤습니다.
+    </p>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap">
+    <p class="eyebrow">확인</p>
+    <h2>“정상 연결” 까지 보고 끝냈습니다</h2>
+    <p class="lead">
+      띠가 <b>“정상 연결 186ms”</b> 로 뜨는 것을 확인했습니다(폰에서도 같고, 단추는 아래 줄로
+      내려가 글이 넓게 읽힙니다). 다만 평소 쓰는 자리(8100)는 아직 옛 빌드라, 그 프로세스를
+      끄는 것은 막혀 있어 <b>별도 포트에 새 빌드를 띄워 확인한 뒤 껐습니다.</b>
+      게이트웨이만 다시 띄우면 띠가 바로 “정상 연결” 이 됩니다.
+    </p>
+  </div>
+</section>
+</div>
+
+<!-- ===================== v4.53 ===================== -->
+<div class="vpane" data-ver="4.53" id="pane-v4.53" hidden>
+<header class="masthead">
+  <div class="wrap">
+    <div class="stamp">
+      <span class="ver">v4.53</span>
+      <span>2026-12-03</span>
+      <span>같은 모양으로</span>
+    </div>
+    <h1>세 번 만에<br>자리를 잡았습니다</h1>
+    <p class="plainline">상태 카드라고 해서 <b>누르는 느낌이 달라서는 안 됩니다</b></p>
+    <p class="dek">
+      게이트웨이를 새 빌드로 다시 띄우고, 상태 표시를 같은 묶음의 다른 카드와 똑같은
+      크기·동작으로 맞췄습니다. 작은 카드 → 넓은 띠 → 같은 크기 카드로 세 번 고쳤습니다.
+    </p>
+    <dl class="facts">
+      <div><dt>카드 크기</dt><dd class="ok">211×99 = GitHub</dd></div>
+      <div><dt>게이트웨이</dt><dd class="ok">/check 200</dd></div>
+      <div><dt>기존 라우팅</dt><dd class="ok">그대로</dd></div>
+      <div><dt>콘솔 오류</dt><dd class="ok">0건</dd></div>
+    </dl>
+  </div>
+</header>
+
+<section class="band">
+  <div class="wrap">
+    <p class="eyebrow">하나</p>
+    <h2>게이트웨이 재기동</h2>
+    <div class="flow">
+      <div class="frow"><span class="fk">새 주소</span><span class="fv"><b>GET /check</b> → 200 · “[SJ-LAB] API 게이트웨이에 정상적으로 연결되었습니다.”</span></div>
+      <div class="frow"><span class="fk">기존</span><span class="fv">/map/check · /estate/status · /open-api/catalog 모두 <b>200 그대로</b></span></div>
+      <div class="frow"><span class="fk">정리</span><span class="fv">로컬 스택 기록의 게이트웨이 번호도 새 것으로 갱신 — 나중에 끄는 명령이 제대로 찾습니다</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="band alt">
+  <div class="wrap">
+    <p class="eyebrow">둘</p>
+    <h2>상태 표시가 자리를 잡기까지</h2>
+    <div class="flow">
+      <div class="frow"><span class="fk">작은 카드</span><span class="fv">폭이 모자라 <b>“API 게 이 트 웨 이” 로 쪼개짐</b></span></div>
+      <div class="frow"><span class="fk">넓은 띠</span><span class="fv">쪼개짐은 없지만 같은 묶음에서 <b>혼자만 폭이 달라</b> 따로 놀았음</span></div>
+      <div class="frow"><span class="fk">지금</span><span class="fv"><b>다른 카드와 똑같은 크기</b>(211×99 = GitHub 211×99)</span></div>
+      <div class="frow"><span class="fk">잘못 들은 것</span><span class="fv">“아이콘 크기를 맞춰 달라” 로 읽고 아이콘만 고쳤는데, 실제로는 <b>카드 자체의 가로·세로</b>를 맞춰 달라는 것이었습니다</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap">
+    <p class="eyebrow">셋</p>
+    <h2>누르는 느낌을 같게</h2>
+    <div class="flow">
+      <div class="frow"><span class="fk">카드 클릭</span><span class="fv">어디를 눌러도 <b>응답 원문</b>이 열립니다 — 잠깐 “아이콘만 링크” 로 두었다가 되돌렸습니다</span></div>
+      <div class="frow"><span class="fk">새로고침</span><span class="fv">따로 동작합니다. 카드 클릭과 분리하지 않으면 <b>새 탭까지 함께 열립니다</b></span></div>
+      <div class="frow"><span class="fk">구조</span><span class="fv">상태 카드만 다른 요소입니다 — <b>단추 안의 단추는 올바른 구조가 아니고 키보드로도 닿지 않습니다.</b> 대신 링크 역할과 Enter·Space 처리를 붙여 다른 카드와 똑같이 열립니다</span></div>
+    </div>
+  </div>
+</section>
+</div>
+
 <footer>
   <div class="wrap">
     <p class="k">접속 URL</p>
@@ -12825,7 +13064,7 @@ response = requests.get("https://api.sj-lab.co.kr/open-api/v1/convenience-store"
       <li><em>운영 로그인 페이지</em><span class="url">https://api.sj-lab.co.kr/auth/login.html</span></li>
       <li><em>sj-lab-authserver</em><span class="url">https://github.com/stylealist/sj-lab-authserver</span></li>
       <li><em>API 센터</em><span class="url">https://sj-lab.co.kr/openapi/</span></li>
-      <li><em>기록 원본</em><span class="url">sj-lab/history/history_v1.0.md ~ v1.35.md, v2.0.md ~ v4.50.md</span></li>
+      <li><em>기록 원본</em><span class="url">sj-lab/history/history_v1.0.md ~ v1.35.md, v2.0.md ~ v4.53.md</span></li>
     </ul>
     <p class="colophon">
       총괄 허브 <code>C:\developer\workspace\sj-lab</code> 기준 · 커밋과 push는 사용자가 요청할 때만 수행합니다 ·
