@@ -14,6 +14,7 @@
 |---|---|---|---|
 | **플랫폼 대문** | **통합 랜딩 허브 (sj-lab-hub)** | [https://sj-lab.co.kr](https://sj-lab.co.kr) | 플랫폼 전체 런치패드, 기능별 서비스 카드 및 첫 진입 SSO 게이트웨이 |
 | **GIS 서비스** | **시설물 관리 지도 (sj-lab-mapservice)** | [https://sj-lab.co.kr/map/](https://sj-lab.co.kr/map/) | [플래그십] 2,500건 시설물 공간 시각화, 내업(사무실 조치) 관리, 실시간 CCTV 재생 |
+| **부동산 분석** | **실거래 지도 (sj-lab-estate-web)** | [https://sj-lab.co.kr/estate/](https://sj-lab.co.kr/estate/) | [플래그십] 국토교통부 실거래 2,100만 건을 지도에서 — 지역 색칠·단지 핀·평형별 추세, 관심 단지/목표가 카카오톡 알림, 임장 체크리스트(사진·동영상) |
 | **OpenAPI** | **API 활용 페이지 (sj-lab-openapi-web)** | [https://sj-lab.co.kr/openapi/](https://sj-lab.co.kr/openapi/) | 공개 API 목록(카탈로그) 조회, 내 API 키 확인, 브라우저에서 바로 실행해 보기 및 샘플 코드 복사 |
 | **인증** | **중앙 인증 서버 (sj-lab-authserver)** | [https://api.sj-lab.co.kr/auth/login.html](https://api.sj-lab.co.kr/auth/login.html) | 플랫폼 통합 SSO, QFieldCloud 위임 로그인, 데모 계정 지원 |
 | **API** | **API 게이트웨이 (연결 테스트)** | [https://api.sj-lab.co.kr/map/check](https://api.sj-lab.co.kr/map/check) | **클릭 시 API 연결 성공 메시지 반환 (`HTTP 200`)**<br>※ 기본 루트(`/`)는 라우트가 없어 404가 발생하므로 테스트 URL로 연결 검증 |
@@ -60,7 +61,7 @@ SJ-LAB은 단일 목적의 서비스가 아닌, **중앙 허브([`sj-lab-hub`](h
 > **URL**: [https://sj-lab.co.kr](https://sj-lab.co.kr) (React 18 · Webpack 5)
 
 플랫폼의 단일 대문(Landing Page)이자 모든 분산 서비스로 이어지는 중앙 게이트웨이입니다.
-- **서비스 런치패드 인터페이스**: 2D 지도 시설물 관리, 3D 공간 시뮬레이션(준비 중), 부동산 실거래 분석, OpenAPI 활용 카드를 반응형 카드 뷰로 제공합니다.
+- **성격별 4그룹 런치패드**: 카드를 **포트폴리오**(시설물 관리 · 부동산 실거래) / **API**(OpenAPI) / **관리**(어드민, 개발 예정) / **시스템**(GitHub · Jenkins · ArgoCD · Kubernetes Dashboard · Eureka · QFieldCloud)으로 나눠 제공합니다. 종전에는 한 격자에 섞여 있어 "눌러 보는 서비스"와 "운영하다 들어가는 도구"가 같은 무게로 보였습니다. 시스템 그룹은 작은 카드 + 새 탭으로 엽니다.
 - **선제적 SSO 인증 게이트 (Zero-FOUC)**: React 컴포넌트가 파싱되기 전 `<head>` 단계에서 인라인 스크립트로 토큰 유효성을 판별하여, 미인증 사용자에게 미완성 화면이 일절 노출되지 않고 즉각 로그인으로 전환됩니다.
 - **동적 환경 분기 라우팅**: 클라이언트의 접속 주소를 감지하여 로컬(포트 3000 -> 지도 4000 · 부동산 4200 · OpenAPI 4100)과 운영(서브패스 `/` -> `/map/`, `/openapi/`) 간의 이동 경로를 자동 보정합니다.
 
@@ -213,8 +214,8 @@ SJ-LAB 플랫폼에 구축된 **시설물 점검 및 관리 서비스**의 현�
 | **데이터 배치** | [sj-lab-scheduler](https://github.com/stylealist/sj-lab-scheduler) | Spring Boot, PostGIS, `@Scheduled` | [시설물] 공공 API 정기 수집, 공간 투영(3857) 및 GeoJSON 뷰 생성 | `api.sj-lab.co.kr/scheduler/**`<br>(로컬 랜덤) |
 | **공개 API** | [sj-lab-openapi](https://github.com/stylealist/sj-lab-openapi) | Spring Boot 3.3.2, RestTemplate | 카탈로그(JSON) 기반 공개 API 게이트, API 키 발급·일일 사용량 제한, mapservice-rest 중계 | `api.sj-lab.co.kr/open-api/**`<br>(로컬 8110) |
 | **활용 페이지** | [sj-lab-openapi-web](https://github.com/stylealist/sj-lab-openapi-web) | React 18, Webpack 5 | 카탈로그 응답으로 화면을 그리는 API 활용 페이지(실행해 보기 · 샘플 코드) | `sj-lab.co.kr/openapi/`<br>(로컬 4100) |
-| **부동산 백엔드** | [sj-lab-estate](https://github.com/stylealist/sj-lab-estate) | Java 17, Spring Boot 3.3.2, MyBatis | [부동산] 실거래 2,100만 건 조회 API — 월별 추세·지역 순위, 통계 추정 건수, 읽기 전용 커넥션 | `api.sj-lab.co.kr/estate/**`<br>(로컬 8120) |
-| **부동산 프론트** | [sj-lab-estate-web](https://github.com/stylealist/sj-lab-estate-web) | React 18, Webpack 5 | [부동산] 아파트 실거래 추세·지역 순위 화면(오피스텔·빌라는 준비 중). 2026-10-12 신설, 운영 배포 준비 중 | (로컬 4200) |
+| **부동산 백엔드** | [sj-lab-estate](https://github.com/stylealist/sj-lab-estate) | Java 17, Spring Boot 3.3.2, MyBatis | [부동산] 실거래 2,100만 건 조회 API — 지도 경계·단지 핀 GeoJSON, 평형별 추세, 회원(관심 단지·목표가·메모·임장) 기록, 카카오톡 알림 배치 | `api.sj-lab.co.kr/estate/**`<br>(로컬 8120) |
+| **부동산 프론트** | [sj-lab-estate-web](https://github.com/stylealist/sj-lab-estate-web) | React 18, Webpack 5, OpenLayers | [부동산] 지도 기반 실거래 화면 — 지역 색칠·아파트 핀·단지 상세, 내 단지(관심·메모·임장·목표가), 주변시설·CCTV 레이어 (오피스텔·빌라는 준비 중) | `sj-lab.co.kr/estate/`<br>(로컬 4200) |
 | **AI 마이크로서비스**| [fast-api-ai](https://github.com/stylealist/fast-api-ai) | Python 3.12, FastAPI, Uvicorn | Spring Cloud 연동 Python 마이크로서비스, 음성 STT 요약 및 AI/RAG 엔진 기반 | `api.sj-lab.co.kr/fast-api-ai/**`<br>(로컬 8000) |
 | **모바일 앱** | [infra-manage-app](https://github.com/stylealist/infra-manage-app) | C++17, Qt/QML, QGIS Core SDK, CMake | [시설물] QField 기반 커스텀 포크 현장조사 앱, 3단계 점검 폼 및 사진/음성/영상 미디어 수집 | 모바일 (Android/Windows) |
 | **동기화 워커** | [sj-qfieldsync](https://github.com/stylealist/sj-qfieldsync) | Python, GeoPandas, GDAL, psycopg2 | [시설물] QFieldCloud ↔ PostGIS 30초 주기 증분 ETL, 스키마 진화 수용, 영구 불변 ID 보장 | 단독 백그라운드 워커 |
@@ -238,7 +239,22 @@ SJ-LAB 플랫폼에 구축된 **시설물 점검 및 관리 서비스**의 현�
 - **영구 불변 식별자(Immutable ID)**: QFieldCloud 프로젝트 삭제 시 물리 행을 아카이브 테이블(`facility_deleted_archive`)로 이동하여 원본 고유 ID를 보존함으로써, 상위 웹 서비스의 내업 조치 기록이 영구히 단절되지 않도록 무결성을 유지합니다.
 - **Graceful Degradation**: 신규 기능 테이블(내업 테이블 등)이 DB에 즉시 반영되지 않은 과도기 배포 환경에서도 `to_regclass` 시스템 카탈로그 조회를 통해 기본 지도 표출이 중단되지 않도록 단계적 폴백(Fallback)을 적용했습니다.
 
-### 5.4 GitOps 기반 배포 자동화
+### 5.4 2,100만 건 위의 지도 — 응답 시간을 설계로 줄이기
+- **식(式) 비교를 피한 기간 조건**: `deal_year * 100 + deal_month` 형태로 기간을 비교하면 인덱스를 타지 못해 지역 순위가 23.5초였습니다. 연도를 `BETWEEN`으로 좁힌 뒤 경계 연도에서만 월을 비교하도록 바꿔 **1.5초**로 줄였습니다.
+- **집계와 경계의 캐시 분리**: 행정구역 경계(전국 시군구 원본 37MB)는 기간과 무관하므로 한 번만 단순화해 보관하고, 기간이 걸린 집계만 그때그때 읽습니다. 조립까지 끝낸 응답을 6시간 캐시해 **경기 1.1초 → 205ms · 서울 0.5초 → 25ms**가 됐습니다.
+- **무거운 집계는 기다리게 하지 않습니다**: 전국(시도) 평균은 990만 행을 모두 읽어 28초가 걸리므로 ① 기동 시 화면 기본 기간으로 미리 계산하고 ② 캐시에 없으면 **경계만 먼저 보내고(`stats_pending`)** 뒤에서 계산하며 ③ "지금 어느 지역인가"만 알면 될 때는 집계를 아예 깨우지 않습니다.
+- **DB가 조립하는 핀 GeoJSON**: 단지 381개를 애플리케이션에서 `Map`으로 옮기는 것만으로 400ms가 들었습니다(쿼리 자체는 62ms). `json_agg`로 한 행·한 컬럼으로 받아 **지도 이동 1회 1.4~1.9초 → 200~570ms**로 줄였습니다.
+
+### 5.5 "표가 없으면 오류가 아니라 그 기능만 꺼진다"
+- 신규 기능 테이블(회원·목표가·임장·첨부 등)은 **`to_regclass`로 존재를 확인하고 60초마다 재확인**합니다. 테이블이 없으면 그 기능의 상태 응답이 `ready: false`가 되고 **화면이 해당 버튼을 숨길 뿐**, 나머지 서비스는 그대로 동작합니다.
+- 덕분에 DDL 실행 권한을 가진 담당자가 스크립트를 돌리면 **재기동 없이** 기능이 켜지고, 아직 돌리지 않은 환경에서도 배포가 안전합니다.
+- 같은 원칙을 DB 접속 정보에도 적용했습니다 — 접속 정보가 없어도 서비스는 기동되고 조회만 `503 NOT_CONFIGURED`로 답합니다. 기동 자체를 막으면 **화면이 그 사실조차 알릴 수 없기** 때문입니다.
+
+### 5.6 전 화면 모바일 대응 — 한 기준, 네 저장소
+- 프론트 네 곳(허브 · 지도 · API 센터 · 부동산)이 **좁은 화면의 경계로 760px 하나**를 공유합니다. React 저장소는 `useIsPhone`(`matchMedia`), 무빌드 정적 저장소인 지도는 `css/layouts/mobile.css`에서 같은 값을 씁니다.
+- 받아들일 수 있는 상태를 **측정 가능한 네 가지**로 정의했습니다: ① `scrollWidth > clientWidth`가 아닐 것 ② 어떤 요소도 화면 밖에 숨지 않을 것(`getBoundingClientRect().right`) ③ 옆칸(패널·목록)은 폰에서 **화면을 덮는 창**이거나 위아래로 세울 것 ④ 데스크톱이 그대로일 것.
+- 검증은 헤드리스 브라우저로 **360 · 390 · 430 · 768 · 1500** 다섯 폭에서 자동 측정하고 화면을 캡처해 확인합니다.
+### 5.7 GitOps 기반 배포 자동화
 - 개발자가 서비스 저장소에 코드를 푸시하면 Jenkins가 Docker 이미지를 빌드하여 NCP Container Registry에 푸시하고, 매니페스트 저장소(`sj-lab-k8s-manifests`)의 `values.yaml` 내 `image.tag`를 자동 갱신합니다.
 - ArgoCD가 매니페스트 저장소의 변경을 감지하여 실시간 Auto-Sync 및 Self-Heal을 수행하며 클러스터 무중단 롤아웃을 완성합니다.
 
