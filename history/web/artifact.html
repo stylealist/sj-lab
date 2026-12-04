@@ -682,7 +682,8 @@
       <button type="button" class="vchip" role="tab" data-ver="4.52" aria-controls="pane-v4.52" title="첫 화면 네 묶음의 카드 자리를 정리했다 — 게이트웨이 상태 띠를 시스템 안으로, 개발 로그를 관리로, GeoServer 를 마지막으로, 부동산을 포트폴리오 맨 앞으로"><span class="pv">v4.52</span><span class="pt">카드 자리 정리</span></button>
       <button type="button" class="vchip" role="tab" data-ver="4.53" aria-controls="pane-v4.53" title="게이트웨이를 새 빌드로 재기동하고, 상태 표시를 다른 카드와 똑같은 크기로 맞췄다 — 작은 카드에서 넓은 띠를 거쳐 세 번 만에 자리를 잡았다"><span class="pv">v4.53</span><span class="pt">같은 모양으로</span></button>
       <button type="button" class="vchip" role="tab" data-ver="4.54" aria-controls="pane-v4.54" title="작업 로그를 휴대폰에서 열면 버전 목록이 화면 위쪽을 거의 다 차지했다 — 접은 채로 열리고 고르면 저절로 접힌다"><span class="pv">v4.54</span><span class="pt">목록 접기</span></button>
-      <button type="button" class="vchip" role="tab" data-ver="4.55" aria-controls="pane-v4.55" title="이 로그는 팀에 링크로 돌리는 글인데 개발자끼리 쓰는 말과 끝맺지 않은 제목이 그대로 남아 있었습니다 — 낱말 1,015곳을 일상 말로 바꾸고 제목 323개를 문장으로 고쳤습니다"><span class="pv">v4.55<span class="dot" title="최신" aria-label="최신"></span></span><span class="pt">쉬운 말로</span></button>
+      <button type="button" class="vchip" role="tab" data-ver="4.55" aria-controls="pane-v4.55" title="이 로그는 팀에 링크로 돌리는 글인데 개발자끼리 쓰는 말과 끝맺지 않은 제목이 그대로 남아 있었습니다 — 낱말 1,015곳을 일상 말로 바꾸고 제목 323개를 문장으로 고쳤습니다"><span class="pv">v4.55</span><span class="pt">쉬운 말로</span></button>
+      <button type="button" class="vchip" role="tab" data-ver="4.56" aria-controls="pane-v4.56" title="첫 화면의 담긴 내용은 그대로 두고 보이는 순서와 무게를 다시 잡았습니다 — 화면을 덮던 큰 상자를 걷어내고 먼저 눌러 보라고 내놓는 것을 크게 했습니다"><span class="pv">v4.56<span class="dot" title="최신" aria-label="최신"></span></span><span class="pt">첫 화면 개편</span></button>
     </div>
     </div>
   </div>
@@ -13365,6 +13366,103 @@ response = requests.get("https://api.sj-lab.co.kr/open-api/v1/convenience-store"
 </section>
 </div>
 
+<!-- ===================== v4.56 ===================== -->
+<div class="vpane" data-ver="4.56" id="pane-v4.56" hidden>
+<header class="masthead">
+  <div class="wrap">
+    <div class="stamp">
+      <span class="ver">v4.56</span>
+      <span>2026-12-04</span>
+      <span>첫 화면 개편</span>
+    </div>
+    <h1>첫 화면을 다시 짰습니다</h1>
+    <p class="plainline">담긴 내용은 그대로 두고 <b>보이는 순서와 무게</b>를 다시 잡았습니다</p>
+    <p class="dek">
+      화면을 덮던 큰 상자를 걷어내고, 가장 먼저 눌러 보라고 내놓는 것을 크게 했습니다.
+      카드도 글도 하나 빠짐없이 그대로입니다.
+    </p>
+    <dl class="facts">
+      <div><dt>내용이 쓰는 폭</dt><dd class="ok">620px → 1,152px</dd></div>
+      <div><dt>카드 수</dt><dd class="ok">13개 그대로</dd></div>
+      <div><dt>확인한 폭</dt><dd class="ok">다섯 가지 모두 넘침 0</dd></div>
+      <div><dt>콘솔 오류</dt><dd class="ok">0건</dd></div>
+    </dl>
+  </div>
+</header>
+
+<section class="band">
+  <div class="wrap">
+    <p class="eyebrow">하나</p>
+    <h2>무엇이 달라졌습니다</h2>
+    <div class="tbl">
+      <table>
+        <thead><tr><th>무엇</th><th>전</th><th>후</th></tr></thead>
+        <tbody>
+          <tr><td>내용이 쓰는 폭</td><td>1,485px 화면에서 <b>620px</b> 상자 안</td><td><b>1,152px</b> 격자가 화면을 그대로</td></tr>
+          <tr><td>사이트 이름</td><td>본문 안에만 — 내려가면 사라짐</td><td><b>위에 붙어 따라옴</b>(접속자·로그아웃도 함께)</td></tr>
+          <tr><td>포트폴리오</td><td>관리·시스템과 <b>같은 크기</b></td><td><b>큰 카드 두 장이 한 줄을 꽉</b> 채움</td></tr>
+          <tr><td>묶음 머리말</td><td>폭 전체를 가로지르는 선이 먼저</td><td><b>색 막대 · 이름 · 설명 · 개수</b> 한 줄</td></tr>
+          <tr><td>아이콘</td><td>60px <b>원</b></td><td>44px <b>둥근 네모</b>(이름이 먼저 읽히게)</td></tr>
+          <tr><td>어디로 가는지</td><td>눌러 봐야 알 수 있음</td><td>모서리 화살표 — 안쪽 →, 바깥 ↗</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section class="band alt">
+  <div class="wrap">
+    <p class="eyebrow">둘</p>
+    <h2>고치면서 부딪힌 것이 둘 있습니다</h2>
+    <div class="flow">
+      <div class="frow"><span class="fk">가로줄</span><span class="fv">바탕 무늬가 <b>화면 높이마다 다시 시작</b>해 선이 보였습니다(문서 1,554px · 화면 1,000px 일 때 y=1000). 무늬를 한 번만 그리게 했습니다</span></div>
+      <div class="frow"><span class="fk">사라지던 색</span><span class="fv">큰 카드에 옅게 깐 색이 <b>마우스를 올리는 순간 사라졌습니다</b> — 색을 바꾸는 한 줄이 무늬까지 덮어쓰기 때문입니다. 색만 바꾸도록 고쳤습니다</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap">
+    <p class="eyebrow">셋</p>
+    <h2>탭 아이콘도 바꿨습니다</h2>
+    <p>
+      종전 아이콘은 카드 네 개의 색을 2×2 로 담고 있었는데, <b>그중 둘(3D · Lab)은 이미
+      없어진 기능</b>이었습니다. 가리키는 것이 없는 그림이었던 셈입니다.
+      지금은 머리말의 표식과 <b>같은 모양</b> 하나입니다.
+    </p>
+  </div>
+</section>
+
+<section class="band alt">
+  <div class="wrap">
+    <p class="eyebrow">넷</p>
+    <h2>시스템 순서를 정했습니다</h2>
+    <p>
+      GitHub → Jenkins → ArgoCD → 쿠버네티스 → QFieldCloud → GeoServer → Eureka →
+      API 게이트웨이.
+    </p>
+    <p>
+      코드를 올리는 곳에서 시작해 <b>빌드 → 배포 → 돌아가는 곳</b>으로 흐르고, 현장
+      데이터와 지도 서버를 지나 <b>서비스 등록 · 입구</b>로 끝납니다. 종전에는 게이트웨이가
+      맨 앞이었습니다.
+    </p>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap">
+    <p class="eyebrow">다섯</p>
+    <h2>확인한 것</h2>
+    <dl class="facts">
+      <div><dt>가로 넘침</dt><dd class="ok">다섯 폭 모두 없음</dd></div>
+      <div><dt>카드 수</dt><dd class="ok">어느 폭에서나 13개</dd></div>
+      <div><dt>키보드</dt><dd class="ok">13개 전부 닿음</dd></div>
+      <div><dt>게이트웨이</dt><dd class="ok">정상 연결 8~17ms</dd></div>
+    </dl>
+  </div>
+</section>
+</div>
+
 <footer>
   <div class="wrap">
     <p class="k">접속 URL</p>
@@ -13376,7 +13474,7 @@ response = requests.get("https://api.sj-lab.co.kr/open-api/v1/convenience-store"
       <li><em>운영 로그인 페이지</em><span class="url">https://api.sj-lab.co.kr/auth/login.html</span></li>
       <li><em>sj-lab-authserver</em><span class="url">https://github.com/stylealist/sj-lab-authserver</span></li>
       <li><em>API 센터</em><span class="url">https://sj-lab.co.kr/openapi/</span></li>
-      <li><em>기록 원본</em><span class="url">sj-lab/history/history_v1.0.md ~ v1.35.md, v2.0.md ~ v4.55.md</span></li>
+      <li><em>기록 원본</em><span class="url">sj-lab/history/history_v1.0.md ~ v1.35.md, v2.0.md ~ v4.56.md</span></li>
     </ul>
     <p class="colophon">
       총괄 허브 <code>C:\developer\workspace\sj-lab</code> 기준 · 저장과 push는 사용자가 요청할 때만 수행합니다 ·
