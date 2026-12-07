@@ -86,7 +86,8 @@
 | `DELETE /map/qfield/office-works/{workId}/photos/{photoId}` | `QfieldOfficeWorkPhotoController` | `map.facility_office_work_photo` (소프트 삭제) | 프론트 내업 화면 |
 | `GET /check` | `GatewayCheckController`(sj-lab-apigateway) | 없음(게이트웨이가 직접 답함) | `sj-lab-hub` 첫 화면 상태 띠 |
 | `GET /open-api/catalog` | `ApiCatalogController`(sj-lab-openapi) | 없음(정적 JSON) | `sj-lab-openapi-web` 전체 화면 |
-| `GET /open-api/v1/...` (12개) | `ApiProxyController`(sj-lab-openapi) | mapservice-rest `/map/**` 중계 | `sj-lab-openapi-web` 실행해보기 |
+| `GET /open-api/v1/...` (23개) | `ApiProxyController`(sj-lab-openapi) | mapservice-rest `/map/**` · sj-lab-estate `/estate/**` 중계 | `sj-lab-openapi-web` 실행해보기 |
+| `GET /open-api/v1/estate/{propertyType}/...` (11개) | 같음 | sj-lab-estate 중계 — 매매·전월세·순위·단지(검색·상세·추세·내역) | **집계가 무거운 것은 `sggCd`·`sidoCd` 필수** |
 | `GET /open-api/v1/{편의점·버스정류장·CCTV·약국·병원·관공서}?bbox=&limit=` | `ApiProxyController` | 위와 같음 | **`bbox` 필수**(없으면 400 `MISSING_PARAMETER`) |
 | `GET /map/admin-area/sido` | `QfieldFacilityController` | `public.g_sido` | `map-facility.js` |
 | `GET /map/admin-area/sgg?sidoCd=` | `QfieldFacilityController` | `public.g_sgg` | `map-facility.js` |
@@ -100,8 +101,8 @@
 | `GET /estate/{propertyType}/rent/monthly?...` | 같음 | `estate.v_apt_rent_monthly` | 전월세 추세 |
 | `GET /estate/{propertyType}/trade/ranking?sidoCd=...` | 같음 | `estate.apt_trade` | 지역 순위(시도 범위) |
 | `GET /estate/{propertyType}/complexes?sggCd=&umdNm=&q=` | 같음 | `estate.apt_trade` | 단지 찾기 |
-| `GET /estate/{propertyType}/complexes/search?q=&limit=` | 같음 | `estate.apt_complex` + `public.g_sgg` (메모리 색인 6시간) | 지도 위 전국 단지 검색(`ComplexSearch.js`) |
-| `GET /estate/{propertyType}/complexes/{aptSeq}` | 같음 | `estate.apt_trade`, 매매가 없으면 `estate.apt_rent` | 단지 기본 + 평형별 요약(`trade_available`) |
+| `GET /estate/{propertyType}/complexes/search?q=&limit=` | 같음 | `estate.apt_complex` + `public.g_sgg` (메모리 색인 6시간) | 지도 위 전국 단지 검색 — **이름·지번·도로명**(`ComplexSearch.js`, `matched_by`) |
+| `GET /estate/{propertyType}/complexes/{aptSeq}` | 같음 | `estate.apt_trade`, 매매가 없으면 `estate.apt_rent` | 단지 기본 + 평형별 요약(`trade_available`, `sgg_cd`·`sgg_nm`) |
 | `GET /estate/{propertyType}/complexes/{aptSeq}/monthly` | 같음 | `estate.apt_trade` | 단지(평형) 매매 추세 |
 | `GET /estate/{propertyType}/complexes/{aptSeq}/rent/monthly` | 같음 | `estate.apt_rent` | 단지(평형) 전월세 추세 |
 | `GET /estate/{propertyType}/complexes/{aptSeq}/trades` | 같음 | `estate.apt_trade` | 단지(평형) 매매 거래 내역 |
@@ -137,7 +138,10 @@
 - 실측(별도 포트 8101 격리 검증): `localhost:3000`·`sj-lab.co.kr` → 200 + `Access-Control-Allow-Origin`,
   허용 밖 오리진 → 403(기존 정책 유지), 기존 `/map/check` 라우팅도 그대로 200.
 **공개 API(`sj-lab-openapi`, 게이트웨이 `/open-api/**`)**: 지도·시설물 데이터를 외부에서 쓸 수 있게 여는 서비스다. `GET /open-api/catalog` 가 공개 API 목록(경로·파라미터·예시)을 내려주고, 활용 페이지는 그 JSON으로 화면을 그린다. `GET /open-api/v1/...` 는 카탈로그에 **정의된 경로·파라미터만** mapservice-rest 로 올려보내고 응답을 그대로 전달한다 (정의 밖은 404·400). **DB를 직접 읽지 않는다** — 같은 SQL이 두 저장소에 생기면 뷰가 바뀔 때 한쪽만 고쳐지기 때문이다.
-- 공개 범위는 `src/main/resources/catalog/api-catalog.json` 한 파일이 정한다(현재 12개, 모두 GET). 공공데이터 6종 · 시설물 목록/상세/아이콘 · 행정구역 3단계. **내업 쓰기·사진·첨부 중계는 열지 않는다.**
+- 공개 범위는 `src/main/resources/catalog/api-catalog.json` 한 파일이 정한다(현재 23개, 모두 GET). 공공데이터 6종 · 시설물 목록/상세/아이콘 · 행정구역 3단계 · **부동산 실거래 11개**. **내업 쓰기·사진·첨부 중계는 열지 않는다.**
+  - **원천이 둘이 됐다**(2026-12-08). 부동산은 `mapservice-rest` 가 아니라 `sj-lab-estate` 가 가지고 있어, 카탈로그 항목의 `upstreamService`(`map`/`estate`, 생략하면 `map`)가 어느 쪽을 부를지 정한다. 주소는 `openapi.upstream.base-url` 과 `openapi.upstream.services.<이름>` 이다. **DB 를 직접 읽지 않는 규칙은 그대로다** — 어느 쪽이든 그 서비스를 불러 중계한다.
+  - **부동산에서 연 것과 열지 않은 것**: 매매 목록/월별 · 전월세 월별 · 지역 순위 · 단지(지역 목록·전국 검색·상세·평형 추세·거래 내역)를 열었다. **지역 코드·이름은 넣지 않는다** — 행정구역 묶음과 같은 값이라(강남구 읍면동 14개가 이름까지 일치) 같은 것이 두 군데 있으면 어느 쪽이 맞는지 고르는 일이 쓰는 사람 몫이 된다. 적재 현황(`/meta`)도 거래 자료가 아니라 수집이 언제 돌았는지 같은 운영 정보라 넣지 않는다(2026-12-08 사용자 지적). **회원 기능(`/estate/member/**`)은 로그인이 필요한 개인 기록이라 열지 않는다.** 지도용 경계·핀(`/estate/{type}/map/**`)도 열지 않았다 — 전국 시도 집계가 캐시에 없으면 28초라 외부에 열기에는 위험하다.
+  - **집계가 무거운 API 는 지역이 필수다**: 매매 목록·매매 월별·전월세 월별은 `sggCd`, 지역 순위는 `sidoCd`. 공공데이터 6종의 `bbox` 와 같은 이유다(호출자 한 명이 서비스를 흔들 수 있다).
 - **공공데이터 6종은 `bbox` 필수(카탈로그 v1.1, 2026-09-30)** — 없이 부르면 `400 MISSING_PARAMETER`. 전국을 통째로 조립하면 응답이 수십 MB(버스정류장 85MB·병원 61MB)라 원천 호출이 `read-timeout-ms: 20000`을 넘기고, 외부에 열린 API라 호출자 한 명이 서비스를 흔들 수 있다. `limit`은 선택(기본 3000·최대 20000). 되돌리려면 `sj-lab-openapi/CLAUDE.md`의 같은 항목도 함께 볼 것.
 - **브라우저에서 부를 수 있다(2026-09-30)** — 게이트웨이가 `/open-api/**`에만 CORS 오리진을 열었다. `allowedOrigins: "*"` + `allowCredentials: false`, `GET`·`OPTIONS`만, 요청 헤더는 `Content-Type`·`X-API-Key`만. 그 밖의 경로는 종전처럼 sj-lab 도메인 3개만 허용(그 외 Origin은 403). 설정 맵에서 `'[/open-api/**]'`가 `'[/**]'`보다 **먼저** 와야 한다 — 처음 맞는 패턴이 이기므로 순서가 바뀌면 다시 403이 된다.
   - **키 API(`/open-api/keys`, `/open-api/keys/**`)는 그보다 더 앞에 따로 열어야 한다**(2026-10-01). 이 경로는 `POST`·`DELETE`와 `Authorization` 헤더를 쓰는데, 위의 공개 블록은 `GET`·`OPTIONS`에 헤더 2개만 허용하므로 `/open-api/**`에 먹히면 **예비요청이 403**이 되어 운영 화면에 "Failed to fetch"가 난다(실제 발생). 키 API 블록은 오리진을 sj-lab 도메인 + 로컬 4000·4100으로 두고 `allowCredentials: true`로 둔다.
@@ -376,6 +380,18 @@
     시점의 최근 계약일"을 적어 두고 그보다 뒤의 거래를 센다. 단지마다 따로 묻지 않고
     `left join lateral` 로 한 질의에 가져오며, **2026-11-17 의 `(sgg_cd, apt_seq)` 인덱스가 전제다**
     (없으면 단지 하나에 2초). 밀어 주는 알림(푸시·메일)은 아니고 화면 배지다.
+- **단지 검색이 주소도 받는다**(2026-12-08). 이름을 모르고 "대치동 316" · "삼성로 212" 만
+  아는 경우를 받지 못했다. 메모리 색인에 지번 주소(시군구+읍면동+번지)와 도로명 주소(도로명+
+  건물번호)를 함께 담고, **이름에서 못 찾을 때만** 그 둘로 찾는다 — 같은 순위에 두면
+  "테헤란로" 로 쳤을 때 그 이름의 단지가 주소 수백 건에 밀린다. 응답에 `address_jibun`·
+  `address_road`·`matched_by`(`name`/`address`)가 더해지고, 화면은 **주소로 걸린 줄에만**
+  주소를 보여 준다. 건물번호는 원천이 `00310` 처럼 0 으로 채워 주므로 **앞의 0 을 떼고** 비교한다.
+  단지 상세에도 `sgg_cd`·`sgg_nm` 이 더해졌다(이름은 캐시에 있을 때만, 없으면 `null`).
+- **임장 기록을 한 장짜리 보고서로 뽑는다**(2026-12-04, 색 맞춤 2026-12-08, 화면 쪽 기능).
+  **새 API 는 없다** — 화면이 새 창에 보고서 HTML 을 그리고 브라우저 인쇄의 "PDF 로 저장" 을
+  쓴다(`sj-lab-estate-web/src/components/visitReport.js`). 사진은 출입증이 있어야 받을 수 있어
+  화면이 받아 **글자(data URL)로 바꿔** 넣는다. 색·구성은 사이트와 같고 본문 바탕만 흰색이다.
+
 - **지도용 좌표는 따로 받는다**(2026-10-14 준비 완료, 키 발급 대기). 실거래 API 가 좌표를 주지 않아 단지 4.5만 개를 지오코딩해 `estate.apt_complex` 에 넣는다 — scheduler 의 `/scheduler/estate/complex/*` 와 `scripts/estate-geocode.ps1`. 절차·함정은 `docs/estate-geocode-workflow.md`, 왜 그 API 인지는 `docs/estate-map-plan.md`.
 - **휴대폰에서 쓸 수 있다**(2026-12-02). 그 전에는 화면 폭 390px 에서 **문서가 794px 로 넓어져
   전체가 축소**돼 보였다(헤더가 가로로 넘쳐서). **임장 체크리스트는 현장에서 폰으로 쓰는

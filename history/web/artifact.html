@@ -1,3 +1,4 @@
+<!DOCTYPE html>
 <!--
   **휴대폰에서 열 수 있어야 한다**(2026-12-03 사용자 요청).
   이 줄이 없으면 브라우저가 980px 짜리 화면으로 그린 뒤 통째로 축소해 글자가 읽히지 않는다
@@ -684,7 +685,9 @@
       <button type="button" class="vchip" role="tab" data-ver="4.54" aria-controls="pane-v4.54" title="작업 로그를 휴대폰에서 열면 버전 목록이 화면 위쪽을 거의 다 차지했다 — 접은 채로 열리고 고르면 저절로 접힌다"><span class="pv">v4.54</span><span class="pt">목록 접기</span></button>
       <button type="button" class="vchip" role="tab" data-ver="4.55" aria-controls="pane-v4.55" title="이 로그는 팀에 링크로 돌리는 글인데 개발자끼리 쓰는 말과 끝맺지 않은 제목이 그대로 남아 있었습니다 — 낱말 1,015곳을 일상 말로 바꾸고 제목 323개를 문장으로 고쳤습니다"><span class="pv">v4.55</span><span class="pt">쉬운 말로</span></button>
       <button type="button" class="vchip" role="tab" data-ver="4.56" aria-controls="pane-v4.56" title="첫 화면의 담긴 내용은 그대로 두고 보이는 순서와 무게를 다시 잡았습니다 — 화면을 덮던 큰 상자를 걷어내고 먼저 눌러 보라고 내놓는 것을 크게 했습니다"><span class="pv">v4.56</span><span class="pt">첫 화면 개편</span></button>
-      <button type="button" class="vchip" role="tab" data-ver="4.57" aria-controls="pane-v4.57" title="카드 한 줄 설명만으로는 무엇을 하는 곳인지 알 수 없었습니다 — 모서리에 물음표 단추를 붙여 왜 만들었고 무엇을 할 수 있는지를 열어 보게 했습니다"><span class="pv">v4.57<span class="dot" title="최신" aria-label="최신"></span></span><span class="pt">이게 뭐예요?</span></button>
+      <button type="button" class="vchip" role="tab" data-ver="4.57" aria-controls="pane-v4.57" title="카드 한 줄 설명만으로는 무엇을 하는 곳인지 알 수 없었습니다 — 모서리에 물음표 단추를 붙여 왜 만들었고 무엇을 할 수 있는지를 열어 보게 했습니다"><span class="pv">v4.57</span><span class="pt">이게 뭐예요?</span></button>
+      <button type="button" class="vchip" role="tab" data-ver="4.58" aria-controls="pane-v4.58" title="집을 보러 다닐 때 손에 든 것은 이름이 아니라 주소였습니다 — 주소로도 단지를 찾게 하고, 현장에서 매긴 점수와 사진을 한 장짜리 보고서로 뽑게 했습니다"><span class="pv">v4.58</span><span class="pt">주소 검색 · 임장 보고서</span></button>
+      <button type="button" class="vchip" role="tab" data-ver="4.59" aria-controls="pane-v4.59" title="공개 API 가 지도 데이터만 중계하고 있었습니다 — 원천을 이름으로 골라 부르게 바꾸고 부동산 실거래 11가지를 함께 열었습니다(행정구역과 겹치던 셋은 도로 뺐습니다)"><span class="pv">v4.59<span class="dot" title="최신" aria-label="최신"></span></span><span class="pt">부동산도 공개 API 로</span></button>
     </div>
     </div>
   </div>
@@ -13558,6 +13561,231 @@ response = requests.get("https://api.sj-lab.co.kr/open-api/v1/convenience-store"
 </section>
 </div>
 
+<!-- ===================== v4.58 ===================== -->
+<div class="vpane" data-ver="4.58" id="pane-v4.58" hidden>
+<header class="masthead">
+  <div class="wrap">
+    <div class="stamp">
+      <span class="ver">v4.58</span>
+      <span>2026-12-08</span>
+      <span>주소 검색 · 임장 보고서</span>
+    </div>
+    <h1>주소로도 찾고, 본 것을 한 장으로 뽑습니다</h1>
+    <p class="plainline">손에 든 것은 단지 이름이 아니라 <b>주소</b>인 경우가 많습니다</p>
+    <p class="dek">
+      지도 위 검색창이 지번 · 도로명 주소도 받습니다. 그리고 현장에서 매긴 점수와 사진을
+      한 장짜리 보고서로 뽑아 인쇄하거나 PDF 로 저장합니다.
+    </p>
+    <dl class="facts">
+      <div><dt>찾는 방법</dt><dd class="ok">이름 · 지번 · 도로명</dd></div>
+      <div><dt>보고서</dt><dd class="ok">새 창 → 인쇄 · PDF</dd></div>
+      <div><dt>새로 들인 프로그램</dt><dd class="ok">없음</dd></div>
+      <div><dt>콘솔 오류</dt><dd class="ok">0건</dd></div>
+    </dl>
+  </div>
+</header>
+
+<section class="band">
+  <div class="wrap">
+    <p class="eyebrow">하나</p>
+    <h2>주소로 단지를 찾습니다</h2>
+    <p>
+      종전에는 <b>단지 이름만</b> 찾을 수 있었습니다. 그런데 집을 보러 다닐 때 손에 들고
+      있는 것은 “대치동 316” 이나 “삼성로 212” 같은 주소인 경우가 많습니다.
+      이름을 모르면 지도를 눈으로 훑어 찾아야 했습니다.
+    </p>
+    <div class="flow">
+      <div class="frow"><span class="fk">담은 것</span><span class="fv">미리 담아 둔 단지 목록에 <b>지번 주소</b>(시군구+읍면동+번지)와 <b>도로명 주소</b>(도로명+건물번호)를 함께 넣었습니다</span></div>
+      <div class="frow"><span class="fk">순서</span><span class="fv"><b>이름이 먼저입니다.</b> 같은 순위에 두면 “테헤란로” 로 쳤을 때 그 이름의 단지가 주소에 걸린 수백 건에 밀려 내려갑니다</span></div>
+      <div class="frow"><span class="fk">보여 줄 때</span><span class="fv"><b>주소로 찾았을 때만</b> 주소를 적습니다. 이름으로 찾았는데 주소가 뜨면 왜 나온 줄인지 알 수 없습니다</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="band alt">
+  <div class="wrap">
+    <p class="eyebrow">둘</p>
+    <h2>임장 기록을 한 장으로 뽑습니다</h2>
+    <p>
+      현장에서 매긴 점수와 사진이 <b>화면 안에만</b> 있었습니다. 같이 보러 간 사람에게 보여
+      주거나 나중에 몇 군데를 모아 보려면 단지마다 다시 열어야 했습니다.
+    </p>
+    <div class="flow">
+      <div class="frow"><span class="fk">담는 것</span><span class="fv">단지 이름 · 주소 · 다녀온 날 / 항목별 별점과 평균 / 한 줄평과 메모 / 사진 최대 8장</span></div>
+      <div class="frow"><span class="fk">만드는 법</span><span class="fv">새 창에 보고서를 그리고 브라우저 인쇄를 띄웁니다 — <b>“PDF 로 저장” 이 이미 들어 있습니다</b></span></div>
+      <div class="frow"><span class="fk">안 넣은 것</span><span class="fv">PDF 만드는 프로그램. 한글 글꼴까지 따로 실어야 해 사이트가 수백 KB 무거워집니다</span></div>
+      <div class="frow"><span class="fk">쓰는 값</span><span class="fv"><b>화면에 보이는 값</b>으로 만듭니다 — 점수를 고치고 바로 뽑을 때 저장된 옛 값이 나오면 안 됩니다</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap">
+    <p class="eyebrow">셋</p>
+    <h2>만들면서 걸린 것</h2>
+    <div class="flow">
+      <div class="frow"><span class="fk">창이 안 열림</span><span class="fv">사진을 받는 데 몇 백 ms 가 걸리는데 그 뒤에 창을 열면 브라우저가 <b>사람이 누른 것으로 보지 않아</b> 막습니다. 빈 창을 먼저 열어 “만드는 중” 을 적어 둡니다</span></div>
+      <div class="frow"><span class="fk">사진이 빔</span><span class="fv">첨부는 출입증이 있어야 받을 수 있어 새 창이 주소만으로는 못 가져옵니다. 지금 창에서 받아 <b>글자로 바꿔</b> 넣습니다</span></div>
+      <div class="frow"><span class="fk">주소가 반쪽</span><span class="fv">단지 표에는 시군구 <b>코드만</b> 있어 “대치동 316” 으로만 나왔습니다. 이름을 함께 내려주도록 고쳤습니다</span></div>
+      <div class="frow"><span class="fk">00212</span><span class="fv">원천의 건물번호가 <b>0 으로 채워져</b> 있어 “212” 로 쳐도 맞지 않았습니다. 앞의 0 을 떼고 비교합니다</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="band alt">
+  <div class="wrap">
+    <p class="eyebrow">넷</p>
+    <h2>보고서 색을 사이트와 맞췄습니다</h2>
+    <p>
+      처음 만든 보고서는 회색 톤이라 <b>사이트와 남남으로 보였습니다.</b> 머리말을 사이트
+      헤더와 같은 남색 띠로 바꾸고 강조색도 같은 파랑, 별은 노랑으로 맞췄습니다.
+    </p>
+    <div class="flow">
+      <div class="frow"><span class="fk">본문 바탕</span><span class="fv"><b>흰색으로 둡니다.</b> 종이로 뽑을 때 남색을 깔면 잉크를 통째로 먹고 글자도 흐려집니다</span></div>
+      <div class="frow"><span class="fk">인쇄할 때</span><span class="fv">브라우저는 <b>배경색을 지우는 것이 기본</b>이라 그대로 두면 남색 띠가 하얗게 빠집니다 — 띠와 강조 상자에만 “색을 그대로” 를 걸었습니다</span></div>
+      <div class="frow"><span class="fk">줄 맞추기</span><span class="fv">인쇄할 때는 단추 줄을 빼고 <b>띠와 본문의 왼쪽 끝</b>을 맞춥니다</span></div>
+      <div class="frow"><span class="fk">폰</span><span class="fv">좁으면 머리말을 위아래로 세우고 사진을 한 줄에 하나씩 놓습니다</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap">
+    <p class="eyebrow">다섯</p>
+    <h2>확인한 것</h2>
+    <dl class="facts">
+      <div><dt>“대치동 316”</dt><dd class="ok">은마 · 삼성로 212</dd></div>
+      <div><dt>“테헤란로”</dt><dd class="ok">이름이 먼저, 그다음 주소</dd></div>
+      <div><dt>인쇄 모양</dt><dd class="ok">단추 사라짐 · 띠 남음</dd></div>
+      <div><dt>가로 넘침</dt><dd class="ok">여섯 폭 모두 없음</dd></div>
+    </dl>
+  </div>
+</section>
+</div>
+
+<!-- ===================== v4.59 ===================== -->
+<div class="vpane" data-ver="4.59" id="pane-v4.59" hidden>
+<header class="masthead">
+  <div class="wrap">
+    <div class="stamp">
+      <span class="ver">v4.59</span>
+      <span>2026-12-08</span>
+      <span>부동산도 공개 API 로</span>
+    </div>
+    <h1>부동산 실거래를 밖에서도 부를 수 있게 했습니다</h1>
+    <p class="plainline">공개 API 가 지금까지는 <b>지도 데이터만</b> 중계했습니다</p>
+    <p class="dek">
+      부동산 실거래 11가지를 함께 열었습니다. 공개 항목이 12개에서 23개가 됐습니다.
+    </p>
+    <dl class="facts">
+      <div><dt>공개 항목</dt><dd class="ok">12개 → 23개</dd></div>
+      <div><dt>새로 만든 화면·서버</dt><dd class="ok">없음</dd></div>
+      <div><dt>기존 12개</dt><dd class="ok">한 글자도 안 고침</dd></div>
+      <div><dt>테스트 · 빌드</dt><dd class="ok">통과 · 성공</dd></div>
+    </dl>
+  </div>
+</header>
+
+<section class="band">
+  <div class="wrap">
+    <p class="eyebrow">하나</p>
+    <h2>왜 손이 더 갔습니다</h2>
+    <p>
+      공개 API 는 “목록에 한 줄 적으면 끝” 인 구조였습니다. 그런데 그 한 줄이 가리키는
+      <b>자료를 가진 곳이 지도 서비스 하나로 박혀</b> 있었습니다. 부동산 자료는 다른 서비스가
+      들고 있어서, 어느 곳에서 가져올지 <b>이름으로 고르는</b> 구조로 먼저 바꿔야 했습니다.
+    </p>
+    <div class="flow">
+      <div class="frow"><span class="fk">항목에 이름</span><span class="fv">지도인지 부동산인지 적습니다. <b>적지 않으면 지도</b>라 기존 12개는 한 글자도 안 고쳤습니다</span></div>
+      <div class="frow"><span class="fk">주소</span><span class="fv">설정에 한 줄</span></div>
+      <div class="frow"><span class="fk">부르는 쪽</span><span class="fv">기동할 때 하나로 정하던 것을 <b>부를 때 주소를 보고</b> 고르게 — 한쪽은 서비스 이름, 다른 쪽은 실제 주소일 수 있습니다</span></div>
+    </div>
+    <p>
+      <b>자료를 담은 곳(DB)에 직접 붙지 않는 규칙은 그대로입니다</b> — 어느 쪽이든 그 서비스를
+      불러 받아서 넘깁니다.
+    </p>
+  </div>
+</section>
+
+<section class="band alt">
+  <div class="wrap">
+    <p class="eyebrow">둘</p>
+    <h2>연 것과 열지 않은 것</h2>
+    <div class="flow">
+      <div class="frow"><span class="fk">거래</span><span class="fv">매매 목록, 매매 월별 추세, 전월세 월별 추세, 지역 평균가 순위</span></div>
+      <div class="frow"><span class="fk">단지</span><span class="fv">지역 안 찾기, <b>전국 검색(이름·지번·도로명)</b>, 상세, 평형 추세, 거래 내역</span></div>
+    </div>
+    <p class="promptnote">
+      열지 않은 것 — <b>회원 기능</b>(관심 단지·메모·임장 기록)은 로그인이 필요한 개인
+      기록입니다. <b>지도용 경계·핀</b>은 전국 집계가 미리 계산돼 있지 않으면 28초라 밖에
+      열기에는 위험합니다.
+    </p>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap">
+    <p class="eyebrow">셋</p>
+    <h2>겹치는 것은 도로 뺐습니다</h2>
+    <p>
+      처음에는 14가지를 열었는데, <b>“그게 실제 부동산 자료냐, 행정구역이랑 겹치는 것
+      아니냐”</b> 는 지적을 받았습니다. 맞대어 보니 그랬습니다.
+    </p>
+    <div class="flow">
+      <div class="frow"><span class="fk">읍·면·동 목록</span><span class="fv">강남구 14개 — 행정구역 묶음과 <b>이름이 하나도 다르지 않았습니다</b></span></div>
+      <div class="frow"><span class="fk">시·군·구 목록</span><span class="fv">220개 — 코드·이름이 같습니다</span></div>
+      <div class="frow"><span class="fk">적재 현황</span><span class="fv">거래 자료가 아니라 <b>수집이 언제 돌았는지</b> 같은 운영 정보입니다</span></div>
+    </div>
+    <p>
+      겹치는 것을 빼면 남는 건 그 지역 <b>거래 건수</b> 하나뿐이라 셋 다 내렸습니다. 같은 것이
+      두 군데 있으면 <b>어느 쪽이 맞는지 고르는 일</b>이 쓰는 사람 몫이 됩니다.
+    </p>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap">
+    <p class="eyebrow">넷</p>
+    <h2>무거운 것은 지역을 필수로 뒀습니다</h2>
+    <p>
+      공공데이터 여섯 가지에 화면 범위를 필수로 둔 것과 같은 까닭입니다 — 밖에 열린 API 라
+      <b>한 사람이 서비스를 흔들 수 있습니다.</b>
+    </p>
+    <dl class="facts">
+      <div><dt>매매·전월세 추세</dt><dd class="ok">시·군·구 필수</dd></div>
+      <div><dt>지역 순위</dt><dd class="ok">시·도 필수</dd></div>
+      <div><dt>없이 부르면</dt><dd class="ok">990만 행을 다 읽어 수십 초</dd></div>
+      <div><dt>지금</dt><dd class="ok">400 과 함께 무엇이 없는지 알림</dd></div>
+    </dl>
+  </div>
+</section>
+
+<section class="band alt">
+  <div class="wrap">
+    <p class="eyebrow">다섯</p>
+    <h2>“search” 가 단지 번호로 읽혔습니다</h2>
+    <p>
+      단지 검색 주소는 단지 상세 주소와 모양이 같습니다(끝자리가 “search” 인지 단지 번호인지만
+      다릅니다). 지금까지는 <b>목록에 적어 둔 순서대로</b> 골라서, 줄 위치만 바뀌어도 조용히 다른
+      기능이 불릴 수 있었습니다. 이제 <b>더 구체적인 쪽</b>이 이깁니다.
+    </p>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap">
+    <p class="eyebrow">여섯</p>
+    <h2>확인한 것</h2>
+    <dl class="facts">
+      <div><dt>목록</dt><dd class="ok">그룹 4개 · 항목 23개</dd></div>
+      <div><dt>단지 검색 “대치동 316”</dt><dd class="ok">200 — 은마</dd></div>
+      <div><dt>지역 빼고 / 키 빼고</dt><dd class="ok">400 / 401</dd></div>
+      <div><dt>기존 지도 API</dt><dd class="ok">그대로 200</dd></div>
+    </dl>
+  </div>
+</section>
+</div>
+
 <footer>
   <div class="wrap">
     <p class="k">접속 URL</p>
@@ -13569,7 +13797,7 @@ response = requests.get("https://api.sj-lab.co.kr/open-api/v1/convenience-store"
       <li><em>운영 로그인 페이지</em><span class="url">https://api.sj-lab.co.kr/auth/login.html</span></li>
       <li><em>sj-lab-authserver</em><span class="url">https://github.com/stylealist/sj-lab-authserver</span></li>
       <li><em>API 센터</em><span class="url">https://sj-lab.co.kr/openapi/</span></li>
-      <li><em>기록 원본</em><span class="url">sj-lab/history/history_v1.0.md ~ v1.35.md, v2.0.md ~ v4.57.md</span></li>
+      <li><em>기록 원본</em><span class="url">sj-lab/history/history_v1.0.md ~ v1.35.md, v2.0.md ~ v4.59.md</span></li>
     </ul>
     <p class="colophon">
       총괄 허브 <code>C:\developer\workspace\sj-lab</code> 기준 · 저장과 push는 사용자가 요청할 때만 수행합니다 ·
