@@ -698,7 +698,10 @@
       <button type="button" class="vchip" role="tab" data-ver="4.67" aria-controls="pane-v4.67" title="나란히 비교를 지도 왼쪽 패널에서만 고를 수 있었습니다"><span class="pv">v4.67</span><span class="pt">마이페이지 비교</span></button>
       <button type="button" class="vchip" role="tab" data-ver="4.68" aria-controls="pane-v4.68" title="비교 창은 가격 옆에 내가 매긴 점수를 세우는 화면입니다"><span class="pv">v4.68</span><span class="pt">자리 옮김</span></button>
       <button type="button" class="vchip" role="tab" data-ver="4.69" aria-controls="pane-v4.69" title="임장 기록 탭은 가 본 고을 모아 보는 자리로 둡니다"><span class="pv">v4.69</span><span class="pt">자리 정리</span></button>
-      <button type="button" class="vchip" role="tab" data-ver="4.70" aria-controls="pane-v4.70" title="고쳐서 다시 받은 뒤에도 경고가 남아 있었습니다"><span class="pv">v4.70<span class="dot" title="최신" aria-label="최신"></span></span><span class="pt">문구 정리</span></button>
+      <button type="button" class="vchip" role="tab" data-ver="4.70" aria-controls="pane-v4.70" title="고쳐서 다시 받은 뒤에도 경고가 남아 있었습니다"><span class="pv">v4.70</span><span class="pt">문구 정리</span></button>
+      <button type="button" class="vchip" role="tab" data-ver="4.71" aria-controls="pane-v4.71" title="새 거래는 들어와야 보이는 배지였습니다"><span class="pv">v4.71</span><span class="pt">새 거래 알림</span></button>
+      <button type="button" class="vchip" role="tab" data-ver="4.72" aria-controls="pane-v4.72" title="표에 칸이 들어와 기능이 켜졌습니다 — 본 시점을 되돌려 실제로 한 통 받아 봤습니다"><span class="pv">v4.72</span><span class="pt">알림 받아보기</span></button>
+      <button type="button" class="vchip" role="tab" data-ver="4.73" aria-controls="pane-v4.73" title="단추에 적힌 '실거래' 가 사이트 이름과 같은 말이라 어디로 가는 단추인지 알려 주지 못했습니다"><span class="pv">v4.73<span class="dot" title="최신" aria-label="최신"></span></span><span class="pt">지도 단추</span></button>
     </div>
     </div>
   </div>
@@ -14509,6 +14512,191 @@ response = requests.get("https://api.sj-lab.co.kr/open-api/v1/convenience-store"
 </section>
 </div>
 
+<!-- ===================== v4.71 ===================== -->
+<div class="vpane" data-ver="4.71" id="pane-v4.71" hidden>
+<header class="masthead">
+  <div class="wrap">
+    <div class="stamp">
+      <span class="ver">v4.71</span>
+      <span>2026-12-08</span>
+      <span>새 거래 알림</span>
+    </div>
+    <h1>담아 둔 단지에 새 거래가 올라오면 카카오톡으로 알려 드립니다</h1>
+    <p class="plainline">"<b>이어서 진행해줘</b>" (앞에서 꼽은 다음 작업)</p>
+    <p class="dek">
+      지금까지 카카오톡으로 가는 알림은 <b>목표가 도달</b> 하나뿐이었습니다. "새 거래" 는
+      사이트에 들어와야 배지로 보였습니다 — 들어오지 않으면 모릅니다.
+    </p>
+    <dl class="facts">
+      <div><dt>켜는 곳</dt><dd class="ok">마이페이지 · 새 거래도 받기</dd></div>
+      <div><dt>기본값</dt><dd class="ok">꺼짐</dd></div>
+      <div><dt>보내는 방식</dt><dd class="ok">여러 곳이면 한 통으로</dd></div>
+      <div><dt>남은 일</dt><dd class="warn">표에 칸 2개 추가(미실행)</dd></div>
+    </dl>
+  </div>
+</header>
+
+<section class="band">
+  <div class="wrap">
+    <p class="eyebrow">하나</p>
+    <h2>이렇게 옵니다</h2>
+    <pre class="prompt">🏠 담아 둔 단지에 새 거래
+
+• 은마 34평 매매 34억 · 2026-11-20
+• 도곡렉슬 34평 전세 18억 · 2026-11-28
+• 삼성동힐스테이트 34평 월세 3,000만/196만 · 2026-12-02
+외 3곳</pre>
+    <p>월세는 <b>"보증금/월세"</b> 로 붙여 적습니다 — 보증금만 적으면 월세 거래가 싸 보입니다.</p>
+  </div>
+</section>
+
+<section class="band alt">
+  <div class="wrap">
+    <p class="eyebrow">둘</p>
+    <h2>이렇게 정한 이유가 있습니다</h2>
+    <div class="flow">
+      <div class="frow"><span class="fk">기본 꺼짐</span><span class="fv">목표가 도달은 드물지만 <b>새 거래는 흔합니다</b> — 저절로 켜지면 날마다 쪽지를 받습니다</span></div>
+      <div class="frow"><span class="fk">스위치 따로</span><span class="fv">하나로 묶으면 "목표가만 받고 싶다" 를 고를 수 없습니다</span></div>
+      <div class="frow"><span class="fk">한 통으로</span><span class="fv">단지마다 보내면 담아 둔 곳이 다섯이면 쪽지도 다섯 통입니다</span></div>
+      <div class="frow"><span class="fk">먼저 적고 보내기</span><span class="fv">서버가 여러 대일 때 두 번 갑니다 — <b>카카오톡은 취소할 수 없습니다</b></span></div>
+    </div>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap">
+    <p class="eyebrow">셋</p>
+    <h2>확인했고, 표에 칸 2개가 남았습니다</h2>
+    <dl class="facts">
+      <div><dt>스위치</dt><dd class="ok">켜고 끄기 · 안내 쪽지까지</dd></div>
+      <div><dt>쪽지 본문</dt><dd class="ok">자동 검사 4가지 통과</dd></div>
+      <div><dt>네 폭(360~1400)</dt><dd class="ok">가로 넘침 0 · 오류 0건</dd></div>
+      <div><dt>준비 전</dt><dd class="ok">스위치가 숨을 뿐 나머지는 그대로</dd></div>
+    </dl>
+    <p>
+      <b>db/estate/estate_member_new_deal.sql</b> 을 한 번 실행하면 재기동 없이 60초 안에
+      켜집니다. 그전에는 오류가 아니라 <b>이 기능만 꺼져</b> 있습니다.
+    </p>
+  </div>
+</section>
+</div>
+
+<!-- ===================== v4.72 ===================== -->
+<div class="vpane" data-ver="4.72" id="pane-v4.72" hidden>
+<header class="masthead">
+  <div class="wrap">
+    <div class="stamp">
+      <span class="ver">v4.72</span>
+      <span>2026-12-08</span>
+      <span>알림 받아보기</span>
+    </div>
+    <h1>새 거래 알림을 실제로 한 통 받아 봤습니다</h1>
+    <p class="plainline">"<b>DB추가했어 확인가능하도록 서버 재기동해줘</b>" · "<b>본 시점 되돌려서 한 통 받아보게 해줘</b>"</p>
+    <p class="dek">
+      앞 작업에서 만든 <b>"새 거래도 받기"</b> 는 표에 칸이 없어 꺼져 있었습니다. 칸이 들어와
+      켜졌는지 보고, 카카오톡이 정말 오는지까지 확인했습니다.
+    </p>
+    <dl class="facts">
+      <div><dt>보낸 시각</dt><dd class="ok">2026-12-08 15:02</dd></div>
+      <div><dt>묶인 단지</dt><dd class="ok">5곳 → 쪽지 1통</dd></div>
+      <div><dt>실패</dt><dd class="ok">0건</dd></div>
+      <div><dt>다시 보내기</dt><dd class="ok">같은 거래로는 가지 않음</dd></div>
+    </dl>
+  </div>
+</header>
+
+<section class="band">
+  <div class="wrap">
+    <p class="eyebrow">하나</p>
+    <h2>실제로 이렇게 왔습니다</h2>
+    <pre class="prompt">🏠 담아 둔 단지에 새 거래
+
+• 반포자이 24평 월세 19억/160만 · 2026-12-02
+• 삼성동힐스테이트 1단지 34평 월세 3,000만/196만 · 2026-12-02
+• 도곡렉슬 34평 전세 18억 · 2026-11-28
+• 은마 34평 매매 34억 · 2026-11-20
+• 메이플자이 34평 전세 8억 3,460만 · 2026-11-10</pre>
+    <p>
+      단지마다 <b>어디까지 알렸는지</b>가 함께 적혀, 감시가 다시 돌아도 이 거래들은 건너뜁니다.
+    </p>
+  </div>
+</section>
+
+<section class="band alt">
+  <div class="wrap">
+    <p class="eyebrow">둘</p>
+    <h2>되돌리기도 스크립트로 남겼습니다</h2>
+    <div class="flow">
+      <div class="frow"><span class="fk">파일</span><span class="fv">db/estate/estate_member_new_deal_demo_test.sql</span></div>
+      <div class="frow"><span class="fk">대상</span><span class="fv">DB sjlab · 계정 openapi_svc</span></div>
+      <div class="frow"><span class="fk">범위</span><span class="fv"><b>체험 계정의 관심 단지 5줄만</b> — 본 시점 되돌리기 + 알린 기록 비우기</span></div>
+      <div class="frow"><span class="fk">성격</span><span class="fv">일회성 확인용 — 다시 실행할 일이 없습니다</span></div>
+    </div>
+    <p>
+      값을 손으로 고치지 않고 글로 남겨 두면 <b>어떤 DB에 무엇을 했는지</b> 나중에도 읽을 수 있습니다.
+    </p>
+  </div>
+</section>
+</div>
+
+<!-- ===================== v4.73 ===================== -->
+<div class="vpane" data-ver="4.73" id="pane-v4.73" hidden>
+<header class="masthead">
+  <div class="wrap">
+    <div class="stamp">
+      <span class="ver">v4.73</span>
+      <span>2026-12-09</span>
+      <span>지도 단추</span>
+    </div>
+    <h1>머리말의 "실거래" 단추를 "지도" 로 바꿨습니다</h1>
+    <p class="plainline">"<b>마이페이지 왼쪽에 실거래 버튼을 지도 버튼으로 변경해줘</b>"</p>
+    <p class="dek">
+      사이트 이름이 이미 <b>"SJ 부동산 실거래"</b> 입니다. 단추에까지 "실거래" 라고 적혀 있으면
+      <b>어디로 가는 단추인지 알려 주지 못합니다</b> — 사이트 이름을 한 번 더 적은 셈입니다.
+    </p>
+    <dl class="facts">
+      <div><dt>전</dt><dd>실거래 · 마이페이지</dd></div>
+      <div><dt>후</dt><dd class="ok">지도 · 마이페이지</dd></div>
+      <div><dt>바뀐 것</dt><dd class="ok">이름뿐</dd></div>
+      <div><dt>오류</dt><dd class="ok">0건</dd></div>
+    </dl>
+  </div>
+</header>
+
+<section class="band">
+  <div class="wrap">
+    <p class="eyebrow">하나</p>
+    <h2>이름만 바꾸고 속은 그대로 뒀습니다</h2>
+    <p>
+      그 화면의 본문은 <b>지도</b>이고, 마이페이지에서 돌아갈 곳도 지도입니다. 이름을 "지도" 로
+      두면 무엇이 나오는 단추인지가 한눈에 읽힙니다.
+    </p>
+    <p>
+      안에서 화면을 가려내는 값은 <b>그대로</b> 뒀습니다. 그 값까지 바꾸면 조건 초기화 · 화면
+      전환처럼 그 값을 보는 곳을 전부 찾아 고쳐야 하고, 하나만 빠져도 단추가 먹지 않습니다.
+    </p>
+  </div>
+</section>
+
+<section class="band alt">
+  <div class="wrap">
+    <p class="eyebrow">둘</p>
+    <h2>같이 적힌 말도 맞췄습니다</h2>
+    <div class="flow">
+      <div class="frow"><span class="fk">로고 설명</span><span class="fv">"실거래 화면을 처음부터 다시 엽니다" → <b>"지도 화면을 …"</b></span></div>
+      <div class="frow"><span class="fk">마이페이지 안내</span><span class="fv">"실거래 화면에서 단지를 열고 ☆ 를 …" → <b>"지도 화면에서 …"</b></span></div>
+      <div class="frow"><span class="fk">그대로 둔 것</span><span class="fv">실거래 건수 · 실거래 자료 — 단추 이름이 아니라 <b>자료 이름</b>입니다</span></div>
+    </div>
+    <dl class="facts">
+      <div><dt>데스크톱 1400</dt><dd class="ok">가로 넘침 0</dd></div>
+      <div><dt>휴대폰 390</dt><dd class="ok">가로 넘침 0</dd></div>
+      <div><dt>콘솔 오류</dt><dd class="ok">0건</dd></div>
+      <div><dt>빌드</dt><dd class="ok">통과</dd></div>
+    </dl>
+  </div>
+</section>
+</div>
+
 <footer>
   <div class="wrap">
     <p class="k">접속 URL</p>
@@ -14520,7 +14708,7 @@ response = requests.get("https://api.sj-lab.co.kr/open-api/v1/convenience-store"
       <li><em>운영 로그인 페이지</em><span class="url">https://api.sj-lab.co.kr/auth/login.html</span></li>
       <li><em>sj-lab-authserver</em><span class="url">https://github.com/stylealist/sj-lab-authserver</span></li>
       <li><em>API 센터</em><span class="url">https://sj-lab.co.kr/openapi/</span></li>
-      <li><em>기록 원본</em><span class="url">sj-lab/history/history_v1.0.md ~ v1.35.md, v2.0.md ~ v4.70.md</span></li>
+      <li><em>기록 원본</em><span class="url">sj-lab/history/history_v1.0.md ~ v1.35.md, v2.0.md ~ v4.73.md</span></li>
     </ul>
     <p class="colophon">
       총괄 허브 <code>C:\developer\workspace\sj-lab</code> 기준 · 저장과 push는 사용자가 요청할 때만 수행합니다 ·

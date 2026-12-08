@@ -144,6 +144,53 @@
 
     <div class="card">
       <div class="ver-head">
+        <span class="tag">v4.73</span>
+        <span class="ver-title">머리말의 "실거래" 단추를 "지도" 로 바꿨습니다<span class="ver-note">이름만</span></span>
+        <span class="date">2026-12-09</span>
+      </div>
+      <ul>
+        <li>사이트 이름이 이미 <b>SJ 부동산 실거래</b> 라, 단추의 "실거래" 는 <b>어디로 가는지 알려 주지 못했습니다</b></li>
+        <li>그 화면의 본문은 지도이고 마이페이지에서 돌아갈 곳도 지도입니다 → <b>지도 · 마이페이지</b></li>
+        <li>안에서 화면을 가려내는 값은 <b>그대로</b> — 그 값까지 바꾸면 그것을 보는 곳을 전부 고쳐야 합니다</li>
+        <li>로고 설명 · 마이페이지 빈 화면 안내 문구도 "지도 화면" 으로 맞췄습니다</li>
+        <li>데스크톱 1400 · 휴대폰 390 가로 넘침 0 · 콘솔 오류 0건 · 빌드 통과</li>
+      </ul>
+      <p><a href="../history_v4.73.md">history_v4.73.md 원문 보기</a></p>
+    </div>
+
+    <div class="card">
+      <div class="ver-head">
+        <span class="tag">v4.72</span>
+        <span class="ver-title">새 거래 알림을 실제로 한 통 받아 봤습니다<span class="ver-note">5곳 → 1통</span></span>
+        <span class="date">2026-12-08</span>
+      </div>
+      <ul>
+        <li>표에 칸 2개가 들어와 <b>"새 거래도 받기"</b> 가 켜졌습니다</li>
+        <li>체험 계정의 <b>본 시점을 되돌려</b> 실제로 카카오톡 한 통을 받았습니다(2026-12-08 15:02, 실패 0건)</li>
+        <li>단지 5곳이 <b>한 통으로</b> 묶였고, 어디까지 알렸는지가 적혀 <b>같은 거래로는 다시 가지 않습니다</b></li>
+        <li>되돌리기도 스크립트로 남겼습니다(<b>db/estate/estate_member_new_deal_demo_test.sql</b>, 체험 계정 5줄만)</li>
+      </ul>
+      <p><a href="../history_v4.72.md">history_v4.72.md 원문 보기</a></p>
+    </div>
+
+    <div class="card">
+      <div class="ver-head">
+        <span class="tag">v4.71</span>
+        <span class="ver-title">담아 둔 단지에 새 거래가 올라오면 카카오톡으로 알려 드립니다<span class="ver-note">기본 꺼짐</span></span>
+        <span class="date">2026-12-08</span>
+      </div>
+      <ul>
+        <li>종전에는 카카오톡 알림이 <b>목표가 도달</b> 하나뿐이었습니다(새 거래는 들어와야 보이는 배지)</li>
+        <li>마이페이지 카카오 칸의 <b>"새 거래도 받기"</b> 로 켭니다 — <b>기본은 꺼짐</b></li>
+        <li>여러 단지면 <b>한 통으로 묶어</b> 보냅니다(5곳까지, 나머지는 "외 N곳")</li>
+        <li>월세는 <b>"보증금/월세"</b> 로 적습니다 — 보증금만 적으면 싸 보입니다</li>
+        <li>표에 칸 2개를 더하면 켜집니다(<b>db/estate/estate_member_new_deal.sql</b>, 미실행)</li>
+      </ul>
+      <p><a href="../history_v4.71.md">history_v4.71.md 원문 보기</a></p>
+    </div>
+
+    <div class="card">
+      <div class="ver-head">
         <span class="tag">v4.70</span>
         <span class="ver-title">멀쩡한 보증금에 "비어 있다"고 적던 안내를 고쳤습니다<span class="ver-note">실제 99.9%</span></span>
         <span class="date">2026-12-08</span>

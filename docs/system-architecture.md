@@ -118,6 +118,7 @@
 | `PUT`·`DELETE /estate/member/favorites/{aptSeq}/target` | 같음 | `member.estate_favorite` | 목표가 정하기 · 끄기 |
 | `GET /estate/member/kakao/status` · `/authorize-url` | `KakaoController`(sj-lab-estate) | `member.estate_kakao` | 카카오톡 알림 연결 상태 · 동의 화면 주소 |
 | `PUT`·`DELETE /estate/member/kakao/link`, `PUT /enabled`, `POST /test` | 같음 | `member.estate_kakao` + 카카오 API | 연결 · 해제 · 켜고 끄기 · 시험 발송 |
+| `PUT /estate/member/kakao/new-deal` | 같음 | `member.estate_kakao.notify_new_deal` | **새 거래도 받을지**(2026-12-08, 기본 꺼짐) |
 | `GET`·`DELETE /estate/member/recent`, `POST /estate/member/recent/{aptSeq}` | 같음 | `member.estate_recent` | 최근 본 단지 |
 | `GET /estate/member/notes`, `GET`·`PUT`·`DELETE /estate/member/notes/{aptSeq}` | 같음 | `member.estate_note` | 단지 메모 |
 | `GET /estate/member/reviews`, `GET`·`PUT`·`DELETE /estate/member/reviews/{aptSeq}` | 같음 | `member.estate_review` | 임장 체크리스트(`VisitReview.js`·`ComplexCompare.js`) |
@@ -306,6 +307,17 @@
       간격으로 훑고, 조건이 "연결한 사람 × 목표가를 정한 단지 × 아직 안 알린 도달" 이라 평소에는
       행이 0개다. **보내기 전에 DB 에 먼저 적고 보낸다** — 순서를 바꾸면 서버가 여러 대일 때
       같은 알림이 두 번 간다(카카오톡은 취소할 수 없다).
+  - **새 거래도 카카오톡으로 알린다**(2026-12-08). 종전에는 목표가 도달만 보냈고 "새 거래" 는
+    **들어와야 보이는 배지**였다. 마이페이지 카카오 칸의 **"새 거래도 받기"** 로 켠다.
+    - **목표가 스위치와 따로다**(`estate_kakao.notify_new_deal`, **기본 꺼짐**). 목표가 도달은
+      드물지만 새 거래는 흔해, 하나로 묶으면 목표가만 받던 사람이 갑자기 날마다 받는다.
+    - **사람별로 묶어 한 통**이다(5곳까지, 넘으면 "외 N곳" 을 적고 나머지는 다음 번에). 단지마다
+      보내면 담아 둔 단지가 다섯 곳일 때 쪽지가 다섯 통 온다.
+    - 기준일은 **담은(또는 마지막으로 열어 본) 시점과 마지막으로 알린 시점 중 뒤쪽**이다. 하나만
+      보면 켜자마자 과거 거래가 쏟아지거나 같은 거래를 또 보낸다. **화면 배지용 `seen_deal_ymd`
+      를 알림 기록으로 돌려쓰지 않는다** — 보내는 순간 배지가 꺼진다.
+    - **컬럼 2개가 둘 다 있어야 켜진다**(`db/estate/estate_member_new_deal.sql`, **미실행**).
+      없으면 오류가 아니라 그 스위치만 숨고, 실행하면 60초 안에 재기동 없이 켜진다.
   - **지도에 "내 단지" 가 드러난다**(2026-12-02). 종전에는 그 단지를 **직접 열어야만** 내 점수가
     보였다 — 열 단지를 고르려고 기록을 남기는 것인데 순서가 거꾸로였다.
     - 말풍선 금액 뒤에 **★점수**를 적는다. 색을 늘리지 않는다 — 말풍선 색은 이미 네 가지 뜻
