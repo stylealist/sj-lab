@@ -694,7 +694,10 @@
       <button type="button" class="vchip" role="tab" data-ver="4.63" aria-controls="pane-v4.63" title="비교할 단지를 고르는 네모가 브라우저 기본 모양이라 남색 화면 위에 하얀 네모로 떠 보였습니다"><span class="pv">v4.63</span><span class="pt">체크칸</span></button>
       <button type="button" class="vchip" role="tab" data-ver="4.64" aria-controls="pane-v4.64" title="담아 둔 단지가 많으면 고르는 동안 비교 단추가 화면 밖으로 사라졌습니다"><span class="pv">v4.64</span><span class="pt">비교 단추</span></button>
       <button type="button" class="vchip" role="tab" data-ver="4.65" aria-controls="pane-v4.65" title="비교 단추를 두른 테두리 때문에 그 아래에 빈 칸이 하나 더 있는 것처럼 보였습니다"><span class="pv">v4.65</span><span class="pt">군더더기 걷기</span></button>
-      <button type="button" class="vchip" role="tab" data-ver="4.66" aria-controls="pane-v4.66" title="패널 바탕이 그라데이션이라 어떤 색을 깔아도 그 자리만 떠 보였습니다"><span class="pv">v4.66<span class="dot" title="최신" aria-label="최신"></span></span><span class="pt">바탕 지우기</span></button>
+      <button type="button" class="vchip" role="tab" data-ver="4.66" aria-controls="pane-v4.66" title="패널 바탕이 그라데이션이라 어떤 색을 깔아도 그 자리만 떠 보였습니다"><span class="pv">v4.66</span><span class="pt">바탕 지우기</span></button>
+      <button type="button" class="vchip" role="tab" data-ver="4.67" aria-controls="pane-v4.67" title="나란히 비교를 지도 왼쪽 패널에서만 고를 수 있었습니다"><span class="pv">v4.67</span><span class="pt">마이페이지 비교</span></button>
+      <button type="button" class="vchip" role="tab" data-ver="4.68" aria-controls="pane-v4.68" title="비교 창은 가격 옆에 내가 매긴 점수를 세우는 화면입니다"><span class="pv">v4.68</span><span class="pt">자리 옮김</span></button>
+      <button type="button" class="vchip" role="tab" data-ver="4.69" aria-controls="pane-v4.69" title="임장 기록 탭은 가 본 고을 모아 보는 자리로 둡니다"><span class="pv">v4.69<span class="dot" title="최신" aria-label="최신"></span></span><span class="pt">자리 정리</span></button>
     </div>
     </div>
   </div>
@@ -14251,6 +14254,196 @@ response = requests.get("https://api.sj-lab.co.kr/open-api/v1/convenience-store"
 </section>
 </div>
 
+<!-- ===================== v4.67 ===================== -->
+<div class="vpane" data-ver="4.67" id="pane-v4.67" hidden>
+<header class="masthead">
+  <div class="wrap">
+    <div class="stamp">
+      <span class="ver">v4.67</span>
+      <span>2026-12-08</span>
+      <span>마이페이지 비교</span>
+    </div>
+    <h1>마이페이지에서도 단지를 나란히 비교합니다</h1>
+    <p class="plainline">"마이페이지에서도 <b>비교 버튼 추가</b>해줘"</p>
+    <p class="dek">
+      나란히 비교는 지도 왼쪽 패널에서만 고를 수 있었습니다. 이제 마이페이지 관심 단지
+      카드에서도 2~4곳을 골라 그 자리에서 비교합니다.
+    </p>
+    <dl class="facts">
+      <div><dt>고르는 곳</dt><dd class="ok">패널 + 마이페이지</dd></div>
+      <div><dt>고르는 법</dt><dd class="ok">카드 왼쪽 체크칸</dd></div>
+      <div><dt>비교 단추</dt><dd class="ok">화면 오른쪽 아래에 떠 있음</dd></div>
+      <div><dt>콘솔 오류</dt><dd class="ok">0건</dd></div>
+    </dl>
+  </div>
+</header>
+
+<section class="band">
+  <div class="wrap">
+    <p class="eyebrow">하나</p>
+    <h2>카드에서 고르고 아래에서 누릅니다</h2>
+    <div class="flow">
+      <div class="frow"><span class="fk">전</span><span class="fv">지도 → 왼쪽 패널 → 내 단지 → 체크 → 비교</span></div>
+      <div class="frow"><span class="fk">후</span><span class="fv"><b>마이페이지 관심 단지 카드에서 체크 → 오른쪽 아래 비교</b></span></div>
+    </div>
+    <p>띠에는 <b>3개 선택 · 지우기 · 비교</b> 가 함께 있습니다. 넷을 채우면 <b>안 고른 칸은 잠깁니다</b> — 눌러도 아무 일이 없으면 고장으로 읽힙니다.</p>
+  </div>
+</section>
+
+<section class="band alt">
+  <div class="wrap">
+    <p class="eyebrow">둘</p>
+    <h2>여기는 고르는 단계를 둡니다</h2>
+    <p>
+      보고서는 "가 본 곳 전부" 를 담을 수 있어 고르는 단계를 없앴지만, <b>비교는 넷까지</b>라
+      전부를 담을 수 없습니다. 대신 <b>단추가 늘 보이게</b> 뒀습니다 — 카드가 수십 장이라
+      머리말에 두면 아래로 내려가며 고르는 동안 사라집니다.
+    </p>
+    <p>곁들여 체크칸 모양을 <b>한곳에 모았습니다</b> — 같은 칸이 화면 두 곳에 나오는데 각자 적어 두면 한쪽만 고쳐집니다.</p>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap">
+    <p class="eyebrow">셋</p>
+    <h2>실제 화면에서 눌러 봤습니다</h2>
+    <dl class="facts">
+      <div><dt>1곳만 고르면</dt><dd class="ok">비교는 잠김</dd></div>
+      <div><dt>3곳 고르면</dt><dd class="ok">비교 창에 내 점수 · 메모까지</dd></div>
+      <div><dt>4곳을 채우면</dt><dd class="ok">다섯째 칸 잠김</dd></div>
+      <div><dt>다섯 폭(360~1500)</dt><dd class="ok">가로 넘침 없음</dd></div>
+    </dl>
+  </div>
+</section>
+</div>
+
+<!-- ===================== v4.68 ===================== -->
+<div class="vpane" data-ver="4.68" id="pane-v4.68" hidden>
+<header class="masthead">
+  <div class="wrap">
+    <div class="stamp">
+      <span class="ver">v4.68</span>
+      <span>2026-12-08</span>
+      <span>자리 옮김</span>
+    </div>
+    <h1>비교를 임장 기록 탭으로 옮겼습니다</h1>
+    <p class="plainline">"<b>관심단지탭이 아니라 임장탭에 있어야 하는 거 아니야?</b>"</p>
+    <p class="dek">
+      앞에서 비교 고르기를 관심 단지 카드에 붙였는데, 임장 기록 탭이 맞습니다. 옮겼습니다.
+    </p>
+    <dl class="facts">
+      <div><dt>고르는 곳</dt><dd class="ok">임장 기록 카드</dd></div>
+      <div><dt>관심 단지 탭</dt><dd class="ok">원래대로</dd></div>
+      <div><dt>임장 탭 단추</dt><dd class="ok">보고서 + 비교</dd></div>
+      <div><dt>콘솔 오류</dt><dd class="ok">0건</dd></div>
+    </dl>
+  </div>
+</header>
+
+<section class="band">
+  <div class="wrap">
+    <p class="eyebrow">하나</p>
+    <h2>가 본 곳끼리 견주는 것이 비교입니다</h2>
+    <p>
+      비교 창은 가격 옆에 <b>내가 가 보고 매긴 점수</b>를 세우는 화면입니다. 그러니 가 본
+      곳끼리 견주는 것이 그 쓰임입니다. 관심 단지만 가격으로 견주는 길은 <b>지도 왼쪽 패널</b>에
+      그대로 있습니다.
+    </p>
+    <div class="flow">
+      <div class="frow"><span class="fk">보고서</span><span class="fv">가 본 곳 <b>전부</b>를 한 장으로(고르지 않음)</span></div>
+      <div class="frow"><span class="fk">비교</span><span class="fv">고른 <b>2~4곳</b>을 나란히</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="band alt">
+  <div class="wrap">
+    <p class="eyebrow">둘</p>
+    <h2>카드 구조도 함께 바꿨습니다</h2>
+    <p>
+      임장 기록 카드는 <b>카드 전체가 하나의 단추</b>였습니다. 단추 안에는 체크칸을 넣을 수
+      없어, 카드를 틀로 바꾸고 <b>이름줄과 본문을 각각 단추로</b> 뒀습니다 — 누르는 자리는
+      그대로 넓습니다.
+    </p>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap">
+    <p class="eyebrow">셋</p>
+    <h2>두 탭을 모두 눌러 봤습니다</h2>
+    <dl class="facts">
+      <div><dt>관심 단지 탭</dt><dd class="ok">체크칸 0개(원래 모습)</dd></div>
+      <div><dt>임장 기록 탭</dt><dd class="ok">체크칸 3개 · 보고서 단추도 그대로</dd></div>
+      <div><dt>3곳 고르면</dt><dd class="ok">비교 창이 열림</dd></div>
+      <div><dt>다섯 폭(360~1500)</dt><dd class="ok">가로 넘침 없음</dd></div>
+    </dl>
+  </div>
+</section>
+</div>
+
+<!-- ===================== v4.69 ===================== -->
+<div class="vpane" data-ver="4.69" id="pane-v4.69" hidden>
+<header class="masthead">
+  <div class="wrap">
+    <div class="stamp">
+      <span class="ver">v4.69</span>
+      <span>2026-12-08</span>
+      <span>자리 정리</span>
+    </div>
+    <h1>보고서 단추를 빼고 비교를 관심 단지로 되돌렸습니다</h1>
+    <p class="plainline">"임장기록에서 바로 <b>보고서로뽑는 버튼없애줘</b> · 비교는 <b>다시 관심단지로</b>"</p>
+    <p class="dek">
+      마이페이지 임장 기록 탭은 <b>가 본 곳을 모아 보는 자리</b>로 두고, 고르고 뽑는 일은
+      관심 단지와 비교 창에서 합니다.
+    </p>
+    <dl class="facts">
+      <div><dt>임장 기록 탭</dt><dd class="ok">단추 없는 원래 목록</dd></div>
+      <div><dt>고르는 곳</dt><dd class="ok">관심 단지 카드</dd></div>
+      <div><dt>보고서</dt><dd class="ok">비교 창 안에서</dd></div>
+      <div><dt>콘솔 오류</dt><dd class="ok">0건</dd></div>
+    </dl>
+  </div>
+</header>
+
+<section class="band">
+  <div class="wrap">
+    <p class="eyebrow">하나</p>
+    <h2>두 가지를 제자리로 보냈습니다</h2>
+    <div class="flow">
+      <div class="frow"><span class="fk">임장 기록</span><span class="fv">보고서 단추 · 체크칸 → <b>아무 단추도 없음</b></span></div>
+      <div class="frow"><span class="fk">관심 단지</span><span class="fv">카드 왼쪽 체크칸 → <b>오른쪽 아래 비교</b></span></div>
+    </div>
+    <p>보고서는 이제 <b>비교 창 머리말</b>에서 뽑습니다. 비교 창은 지도 왼쪽 패널과 마이페이지 관심 단지, 두 곳에서 엽니다.</p>
+  </div>
+</section>
+
+<section class="band alt">
+  <div class="wrap">
+    <p class="eyebrow">둘</p>
+    <h2>뜯었던 카드도 되돌렸습니다</h2>
+    <p>
+      바로 앞에서 임장 기록 카드를 <b>틀 + 작은 단추들</b>로 뜯었습니다. 체크칸을 넣으려고 한
+      일이라 이제 필요 없어, <b>카드 전체가 하나의 단추</b>이던 원래 모습으로 되돌렸습니다 —
+      어디를 눌러도 그 단지로 갑니다.
+    </p>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap">
+    <p class="eyebrow">셋</p>
+    <h2>두 탭을 다시 눌러 봤습니다</h2>
+    <dl class="facts">
+      <div><dt>임장 기록 탭</dt><dd class="ok">체크칸 · 보고서 단추 모두 없음</dd></div>
+      <div><dt>관심 단지 탭</dt><dd class="ok">체크칸 5개 · 24px</dd></div>
+      <div><dt>3곳 고르면</dt><dd class="ok">비교 창 + 그 안에 보고서 단추</dd></div>
+      <div><dt>다섯 폭(360~1500)</dt><dd class="ok">가로 넘침 없음</dd></div>
+    </dl>
+  </div>
+</section>
+</div>
+
 <footer>
   <div class="wrap">
     <p class="k">접속 URL</p>
@@ -14262,7 +14455,7 @@ response = requests.get("https://api.sj-lab.co.kr/open-api/v1/convenience-store"
       <li><em>운영 로그인 페이지</em><span class="url">https://api.sj-lab.co.kr/auth/login.html</span></li>
       <li><em>sj-lab-authserver</em><span class="url">https://github.com/stylealist/sj-lab-authserver</span></li>
       <li><em>API 센터</em><span class="url">https://sj-lab.co.kr/openapi/</span></li>
-      <li><em>기록 원본</em><span class="url">sj-lab/history/history_v1.0.md ~ v1.35.md, v2.0.md ~ v4.66.md</span></li>
+      <li><em>기록 원본</em><span class="url">sj-lab/history/history_v1.0.md ~ v1.35.md, v2.0.md ~ v4.69.md</span></li>
     </ul>
     <p class="colophon">
       총괄 허브 <code>C:\developer\workspace\sj-lab</code> 기준 · 저장과 push는 사용자가 요청할 때만 수행합니다 ·
