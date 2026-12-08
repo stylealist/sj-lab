@@ -697,7 +697,8 @@
       <button type="button" class="vchip" role="tab" data-ver="4.66" aria-controls="pane-v4.66" title="패널 바탕이 그라데이션이라 어떤 색을 깔아도 그 자리만 떠 보였습니다"><span class="pv">v4.66</span><span class="pt">바탕 지우기</span></button>
       <button type="button" class="vchip" role="tab" data-ver="4.67" aria-controls="pane-v4.67" title="나란히 비교를 지도 왼쪽 패널에서만 고를 수 있었습니다"><span class="pv">v4.67</span><span class="pt">마이페이지 비교</span></button>
       <button type="button" class="vchip" role="tab" data-ver="4.68" aria-controls="pane-v4.68" title="비교 창은 가격 옆에 내가 매긴 점수를 세우는 화면입니다"><span class="pv">v4.68</span><span class="pt">자리 옮김</span></button>
-      <button type="button" class="vchip" role="tab" data-ver="4.69" aria-controls="pane-v4.69" title="임장 기록 탭은 가 본 고을 모아 보는 자리로 둡니다"><span class="pv">v4.69<span class="dot" title="최신" aria-label="최신"></span></span><span class="pt">자리 정리</span></button>
+      <button type="button" class="vchip" role="tab" data-ver="4.69" aria-controls="pane-v4.69" title="임장 기록 탭은 가 본 고을 모아 보는 자리로 둡니다"><span class="pv">v4.69</span><span class="pt">자리 정리</span></button>
+      <button type="button" class="vchip" role="tab" data-ver="4.70" aria-controls="pane-v4.70" title="고쳐서 다시 받은 뒤에도 경고가 남아 있었습니다"><span class="pv">v4.70<span class="dot" title="최신" aria-label="최신"></span></span><span class="pt">문구 정리</span></button>
     </div>
     </div>
   </div>
@@ -14444,6 +14445,70 @@ response = requests.get("https://api.sj-lab.co.kr/open-api/v1/convenience-store"
 </section>
 </div>
 
+<!-- ===================== v4.70 ===================== -->
+<div class="vpane" data-ver="4.70" id="pane-v4.70" hidden>
+<header class="masthead">
+  <div class="wrap">
+    <div class="stamp">
+      <span class="ver">v4.70</span>
+      <span>2026-12-08</span>
+      <span>문구 정리</span>
+    </div>
+    <h1>멀쩡한 보증금에 "비어 있다"고 적던 안내를 고쳤습니다</h1>
+    <p class="plainline">"<b>화면 문구 정리</b>부터 해줘"</p>
+    <p class="dek">
+      전월세 보증금은 한때 약 4%만 저장돼 있었고, 그때 붙인 경고가 <b>고쳐서 다시 받은
+      뒤에도</b> 화면과 문서에 남아 있었습니다.
+    </p>
+    <dl class="facts">
+      <div><dt>실제 채워진 비율</dt><dd class="ok">99.9%</dd></div>
+      <div><dt>연도별 빈 비율</dt><dd class="ok">0.4% 아래</dd></div>
+      <div><dt>대비 동작</dt><dd class="ok">그대로 둠</dd></div>
+      <div><dt>콘솔 오류</dt><dd class="ok">0건</dd></div>
+    </dl>
+  </div>
+</header>
+
+<section class="band">
+  <div class="wrap">
+    <p class="eyebrow">하나</p>
+    <h2>DB 를 직접 세어 봤습니다</h2>
+    <dl class="facts">
+      <div><dt>보증금이 들어 있는 비율</dt><dd class="ok">99.9% (표본 5.9만 건)</dd></div>
+      <div><dt>2011~2026 전 연도</dt><dd class="ok">빈 비율 0.4% 아래</dd></div>
+      <div><dt>강남구 2026년 전세 평균</dt><dd class="ok">약 13억 4천만원 (468건)</dd></div>
+    </dl>
+  </div>
+</section>
+
+<section class="band alt">
+  <div class="wrap">
+    <p class="eyebrow">둘</p>
+    <h2>원인을 더는 수집기 탓으로 적지 않습니다</h2>
+    <div class="flow">
+      <div class="frow"><span class="fk">전</span><span class="fv">"수집기가 금액을 저장하지 못한 구간입니다(재수집이 남았습니다)"</span></div>
+      <div class="frow"><span class="fk">후</span><span class="fv"><b>"원천(국토교통부)에 금액이 없는 거래입니다"</b></span></div>
+    </div>
+    <p>
+      <b>대비 동작은 그대로 뒀습니다</b> — 보증금이 없으면 금액 자리에 "-" 만 찍지 않고
+      건수와 "보증금 없음" 을 적고, 추세선은 월세액으로 바꿔 그립니다. 드물지만 원천에 금액이
+      없는 거래가 있기 때문입니다.
+    </p>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap">
+    <p class="eyebrow">셋</p>
+    <h2>문서도 하나 더 바로잡았습니다</h2>
+    <p>
+      주차 점수 · 사진 설명을 만드는 스크립트가 문서에는 <b>미실행</b>으로 적혀 있었는데
+      실제로는 <b>이미 실행돼 있었습니다</b>. 화면에 주차 별점이 잘 나오는 이유입니다.
+    </p>
+  </div>
+</section>
+</div>
+
 <footer>
   <div class="wrap">
     <p class="k">접속 URL</p>
@@ -14455,7 +14520,7 @@ response = requests.get("https://api.sj-lab.co.kr/open-api/v1/convenience-store"
       <li><em>운영 로그인 페이지</em><span class="url">https://api.sj-lab.co.kr/auth/login.html</span></li>
       <li><em>sj-lab-authserver</em><span class="url">https://github.com/stylealist/sj-lab-authserver</span></li>
       <li><em>API 센터</em><span class="url">https://sj-lab.co.kr/openapi/</span></li>
-      <li><em>기록 원본</em><span class="url">sj-lab/history/history_v1.0.md ~ v1.35.md, v2.0.md ~ v4.69.md</span></li>
+      <li><em>기록 원본</em><span class="url">sj-lab/history/history_v1.0.md ~ v1.35.md, v2.0.md ~ v4.70.md</span></li>
     </ul>
     <p class="colophon">
       총괄 허브 <code>C:\developer\workspace\sj-lab</code> 기준 · 저장과 push는 사용자가 요청할 때만 수행합니다 ·
