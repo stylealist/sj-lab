@@ -707,7 +707,8 @@
       <button type="button" class="vchip" role="tab" data-ver="4.76" aria-controls="pane-v4.76" title="첫 화면이 기다리던 것을 미리 받아 두고, 무거운 핀 조회를 모두가 나눠 쓰게 했습니다"><span class="pv">v4.76</span><span class="pt">첫 화면 속도</span></button>
       <button type="button" class="vchip" role="tab" data-ver="4.77" aria-controls="pane-v4.77" title="전세가율(갭)과 거래마다 신고가·직전 대비를 보여 줍니다"><span class="pv">v4.77</span><span class="pt">전세가율 · 신고가</span></button>
       <button type="button" class="vchip" role="tab" data-ver="4.78" aria-controls="pane-v4.78" title="지도에 학교(학군) 레이어를 켤 수 있게 했습니다"><span class="pv">v4.78</span><span class="pt">학교 레이어</span></button>
-      <button type="button" class="vchip" role="tab" data-ver="4.79" aria-controls="pane-v4.79" title="학교 1만 2천 곳이 지도에 올라왔습니다"><span class="pv">v4.79<span class="dot" title="최신" aria-label="최신"></span></span><span class="pt">학교 수집</span></button>
+      <button type="button" class="vchip" role="tab" data-ver="4.79" aria-controls="pane-v4.79" title="학교 1만 2천 곳이 지도에 올라왔습니다"><span class="pv">v4.79</span><span class="pt">학교 수집</span></button>
+      <button type="button" class="vchip" role="tab" data-ver="4.80" aria-controls="pane-v4.80" title="단지마다 가장 가까운 학교가 보입니다"><span class="pv">v4.80<span class="dot" title="최신" aria-label="최신"></span></span><span class="pt">주변 환경</span></button>
     </div>
     </div>
   </div>
@@ -15203,6 +15204,86 @@ response = requests.get("https://api.sj-lab.co.kr/open-api/v1/convenience-store"
 </section>
 </div>
 
+<!-- ===================== v4.80 ===================== -->
+<div class="vpane" data-ver="4.80" id="pane-v4.80" hidden>
+<header class="masthead">
+  <div class="wrap">
+    <div class="stamp">
+      <span class="ver">v4.80</span>
+      <span>2026-12-09</span>
+      <span>주변 환경</span>
+    </div>
+    <h1>단지마다 "가장 가까운 학교" 가 보입니다</h1>
+    <p class="plainline">레이어를 늘리기 전에 <b>이미 가진 데이터로 할 수 있는 일</b>을 먼저 했습니다</p>
+    <dl class="facts">
+      <div><dt>새로 받은 데이터</dt><dd class="ok">없음 — 이미 DB 에 있는 좌표로 거리만 잼</dd></div>
+      <div><dt>보이는 것</dt><dd class="ok">초·중·고 · 버스정류장 · 편의점 · 약국 · 병원 · 관공서의 <b>이름과 거리</b></dd></div>
+      <div><dt>속도</dt><dd class="ok">0.1초 (다시 보면 0.03초)</dd></div>
+      <div><dt>화면</dt><dd class="ok">360~1500 가로 넘침 0 · 콘솔 오류 0</dd></div>
+    </dl>
+  </div>
+</header>
+
+<section class="band">
+  <div class="wrap">
+    <p class="eyebrow">하나</p>
+    <h2>무엇이 보이나</h2>
+    <div class="flow">
+      <div class="frow"><span class="fk">초등학교</span><span class="fv">서울대곡초등학교 <b>306m</b> · 도보 4분</span></div>
+      <div class="frow"><span class="fk">중학교</span><span class="fv">단국대학교사범대학부속중학교 <b>714m</b> · 도보 9분</span></div>
+      <div class="frow"><span class="fk">버스정류장</span><span class="fv">은마아파트 <b>226m</b> · 도보 3분</span></div>
+      <div class="frow"><span class="fk">병원</span><span class="fv">본디올대치한의원 <b>24m</b> · 도보 1분</span></div>
+    </div>
+    <p class="plainline">
+      학교 1만 2천 · 버스정류장 20만 · 병원 7만 8천이 <b>이미 DB 에 좌표로</b> 들어 있어
+      거리를 재기만 했습니다.
+    </p>
+  </div>
+</section>
+
+<section class="band alt">
+  <div class="wrap">
+    <p class="eyebrow">둘</p>
+    <h2>사실 서버에는 반쯤 있었습니다</h2>
+    <p>
+      주소는 지난달부터 있었는데 <b>화면이 한 번도 부르지 않았습니다.</b> 들여다보니
+      쓸 수가 없는 모양이었습니다.
+    </p>
+    <div class="flow">
+      <div class="frow"><span class="fk">종전</span><span class="fv">"500m 안에 학교 1곳" — 학교급도 이름도 없음</span></div>
+      <div class="frow"><span class="fk">지금</span><span class="fv"><b>서울대곡초등학교 306m</b> — 초·중·고를 나눠서</span></div>
+    </div>
+    <p class="plainline">
+      개수만으로는 <b>"초등학교를 품은 아파트"</b> 인지 알 수 없습니다.
+    </p>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap">
+    <p class="eyebrow">셋</p>
+    <h2>조심한 것</h2>
+    <div class="flow">
+      <div class="frow"><span class="fk">반경</span><span class="fv">가장 가까운 한 곳에는 <b>걸지 않는다</b> — 외곽 단지는 줄이 통째로 빈다</span></div>
+      <div class="frow"><span class="fk">거리</span><span class="fv"><b>직선거리</b>임을 칸 아래 적는다 · 도보 분은 서버 한 곳에서만 계산</span></div>
+      <div class="frow"><span class="fk">속도 함정</span><span class="fv">좌표 칸을 함수로 감싸면 <b>인덱스를 못 쓴다</b> — 1.7초 → <b>0.1초</b></span></div>
+      <div class="frow"><span class="fk">좌표 없음</span><span class="fv">줄이 0개면 칸 자체를 띄우지 않는다(개수만 남기면 있는 것처럼 보인다)</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="band alt">
+  <div class="wrap">
+    <p class="eyebrow">넷</p>
+    <h2>공개 API 에도 함께 열었습니다</h2>
+    <p>
+      로그인 없이 쓸 수 있고 응답이 아홉 줄이라 가볍습니다(공개 API 가 <b>24개</b>가 됐습니다).
+      <b>반경은 열지 않았습니다</b> — 넓히면 세는 양이 함께 늘어 밖에서 흔들 수 있습니다.
+    </p>
+  </div>
+</section>
+</div>
+
 <footer>
   <div class="wrap">
     <p class="k">접속 URL</p>
@@ -15214,7 +15295,7 @@ response = requests.get("https://api.sj-lab.co.kr/open-api/v1/convenience-store"
       <li><em>운영 로그인 페이지</em><span class="url">https://api.sj-lab.co.kr/auth/login.html</span></li>
       <li><em>sj-lab-authserver</em><span class="url">https://github.com/stylealist/sj-lab-authserver</span></li>
       <li><em>API 센터</em><span class="url">https://sj-lab.co.kr/openapi/</span></li>
-      <li><em>기록 원본</em><span class="url">sj-lab/history/history_v1.0.md ~ v1.35.md, v2.0.md ~ v4.79.md</span></li>
+      <li><em>기록 원본</em><span class="url">sj-lab/history/history_v1.0.md ~ v1.35.md, v2.0.md ~ v4.80.md</span></li>
     </ul>
     <p class="colophon">
       총괄 허브 <code>C:\developer\workspace\sj-lab</code> 기준 · 저장과 push는 사용자가 요청할 때만 수행합니다 ·

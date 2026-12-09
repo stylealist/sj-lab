@@ -86,8 +86,8 @@
 | `DELETE /map/qfield/office-works/{workId}/photos/{photoId}` | `QfieldOfficeWorkPhotoController` | `map.facility_office_work_photo` (소프트 삭제) | 프론트 내업 화면 |
 | `GET /check` | `GatewayCheckController`(sj-lab-apigateway) | 없음(게이트웨이가 직접 답함) | `sj-lab-hub` 첫 화면 상태 띠 |
 | `GET /open-api/catalog` | `ApiCatalogController`(sj-lab-openapi) | 없음(정적 JSON) | `sj-lab-openapi-web` 전체 화면 |
-| `GET /open-api/v1/...` (23개) | `ApiProxyController`(sj-lab-openapi) | mapservice-rest `/map/**` · sj-lab-estate `/estate/**` 중계 | `sj-lab-openapi-web` 실행해보기 |
-| `GET /open-api/v1/estate/{propertyType}/...` (11개) | 같음 | sj-lab-estate 중계 — 매매·전월세·순위·단지(검색·상세·추세·내역) | **집계가 무거운 것은 `sggCd`·`sidoCd` 필수** |
+| `GET /open-api/v1/...` (24개) | `ApiProxyController`(sj-lab-openapi) | mapservice-rest `/map/**` · sj-lab-estate `/estate/**` 중계 | `sj-lab-openapi-web` 실행해보기 |
+| `GET /open-api/v1/estate/{propertyType}/...` (12개) | 같음 | sj-lab-estate 중계 — 매매·전월세·순위·단지(검색·상세·추세·내역·**주변 환경**) | **집계가 무거운 것은 `sggCd`·`sidoCd` 필수** |
 | `GET /open-api/v1/{편의점·버스정류장·CCTV·약국·병원·관공서}?bbox=&limit=` | `ApiProxyController` | 위와 같음 | **`bbox` 필수**(없으면 400 `MISSING_PARAMETER`) |
 | `GET /map/admin-area/sido` | `QfieldFacilityController` | `public.g_sido` | `map-facility.js` |
 | `GET /map/admin-area/sgg?sidoCd=` | `QfieldFacilityController` | `public.g_sgg` | `map-facility.js` |
@@ -107,6 +107,7 @@
 | `GET /estate/{propertyType}/complexes/{aptSeq}/rent/monthly` | 같음 | `estate.apt_rent` | 단지(평형) 전월세 추세 |
 | `GET /estate/{propertyType}/complexes/{aptSeq}/trades` | 같음 | `estate.apt_trade` | 단지(평형) 매매 거래 내역 |
 | `GET /estate/{propertyType}/complexes/{aptSeq}/rent/trades` | 같음 | `estate.apt_rent` | 단지(평형) 전월세 거래 내역 |
+| `GET /estate/{propertyType}/complexes/{aptSeq}/nearby?radius=` | 같음 | `estate.apt_complex` + `map.school`·`bus_stop_info`·`convenience_store`·`pharmacy`·`hospital`·`government_office`·`cctv_info` | 단지 주변 환경 — **가장 가까운 한 곳의 이름·거리**(`ComplexDetail.js`) |
 | `GET /estate/{propertyType}/map/regions?level=sido\|sgg\|emd&sidoCd=&sggCd=&fromYm=&toYm=&stats=` | 같음 | `public.g_sido/g_sgg/g_emd` + `estate.apt_trade` | 지도 경계 색칠(`EstateMap.js`) |
 | `GET /estate/{propertyType}/map/complexes?bbox=&fromYm=&toYm=&limit=` | 같음 | `estate.apt_complex` + `estate.apt_trade`, 매매가 없는 단지는 `estate.apt_rent` | 지도 아파트 핀(`EstateMap.js`, `trade_available`) |
 | `GET /estate/{propertyType}/map/facilities?bbox=&kinds=` | 같음 | `map.convenience_store`·`bus_stop_info`·`pharmacy`·`hospital`·`government_office`·`cctv_info`·**`school`**(읽기만) | 지도 주변시설 레이어(`FacilityLayers.js`·`EstateMap.js`) |
@@ -139,7 +140,7 @@
 - 실측(별도 포트 8101 격리 검증): `localhost:3000`·`sj-lab.co.kr` → 200 + `Access-Control-Allow-Origin`,
   허용 밖 오리진 → 403(기존 정책 유지), 기존 `/map/check` 라우팅도 그대로 200.
 **공개 API(`sj-lab-openapi`, 게이트웨이 `/open-api/**`)**: 지도·시설물 데이터를 외부에서 쓸 수 있게 여는 서비스다. `GET /open-api/catalog` 가 공개 API 목록(경로·파라미터·예시)을 내려주고, 활용 페이지는 그 JSON으로 화면을 그린다. `GET /open-api/v1/...` 는 카탈로그에 **정의된 경로·파라미터만** mapservice-rest 로 올려보내고 응답을 그대로 전달한다 (정의 밖은 404·400). **DB를 직접 읽지 않는다** — 같은 SQL이 두 저장소에 생기면 뷰가 바뀔 때 한쪽만 고쳐지기 때문이다.
-- 공개 범위는 `src/main/resources/catalog/api-catalog.json` 한 파일이 정한다(현재 23개, 모두 GET). 공공데이터 6종 · 시설물 목록/상세/아이콘 · 행정구역 3단계 · **부동산 실거래 11개**. **내업 쓰기·사진·첨부 중계는 열지 않는다.**
+- 공개 범위는 `src/main/resources/catalog/api-catalog.json` 한 파일이 정한다(현재 24개, 모두 GET). 공공데이터 6종 · 시설물 목록/상세/아이콘 · 행정구역 3단계 · **부동산 실거래 12개**. **내업 쓰기·사진·첨부 중계는 열지 않는다.**
   - **원천이 둘이 됐다**(2026-12-08). 부동산은 `mapservice-rest` 가 아니라 `sj-lab-estate` 가 가지고 있어, 카탈로그 항목의 `upstreamService`(`map`/`estate`, 생략하면 `map`)가 어느 쪽을 부를지 정한다. 주소는 `openapi.upstream.base-url` 과 `openapi.upstream.services.<이름>` 이다. **DB 를 직접 읽지 않는 규칙은 그대로다** — 어느 쪽이든 그 서비스를 불러 중계한다.
   - **부동산에서 연 것과 열지 않은 것**: 매매 목록/월별 · 전월세 월별 · 지역 순위 · 단지(지역 목록·전국 검색·상세·평형 추세·거래 내역)를 열었다. **지역 코드·이름은 넣지 않는다** — 행정구역 묶음과 같은 값이라(강남구 읍면동 14개가 이름까지 일치) 같은 것이 두 군데 있으면 어느 쪽이 맞는지 고르는 일이 쓰는 사람 몫이 된다. 적재 현황(`/meta`)도 거래 자료가 아니라 수집이 언제 돌았는지 같은 운영 정보라 넣지 않는다(2026-12-08 사용자 지적). **회원 기능(`/estate/member/**`)은 로그인이 필요한 개인 기록이라 열지 않는다.** 지도용 경계·핀(`/estate/{type}/map/**`)도 열지 않았다 — 전국 시도 집계가 캐시에 없으면 28초라 외부에 열기에는 위험하다.
   - **집계가 무거운 API 는 지역이 필수다**: 매매 목록·매매 월별·전월세 월별은 `sggCd`, 지역 순위는 `sidoCd`. 공공데이터 6종의 `bbox` 와 같은 이유다(호출자 한 명이 서비스를 흔들 수 있다).
@@ -211,6 +212,22 @@
     띄우고 머리말을 끌어 옮길 수 있다.
   - **핀 GeoJSON 은 DB 가 조립하고 응답도 캐시한다**(2026-10-28). 행 목록을 `Map` 으로 옮기는 것만으로 단지 381개에 400ms 가 들었다(DB 쿼리는 62ms). `json_agg` 로 한 행·한 컬럼으로 받고, bbox(화면이 1km 격자로 끊어 보낸다)를 키로 10분 캐시한다. 좌표 진행률도 1분 캐시 — 화면 안내용 숫자인데 핀마다 4.4만 행을 다시 셌다. 실측 **지도 이동 1회 1.4~1.9초 → 200~570ms**(재방문 100ms 대).
   - **아파트 핀(`/map/complexes`)은 `estate.apt_complex` 가 있어야 나온다.** 표가 없으면 오류가 아니라 **빈 목록 + `coordinates_ready:false` + 사유**로 답하고, 화면이 "좌표 받은 단지 N / 44,581개"를 띄운다. 핀 쿼리는 **bbox 로 단지를 먼저 고르고 그 단지들의 시군구에서만 거래를 묶는다** — 단지별로 하나씩 조회하면 300개 × 100ms 가 된다(`apt_seq` 에는 인덱스가 없다).
+- **단지 상세에 "주변 환경" 이 뜬다**(2026-12-09, `/complexes/{aptSeq}/nearby`). 종류마다
+  **가장 가까운 한 곳의 이름과 거리**다 — 초·중·고를 나눠 주므로 **"초등학교를 품은 아파트"**
+  인지 한눈에 보인다. 새 수집은 없다(이미 모아 둔 `map` 스키마를 읽는다).
+  - **엔드포인트는 2026-11 에 이미 있었지만 화면이 쓰지 않았다** — 반경 안 **개수와 최단 거리**
+    만 줘서 "어느 학교인지" 가 빠져 있었다. 이번에 이름·학교급을 더해 화면에 붙였다.
+  - **가장 가까운 한 곳에는 반경을 걸지 않는다**(개수만 500m 기준). 800m 떨어진 초등학교도
+    "가장 가까운 초등학교" 로서 알 값어치가 있고, 반경을 두면 외곽 단지는 줄이 통째로 빈다.
+  - **KNN 정렬(`geom <-> 점`)로 인덱스를 탄다.** 거리를 재서 정렬하면 표를 전부 훑는다.
+    정렬은 3857 로 하고 **돌려주는 거리는 지구 거리(m)** 로 다시 잰다(3857 거리는 위도 37도에서
+    25% 가량 부풀려진다). **컬럼을 함수로 감싸면 인덱스를 못 쓴다** — 편의점 표는
+    `geometry_columns` 에 SRID 0 으로 적혀 있지만 **값은 3857** 이라 `ST_SetSRID` 로 감쌀
+    필요가 없다(감쌌더니 5.6만 행 전수 훑기였다).
+  - **좌표가 없는 단지는 줄이 0개**이고 `coordinates_ready:false` 다. 학교 표가 없으면
+    학교 세 줄만 빠진다(`school_ready`). 화면은 그 칸만 숨긴다.
+  - **거리는 직선거리다** — 화면이 그렇게 적는다. 도보 시간은 부동산에서 쓰는 **분당 80m**
+    환산이고 식은 서버 한 곳에만 둔다.
 - **지도에 주변시설을 켤 수 있다**(2026-11-27, `/estate/{propertyType}/map/facilities`). 편의점 ·
   버스정류장 · 약국 · 병원 · 관공서 · CCTV 를 **지도 서비스가 이미 모아 둔 `map` 스키마에서 읽기만**
   한다 — 새로 수집하지 않는다. 오른쪽 "주변시설" 단추로 종류를 켜고 끄고, 점을 누르면 주소·전화번호
