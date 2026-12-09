@@ -701,7 +701,9 @@
       <button type="button" class="vchip" role="tab" data-ver="4.70" aria-controls="pane-v4.70" title="고쳐서 다시 받은 뒤에도 경고가 남아 있었습니다"><span class="pv">v4.70</span><span class="pt">문구 정리</span></button>
       <button type="button" class="vchip" role="tab" data-ver="4.71" aria-controls="pane-v4.71" title="새 거래는 들어와야 보이는 배지였습니다"><span class="pv">v4.71</span><span class="pt">새 거래 알림</span></button>
       <button type="button" class="vchip" role="tab" data-ver="4.72" aria-controls="pane-v4.72" title="표에 칸이 들어와 기능이 켜졌습니다 — 본 시점을 되돌려 실제로 한 통 받아 봤습니다"><span class="pv">v4.72</span><span class="pt">알림 받아보기</span></button>
-      <button type="button" class="vchip" role="tab" data-ver="4.73" aria-controls="pane-v4.73" title="단추에 적힌 '실거래' 가 사이트 이름과 같은 말이라 어디로 가는 단추인지 알려 주지 못했습니다"><span class="pv">v4.73<span class="dot" title="최신" aria-label="최신"></span></span><span class="pt">지도 단추</span></button>
+      <button type="button" class="vchip" role="tab" data-ver="4.73" aria-controls="pane-v4.73" title="단추에 적힌 '실거래' 가 사이트 이름과 같은 말이라 어디로 가는 단추인지 알려 주지 못했습니다"><span class="pv">v4.73</span><span class="pt">지도 단추</span></button>
+      <button type="button" class="vchip" role="tab" data-ver="4.74" aria-controls="pane-v4.74" title="배경지도 그림이 눌리지 않고, 첫 접속에 핀이 늦게 뜨고, 거래 내역 머리말이 비쳐 보이던 것을 함께 고쳤습니다"><span class="pv">v4.74</span><span class="pt">지도 손보기</span></button>
+      <button type="button" class="vchip" role="tab" data-ver="4.75" aria-controls="pane-v4.75" title="스크롤 막대가 머리말 옆까지 올라오던 것을 머리말·몸통을 나눠 해결했습니다"><span class="pv">v4.75<span class="dot" title="최신" aria-label="최신"></span></span><span class="pt">막대는 몸통에만</span></button>
     </div>
     </div>
   </div>
@@ -14697,6 +14699,160 @@ response = requests.get("https://api.sj-lab.co.kr/open-api/v1/convenience-store"
 </section>
 </div>
 
+<!-- ===================== v4.74 ===================== -->
+<div class="vpane" data-ver="4.74" id="pane-v4.74" hidden>
+<header class="masthead">
+  <div class="wrap">
+    <div class="stamp">
+      <span class="ver">v4.74</span>
+      <span>2026-12-09</span>
+      <span>지도 손보기</span>
+    </div>
+    <h1>지도에서 눈에 거슬리던 세 가지를 고쳤습니다</h1>
+    <p class="plainline">"<b>배경지도 이미지 부분 클릭시에 선택이 안되고</b>" · "<b>최초 접속하면 핀들이 나오는데 시간이 오래걸려</b>" · "<b>거래내역 헤더가 고정이 아니라 내용을 가린다</b>"</p>
+    <dl class="facts">
+      <div><dt>배경지도</dt><dd class="ok">그림을 눌러도 바뀜</dd></div>
+      <div><dt>첫 화면</dt><dd class="ok">기다리는 차례 셋 → 둘</dd></div>
+      <div><dt>거래 내역</dt><dd class="ok">머리말이 비치지 않음</dd></div>
+      <div><dt>오류</dt><dd class="ok">0건</dd></div>
+    </dl>
+  </div>
+</header>
+
+<section class="band">
+  <div class="wrap">
+    <p class="eyebrow">하나</p>
+    <h2>보이지 않는 빈 칸이 그림을 덮고 있었습니다</h2>
+    <p>
+      왼쪽 위 <b>검색 줄</b>은 좁은 화면에서 넘치지 않게 오른쪽 끝까지 뻗어 있습니다. 그
+      <b>빈 자리</b>가 오른쪽 위 배경지도 미리보기 그림의 <b>위쪽 절반</b>을 덮고 있었습니다 —
+      그래서 그림은 안 눌리고 그 아래 글자는 눌렸습니다.
+    </p>
+    <pre class="prompt">그림이 있는 자리    세로 149 ~ 191
+검색 줄이 덮은 자리  세로 140 ~ 177   ← 위쪽 절반만 가렸다
+글자가 있는 자리    세로 195 ~ 208   ← 그래서 글자는 눌렸다</pre>
+    <p>
+      빈 자리는 <b>클릭을 그냥 통과</b>시키고 안에 든 검색창·"내 단지" 단추만 다시 받게 했습니다.
+      자리를 줄이는 쪽은 고르지 않았습니다 — 줄이면 태블릿에서 다시 넘칩니다.
+    </p>
+  </div>
+</section>
+
+<section class="band alt">
+  <div class="wrap">
+    <p class="eyebrow">둘</p>
+    <h2>핀을 부르는 일이 0.84초 뒤에야 시작하고 있었습니다</h2>
+    <div class="flow">
+      <div class="frow"><span class="fk">0.37~0.43초</span><span class="fv">쓸 수 있는 상태인지 묻기</span></div>
+      <div class="frow"><span class="fk">0.52~0.80초</span><span class="fv"><b>그게 끝나야</b> 적재 현황·지역 목록 묻기</span></div>
+      <div class="frow"><span class="fk">0.84~2.14초</span><span class="fv"><b>그게 끝나야</b> 지도가 핀을 묻기</span></div>
+    </div>
+    <p>
+      가운데 "적재 현황"이 필요한 이유는 하나뿐입니다 — 화면이 <b>기본 기간(최근 12개월)</b>을
+      그 값으로 정하기 때문입니다. 그래서 세 가지를 고쳤습니다.
+    </p>
+    <dl class="facts">
+      <div><dt>나란히 묻기</dt><dd class="ok">기다리는 차례 셋 → 둘</dd></div>
+      <div><dt>적재 현황</dt><dd class="ok">받아 두고 다시 씀(0.27초 → 0)</dd></div>
+      <div><dt>내 단지 목록</dt><dd class="ok">늦게 와도 핀을 다시 안 받음</dd></div>
+      <div><dt>남은 몫</dt><dd class="warn">핀 만들기 0.5~1.3초(서버 일)</dd></div>
+    </dl>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap">
+    <p class="eyebrow">셋</p>
+    <h2>머리말은 붙어 있었고, 비쳐 보였던 것입니다</h2>
+    <p>
+      거래 내역을 내리면 "계약일 · 층 · 전용 · 거래가" 가 흔들려 보였습니다. 머리말은 제자리에
+      있었지만 <b>바탕이 반투명</b>이라 그 아래로 지나가는 거래 줄이 <b>글자 사이로 비쳐</b>
+      두 겹으로 읽혔습니다. 같아 보이지만 <b>비치지 않는 색</b>으로 바꿨습니다.
+    </p>
+    <dl class="facts">
+      <div><dt>그림 클릭</dt><dd class="ok">430 · 768 · 1500 에서 바뀜</dd></div>
+      <div><dt>가로 넘침</dt><dd class="ok">다섯 폭 모두 0</dd></div>
+      <div><dt>머리말</dt><dd class="ok">300px 내려도 맨 위 그대로</dd></div>
+      <div><dt>빌드</dt><dd class="ok">통과</dd></div>
+    </dl>
+    <p>
+      중간에 <b>되레 넓어진 것</b>도 잡았습니다 — 검색창을 상자로 감쌌더니 좁은 화면에서
+      줄어들지 않아 390px 화면이 414px 가 됐습니다.
+    </p>
+  </div>
+</section>
+</div>
+
+<!-- ===================== v4.75 ===================== -->
+<div class="vpane" data-ver="4.75" id="pane-v4.75" hidden>
+<header class="masthead">
+  <div class="wrap">
+    <div class="stamp">
+      <span class="ver">v4.75</span>
+      <span>2026-12-09</span>
+      <span>막대는 몸통에만</span>
+    </div>
+    <h1>거래 내역 스크롤 막대가 머리말 옆까지 올라오지 않습니다</h1>
+    <p class="plainline">"<b>y스크롤이 테이블의 헤더영역까지 생기는게아니라 body부분에만 생기면 좋겠어</b>"</p>
+    <dl class="facts">
+      <div><dt>머리말 칸</dt><dd class="ok">스크롤 없음</dd></div>
+      <div><dt>몸통 칸</dt><dd class="ok">여기에만 막대</dd></div>
+      <div><dt>칸 어긋남</dt><dd class="ok">네 칸 모두 0px</dd></div>
+      <div><dt>오류</dt><dd class="ok">0건</dd></div>
+    </dl>
+  </div>
+</header>
+
+<section class="band">
+  <div class="wrap">
+    <p class="eyebrow">원인</p>
+    <h2>한 상자 안에서 머리말만 붙여 둔 방식이었습니다</h2>
+    <p>
+      앞 작업(v4.74)에서 머리말이 비쳐 보이던 것은 고쳤지만, <b>상자 전체가 스크롤</b>되니
+      막대도 상자 전체 높이에 생겼습니다. 머리말은 움직이지 않는 자리인데 그 옆으로 막대가
+      지나가 한 덩어리로 보이지 않았습니다.
+    </p>
+    <div class="flow">
+      <div class="frow"><span class="fk">종전</span><span class="fv">한 상자(머리말 + 거래 줄)가 통째로 스크롤</span></div>
+      <div class="frow"><span class="fk">지금</span><span class="fv">머리말 칸 <b>따로</b> · 몸통 칸 <b>따로</b> — 막대는 거래 줄 높이에만</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="band alt">
+  <div class="wrap">
+    <p class="eyebrow">나눌 때 챙긴 것</p>
+    <h2>표가 둘이 되면 칸이 어긋납니다</h2>
+    <p>
+      <b>하나, 칸 너비.</b> 표가 둘이면 각자 제 내용에 맞춰 너비를 정해 머리말과 거래 줄이
+      어긋납니다. 두 표에 <b>같은 너비표</b>를 넣어 똑같이 나눕니다(25 · 13 · 20 · 42%).
+    </p>
+    <p>
+      <b>둘, 막대 두께.</b> 몸통에만 막대가 있으니 그 두께(이 PC 에서 10px)만큼 머리말이 더
+      넓어집니다. 두께를 <b>실제로 재어</b> 머리말 오른쪽에 같은 여백을 줍니다 — 기계마다 다르고
+      휴대폰처럼 막대가 겹쳐 뜨는 곳은 0 이라 숫자를 적어 둘 수 없습니다.
+    </p>
+    <p class="plainline">
+      처음에는 "거래 내역이 바뀔 때만" 재게 했는데 <b>늘 0 이 나와</b> 마지막 칸이 10px
+      어긋났습니다 — <b>그릴 때마다 다시 재는</b> 방식으로 바꿔 해결했습니다.
+    </p>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap">
+    <p class="eyebrow">확인</p>
+    <h2>머리말은 그 자리 그대로였습니다</h2>
+    <dl class="facts">
+      <div><dt>머리말</dt><dd class="ok">몸통 320px 내려도 0px 움직임</dd></div>
+      <div><dt>칸 어긋남</dt><dd class="ok">0 · 0 · 0 · 0 (고치기 전 3 · 4 · 6 · 10)</dd></div>
+      <div><dt>휴대폰 390px</dt><dd class="ok">막대 0 · 어긋남 0</dd></div>
+      <div><dt>다섯 폭</dt><dd class="ok">가로 넘침 모두 0</dd></div>
+    </dl>
+  </div>
+</section>
+</div>
+
 <footer>
   <div class="wrap">
     <p class="k">접속 URL</p>
@@ -14708,7 +14864,7 @@ response = requests.get("https://api.sj-lab.co.kr/open-api/v1/convenience-store"
       <li><em>운영 로그인 페이지</em><span class="url">https://api.sj-lab.co.kr/auth/login.html</span></li>
       <li><em>sj-lab-authserver</em><span class="url">https://github.com/stylealist/sj-lab-authserver</span></li>
       <li><em>API 센터</em><span class="url">https://sj-lab.co.kr/openapi/</span></li>
-      <li><em>기록 원본</em><span class="url">sj-lab/history/history_v1.0.md ~ v1.35.md, v2.0.md ~ v4.73.md</span></li>
+      <li><em>기록 원본</em><span class="url">sj-lab/history/history_v1.0.md ~ v1.35.md, v2.0.md ~ v4.75.md</span></li>
     </ul>
     <p class="colophon">
       총괄 허브 <code>C:\developer\workspace\sj-lab</code> 기준 · 저장과 push는 사용자가 요청할 때만 수행합니다 ·

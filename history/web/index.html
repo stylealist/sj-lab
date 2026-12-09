@@ -144,6 +144,38 @@
 
     <div class="card">
       <div class="ver-head">
+        <span class="tag">v4.75</span>
+        <span class="ver-title">거래 내역 스크롤 막대가 머리말 옆까지 올라오지 않습니다<span class="ver-note">머리말 칸 · 몸통 칸 분리</span></span>
+        <span class="date">2026-12-09</span>
+      </div>
+      <ul>
+        <li>머리말과 거래 줄이 <b>한 상자</b>라 막대가 상자 전체 높이에 생겼습니다 — 칸을 <b>둘로 나눴습니다</b></li>
+        <li>표가 둘이 되면 칸이 어긋나므로 <b>같은 너비표</b>(25 · 13 · 20 · 42%)를 두 표에 함께 넣습니다</li>
+        <li>막대 두께(이 PC 10px)만큼 머리말이 넓어져 <b>두께를 실제로 재어</b> 오른쪽에 같은 여백을 줍니다</li>
+        <li>"거래 내역이 바뀔 때만" 재면 <b>늘 0</b> 이라 10px 어긋났습니다 — 그릴 때마다 다시 잽니다</li>
+        <li>칸 어긋남 0 · 휴대폰 390px 도 0 · 다섯 폭 가로 넘침 0 · 콘솔 오류 0건</li>
+      </ul>
+      <p><a href="../history_v4.75.md">history_v4.75.md 원문 보기</a></p>
+    </div>
+
+    <div class="card">
+      <div class="ver-head">
+        <span class="tag">v4.74</span>
+        <span class="ver-title">지도에서 눈에 거슬리던 세 가지를 고쳤습니다<span class="ver-note">클릭 · 속도 · 머리말</span></span>
+        <span class="date">2026-12-09</span>
+      </div>
+      <ul>
+        <li><b>배경지도</b>는 이제 <b>그림을 눌러도</b> 바뀝니다 — 검색 줄의 보이지 않는 빈 칸이 그림 위쪽 절반을 덮고 있었습니다</li>
+        <li><b>첫 접속</b>에서 핀 요청이 0.84초 뒤에야 시작했습니다 — 세 번 줄줄이 기다리던 것을 <b>두 번</b>으로 줄였습니다</li>
+        <li>적재 현황을 서버가 <b>받아 두고 다시 씁니다</b>(10분 · 기동 때 미리) · 내 단지 목록이 늦게 와도 핀을 다시 받지 않습니다</li>
+        <li><b>거래 내역 머리말</b>은 붙어 있었고 <b>바탕이 반투명이라 비쳐</b> 보인 것이었습니다 — 비치지 않는 색으로 바꿨습니다</li>
+        <li>360 · 390 · 430 · 768 · 1500 가로 넘침 0 · 콘솔 오류 0건 · 빌드 통과</li>
+      </ul>
+      <p><a href="../history_v4.74.md">history_v4.74.md 원문 보기</a></p>
+    </div>
+
+    <div class="card">
+      <div class="ver-head">
         <span class="tag">v4.73</span>
         <span class="ver-title">머리말의 "실거래" 단추를 "지도" 로 바꿨습니다<span class="ver-note">이름만</span></span>
         <span class="date">2026-12-09</span>
