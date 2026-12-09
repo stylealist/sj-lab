@@ -705,7 +705,9 @@
       <button type="button" class="vchip" role="tab" data-ver="4.74" aria-controls="pane-v4.74" title="배경지도 그림이 눌리지 않고, 첫 접속에 핀이 늦게 뜨고, 거래 내역 머리말이 비쳐 보이던 것을 함께 고쳤습니다"><span class="pv">v4.74</span><span class="pt">지도 손보기</span></button>
       <button type="button" class="vchip" role="tab" data-ver="4.75" aria-controls="pane-v4.75" title="스크롤 막대가 머리말 옆까지 올라오던 것을 머리말·몸통을 나눠 해결했습니다"><span class="pv">v4.75</span><span class="pt">막대는 몸통에만</span></button>
       <button type="button" class="vchip" role="tab" data-ver="4.76" aria-controls="pane-v4.76" title="첫 화면이 기다리던 것을 미리 받아 두고, 무거운 핀 조회를 모두가 나눠 쓰게 했습니다"><span class="pv">v4.76</span><span class="pt">첫 화면 속도</span></button>
-      <button type="button" class="vchip" role="tab" data-ver="4.77" aria-controls="pane-v4.77" title="전세가율(갭)과 거래마다 신고가·직전 대비를 보여 줍니다"><span class="pv">v4.77<span class="dot" title="최신" aria-label="최신"></span></span><span class="pt">전세가율 · 신고가</span></button>
+      <button type="button" class="vchip" role="tab" data-ver="4.77" aria-controls="pane-v4.77" title="전세가율(갭)과 거래마다 신고가·직전 대비를 보여 줍니다"><span class="pv">v4.77</span><span class="pt">전세가율 · 신고가</span></button>
+      <button type="button" class="vchip" role="tab" data-ver="4.78" aria-controls="pane-v4.78" title="지도에 학교(학군) 레이어를 켤 수 있게 했습니다"><span class="pv">v4.78</span><span class="pt">학교 레이어</span></button>
+      <button type="button" class="vchip" role="tab" data-ver="4.79" aria-controls="pane-v4.79" title="학교 1만 2천 곳이 지도에 올라왔습니다"><span class="pv">v4.79<span class="dot" title="최신" aria-label="최신"></span></span><span class="pt">학교 수집</span></button>
     </div>
     </div>
   </div>
@@ -15002,6 +15004,205 @@ response = requests.get("https://api.sj-lab.co.kr/open-api/v1/convenience-store"
 </section>
 </div>
 
+<!-- ===================== v4.78 ===================== -->
+<div class="vpane" data-ver="4.78" id="pane-v4.78" hidden>
+<header class="masthead">
+  <div class="wrap">
+    <div class="stamp">
+      <span class="ver">v4.78</span>
+      <span>2026-12-09</span>
+      <span>학교 레이어</span>
+    </div>
+    <h1>지도에 학교(학군)를 켤 수 있게 했습니다</h1>
+    <p class="plainline">집을 고르는 <b>1순위 조건</b>인데 지도에 그 정보가 하나도 없었습니다</p>
+    <dl class="facts">
+      <div><dt>새로 받는 것</dt><dd class="ok">전국 초·중·고 위치(공공데이터, 좌표 포함)</dd></div>
+      <div><dt>받는 때</dt><dd class="ok">매일 03:40 · 손으로도 부를 수 있음</dd></div>
+      <div><dt>화면</dt><dd class="ok">"주변시설" 에 <b>학교</b> 단추 + 새 아이콘</dd></div>
+      <div><dt>남은 것</dt><dd class="warn">포털 활용신청 하나(표 만들기는 끝)</dd></div>
+    </dl>
+  </div>
+</header>
+
+<section class="band">
+  <div class="wrap">
+    <p class="eyebrow">하나</p>
+    <h2>먼저 "지금 있는 것" 부터 세어 봤습니다</h2>
+    <p>
+      지도에 쓸 수 있는 자료는 <b>이미 켜 둔 6종이 전부</b>였습니다(편의점 · 버스정류장 · 약국 ·
+      병원 · 관공서 · CCTV). 남은 하나는 전국에 <b>4천 개뿐</b>이라 한 화면에 0~1개입니다 —
+      켜도 "안 나온다" 가 됩니다.
+    </p>
+    <p class="plainline">
+      그래서 새로 받아야 하는데, 그중 부동산에서 값어치가 가장 큰 것이 <b>학교</b>입니다.
+      원천이 <b>위도·경도를 함께 주므로</b> 주소를 좌표로 바꾸는 일도 필요 없습니다
+      (아파트 단지 좌표와 다른 점입니다).
+    </p>
+  </div>
+</section>
+
+<section class="band alt">
+  <div class="wrap">
+    <p class="eyebrow">둘</p>
+    <h2>학교 하나 때문에 주변시설이 통째로 꺼지지 않게 했습니다</h2>
+    <p>
+      학교 표는 <b>나중에 생긴 것</b>이라 아직 없을 수 있습니다. 나머지 6종과 묶어서 확인하면
+      <b>다 같이 꺼집니다</b> — 따로 봅니다.
+    </p>
+    <div class="flow">
+      <div class="frow"><span class="fk">표가 없을 때</span><span class="fv">그 <b>단추만</b> 사라짐 · 나머지 6종 그대로</span></div>
+      <div class="frow"><span class="fk">표를 만든 뒤</span><span class="fv">60초 안에 <b>다시 켜기 없이</b> 나타남</span></div>
+    </div>
+    <p class="plainline">
+      눌러도 아무것도 안 나오는 단추를 두지 않으려고, <b>지금 켤 수 있는 종류를 서버가 알려
+      주고</b> 화면은 그 목록만 그립니다.
+    </p>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap">
+    <p class="eyebrow">셋</p>
+    <h2>미리 막아 둔 것</h2>
+    <dl class="facts">
+      <div><dt>폐교</dt><dd class="ok">지우지 않고 화면에서만 거름(되살릴 길을 남긴다)</dd></div>
+      <div><dt>다시 받을 때</dt><dd class="ok">빈 값이 기존 주소·좌표를 지우지 않게</dd></div>
+      <div><dt>항목 이름이 바뀌면</dt><dd class="ok">후보를 여럿 두고 <b>받은 이름을 로그에 한 번</b> 적음</dd></div>
+      <div><dt>이름 표기</dt><dd class="ok">"대치초등학교 초등학교" 가 되지 않게</dd></div>
+    </dl>
+    <p class="plainline">
+      확인: 표가 없을 때 <b>약국과 섞어 불러도 약국 263개 정상</b> · 화면에 학교 단추 없음 ·
+      표가 생긴 상황을 흉내 내면 <b>단추와 아이콘 정상</b> · 콘솔 오류 0건.
+    </p>
+  </div>
+</section>
+
+<section class="band alt">
+  <div class="wrap">
+    <p class="eyebrow">넷</p>
+    <h2>날마다 받고, 늘어난 곳만 셉니다</h2>
+    <p>
+      처음에는 원천 설명대로 <b>매월 한 번</b>만 받게 했는데 <b>매일 03:40</b> 으로 바꿨습니다
+      — 1만 2천 건이라 받는 값이 싸고, 늦게 알아채는 것보다 매일 보는 쪽이 낫습니다.
+    </p>
+    <div class="flow">
+      <div class="frow"><span class="fk">원천의 한계</span><span class="fv">"달라진 것만" 받는 조건이 <b>없다</b> → 날마다 전부 받아 덮어쓴다</span></div>
+      <div class="frow"><span class="fk">그래서</span><span class="fv">넣을 때 <b>새로 생긴 곳과 원래 있던 곳을 갈라 센다</b> → 로그의 "새로 들어온 곳 N곳"</span></div>
+    </div>
+    <p class="plainline">
+      전체 건수만 찍으면 <b>매일 같은 숫자</b>라 아무것도 알려 주지 않습니다.
+      주소도 코드가 아니라 <b>설정값</b>으로 뺐습니다 — 공공데이터 주소는 개편 때 바뀝니다.
+    </p>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap">
+    <p class="eyebrow">다섯</p>
+    <h2>남은 것은 포털 활용신청 하나입니다</h2>
+    <div class="flow">
+      <div class="frow"><span class="fk">표 만들기</span><span class="fv"><b>끝났습니다</b> — 서비스가 <b>다시 켜지 않고</b> 학교를 알아봤습니다</span></div>
+      <div class="frow"><span class="fk">활용신청</span><span class="fv">"전국초중등학교위치표준데이터" — <b>아직입니다</b>(자동승인)</span></div>
+    </div>
+    <p class="plainline">
+      같은 계열의 다른 데이터로 견줘 봤습니다 — <b>신청한 것은 200, 신청하지 않은 것은 본문 없는
+      403</b> 입니다. 지금 학교 주소가 받는 응답이 그 403 입니다. <b>키는 쓰던 것 그대로</b> 입니다.
+    </p>
+  </div>
+</section>
+</div>
+
+<!-- ===================== v4.79 ===================== -->
+<div class="vpane" data-ver="4.79" id="pane-v4.79" hidden>
+<header class="masthead">
+  <div class="wrap">
+    <div class="stamp">
+      <span class="ver">v4.79</span>
+      <span>2026-12-09</span>
+      <span>학교 수집</span>
+    </div>
+    <h1>학교 1만 2천 곳이 지도에 올라왔습니다</h1>
+    <p class="plainline">활용신청을 마치고 수집을 돌렸습니다 — <b>한 번에, 빈 칸 없이</b> 들어왔습니다</p>
+    <dl class="facts">
+      <div><dt>받은 학교</dt><dd class="ok">12,004곳 (초 6,286 · 중 3,316 · 고 2,402)</dd></div>
+      <div><dt>좌표</dt><dd class="ok">12,004곳 — 하나도 빠지지 않음</dd></div>
+      <div><dt>걸린 시간</dt><dd class="ok">10초 (12쪽)</dd></div>
+      <div><dt>화면</dt><dd class="ok">아파트 말풍선과 <b>함께</b> 보임 · 가로 넘침 0 · 콘솔 오류 0</dd></div>
+    </dl>
+  </div>
+</header>
+
+<section class="band">
+  <div class="wrap">
+    <p class="eyebrow">하나</p>
+    <h2>활용신청 단추가 숨어 있었습니다</h2>
+    <p>
+      포털 페이지 맨 아래 "활용 정보" 칸이 처음에는 <b>"그리드"</b> 쪽으로 열려 있습니다 —
+      <b>"오픈 API" 로 바꿔야</b> 단추가 나오고, 로그인도 해야 합니다.
+    </p>
+  </div>
+</section>
+
+<section class="band alt">
+  <div class="wrap">
+    <p class="eyebrow">둘</p>
+    <h2>주 키로는 거절, 예비 키로는 통과했습니다</h2>
+    <p>
+      신청을 마쳤는데도 거절이 계속 왔습니다. <b>활용신청은 계정마다 따로</b> 걸리는데,
+      신청한 계정이 <b>예비 키 쪽</b>이었습니다.
+    </p>
+    <div class="flow">
+      <div class="frow"><span class="fk">그래서</span><span class="fv">한 건만 불러 보고 <b>되는 키를 골라</b> 쓴다</span></div>
+      <div class="frow"><span class="fk">왜</span><span class="fv">키를 못 박아 두면 이 일이 <b>"수집 0건"</b> 으로만 보여 원인을 못 찾는다</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap">
+    <p class="eyebrow">셋</p>
+    <h2>항목 이름이 뜻과 달랐습니다</h2>
+    <p>
+      짐작으로 적어 둔 이름이 여럿 어긋나 있었습니다. 포털 명세를 그대로 확인해 고쳤습니다 —
+      <b>안 고쳤으면 값만 조용히 비어서</b> 들어올 뻔했습니다.
+    </p>
+    <div class="flow">
+      <div class="frow"><span class="fk">설립형태</span><span class="fv">짐작 <code>establishmentType</code> → 실제 <b><code>fondType</code></b></span></div>
+      <div class="frow"><span class="fk">본교분교</span><span class="fv">짐작 <code>mainBranchSe</code> → 실제 <b><code>bnhhSe</code></b></span></div>
+      <div class="frow"><span class="fk">설립일자</span><span class="fv">짐작 <code>establishDate</code> → 실제 <b><code>fondDate</code></b></span></div>
+      <div class="frow"><span class="fk">교육청명</span><span class="fv">짐작 <code>edofcNm</code> → 실제 <b><code>cddcNm</code></b> · 지원청은 <b><code>edcSportNm</code></b></span></div>
+    </div>
+  </div>
+</section>
+
+<section class="band alt">
+  <div class="wrap">
+    <p class="eyebrow">넷</p>
+    <h2>매일 돌 때의 모습도 확인했습니다</h2>
+    <p>바로 한 번 더 불러 봤습니다.</p>
+    <div class="flow">
+      <div class="frow"><span class="fk">첫 번째</span><span class="fv">새로 들어온 곳 <b>12,004곳</b> · 이미 있던 곳 0곳</span></div>
+      <div class="frow"><span class="fk">두 번째</span><span class="fv">새로 들어온 곳 <b>0곳</b> · 이미 있던 곳 12,004곳 — 날마다 보게 될 모습</span></div>
+    </div>
+    <p class="plainline">
+      날마다 전부 받아 덮어쓰지만 <b>오늘 늘어난 학교가 몇 곳인지</b>는 이 숫자로 바로 보입니다.
+    </p>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap">
+    <p class="eyebrow">다섯</p>
+    <h2>CCTV 기동 수집을 끌 수 있게 했습니다</h2>
+    <p>
+      수집 하나만 손으로 돌리려고 잠깐 띄웠는데 <b>CCTV 까지 함께 받아 운영 DB 에 쓰는 것은
+      뜻밖의 일</b>입니다(개발·운영이 같은 DB 입니다). 이번에는 끄고 돌렸습니다.
+      <b>기본값은 켜짐</b>이라 평소 동작은 그대로입니다.
+    </p>
+  </div>
+</section>
+</div>
+
 <footer>
   <div class="wrap">
     <p class="k">접속 URL</p>
@@ -15013,7 +15214,7 @@ response = requests.get("https://api.sj-lab.co.kr/open-api/v1/convenience-store"
       <li><em>운영 로그인 페이지</em><span class="url">https://api.sj-lab.co.kr/auth/login.html</span></li>
       <li><em>sj-lab-authserver</em><span class="url">https://github.com/stylealist/sj-lab-authserver</span></li>
       <li><em>API 센터</em><span class="url">https://sj-lab.co.kr/openapi/</span></li>
-      <li><em>기록 원본</em><span class="url">sj-lab/history/history_v1.0.md ~ v1.35.md, v2.0.md ~ v4.77.md</span></li>
+      <li><em>기록 원본</em><span class="url">sj-lab/history/history_v1.0.md ~ v1.35.md, v2.0.md ~ v4.79.md</span></li>
     </ul>
     <p class="colophon">
       총괄 허브 <code>C:\developer\workspace\sj-lab</code> 기준 · 저장과 push는 사용자가 요청할 때만 수행합니다 ·

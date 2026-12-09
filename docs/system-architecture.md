@@ -109,7 +109,7 @@
 | `GET /estate/{propertyType}/complexes/{aptSeq}/rent/trades` | 같음 | `estate.apt_rent` | 단지(평형) 전월세 거래 내역 |
 | `GET /estate/{propertyType}/map/regions?level=sido\|sgg\|emd&sidoCd=&sggCd=&fromYm=&toYm=&stats=` | 같음 | `public.g_sido/g_sgg/g_emd` + `estate.apt_trade` | 지도 경계 색칠(`EstateMap.js`) |
 | `GET /estate/{propertyType}/map/complexes?bbox=&fromYm=&toYm=&limit=` | 같음 | `estate.apt_complex` + `estate.apt_trade`, 매매가 없는 단지는 `estate.apt_rent` | 지도 아파트 핀(`EstateMap.js`, `trade_available`) |
-| `GET /estate/{propertyType}/map/facilities?bbox=&kinds=` | 같음 | `map.convenience_store`·`bus_stop_info`·`pharmacy`·`hospital`·`government_office`·`cctv_info`(읽기만) | 지도 주변시설 레이어(`FacilityLayers.js`·`EstateMap.js`) |
+| `GET /estate/{propertyType}/map/facilities?bbox=&kinds=` | 같음 | `map.convenience_store`·`bus_stop_info`·`pharmacy`·`hospital`·`government_office`·`cctv_info`·**`school`**(읽기만) | 지도 주변시설 레이어(`FacilityLayers.js`·`EstateMap.js`) |
 | `GET /estate/member/status` | `MemberController`(sj-lab-estate) | 없음(표 유무 확인) | 회원 기능 켤지 판단(`App.js`) — **로그인 불필요** |
 | `GET /estate/member/me` | 같음 | `member.estate_*` | 내 정보(`MyEstate.js`) |
 | `GET /estate/member/favorites` · `/favorites/keys` | 같음 | `member.estate_favorite` + `estate.apt_trade`·`apt_rent`(새 거래 수) | 관심 단지 목록 · 별 모양 판단 |
@@ -229,6 +229,20 @@
     - **고를 때는 좌표만 읽고 주소·운영시간은 뽑힌 것에만 붙인다**(`ctid` 로 되짚는다). 한 번에
       하면 버려질 1만 2천 건의 `json_build_object` 까지 만들어 170ms → 나눠서 **36ms**(병원 실측).
       6종 동시 조회가 가장 넓은 배율에서 **0.48초**다.
+  - **학교(초·중·고)를 켤 수 있다**(2026-12-09). 부동산에서 **학군은 집을 고르는 1순위 조건**
+    인데 지도에 그 정보가 하나도 없었다. 원천은 공공데이터포털 **전국초중등학교위치표준데이터**
+    (위도·경도가 함께 와 지오코딩이 필요 없다)이고, scheduler 가 **매월 2일 04:40** 에
+    `map.school` 로 받는다(`GET /scheduler/apis/school/list`). 표 생성은
+    `db/map/map_school.sql`(**담당자 실행, 미실행**).
+    - **쓰려면 사람이 할 일이 둘이다**: 표 생성 스크립트 실행 + 공공데이터포털 **활용신청**
+      (키마다 서비스별로 따로 걸린다). 둘 다 전에는 수집이 0건으로 끝난다.
+    - **나머지 여섯 종류와 따로 확인한다** — 나중에 생긴 표라 권한 묶음에 없고, 함께 묶으면
+      학교 하나 때문에 주변시설이 통째로 꺼진다. 표가 없으면 **그 종류만 조용히 빠지고**
+      `GET /estate/status` 의 **`facilityKinds`** 에서도 빠져 화면이 단추를 그리지 않는다.
+      60초마다 다시 보므로 스크립트를 실행하면 재기동 없이 켜진다.
+    - **폐교는 표에 남겨 두고 조회에서 거른다** — 지우면 원천이 다시 '운영' 으로 바꿀 때
+      되살릴 길이 없다. 적재는 `ON CONFLICT DO UPDATE`(좌표·주소가 바뀐다) + `coalesce` 로
+      **빈 값이 기존 값을 지우지 않게** 한다.
   - **bbox 를 1km 격자로 끊을 때 바깥쪽으로 끊는다**(내림·올림). 양쪽 다 반올림하면 **크게 확대했을 때
     두 끝이 같은 값이 돼 상자가 납작해지고 아무것도 안 나온다**(2026-11-27 실제 발생). 단지 핀도 같다.
   - **`declutter` 는 글자에만 건다**(`declutterMode: "none"` 을 아이콘에). 레이어 전체에 걸면 겹친

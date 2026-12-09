@@ -144,6 +144,40 @@
 
     <div class="card">
       <div class="ver-head">
+        <span class="tag">v4.79</span>
+        <span class="ver-title">학교 1만 2천 곳이 지도에 올라왔습니다<span class="ver-note">빈 칸 없이</span></span>
+        <span class="date">2026-12-09</span>
+      </div>
+      <ul>
+        <li><b>12,004곳</b>(초 6,286 · 중 3,316 · 고 2,402)을 <b>10초</b> 만에 받았고 <b>좌표가 하나도 빠지지 않았습니다</b></li>
+        <li>활용신청 단추는 페이지 맨 아래 "활용 정보" 를 <b>"오픈 API" 로 바꿔야</b> 나옵니다(로그인 필요)</li>
+        <li>신청 뒤에도 거절이 왔습니다 — <b>활용신청은 계정마다 따로</b>라 <b>되는 키를 골라 쓰게</b> 했습니다</li>
+        <li>항목 이름이 뜻과 달랐습니다(설립형태 <code>fondType</code> · 교육청 <code>cddcNm</code>) — <b>값만 조용히 빌 뻔</b>했습니다</li>
+        <li>두 번째 호출은 <b>새로 0곳 · 이미 12,004곳</b> — 날마다 보게 될 모습입니다</li>
+        <li>수집 하나만 돌리려 띄울 때 <b>CCTV 까지 받는 것</b>을 끌 수 있게 했습니다(기본은 켜짐)</li>
+      </ul>
+      <p><a href="../history_v4.79.md">history_v4.79.md 원문 보기</a></p>
+    </div>
+
+    <div class="ver-card">
+      <div class="ver-head">
+        <span class="tag">v4.78</span>
+        <span class="ver-title">지도에 학교(학군)를 켤 수 있게 했습니다<span class="ver-note">활용신청만 남음</span></span>
+        <span class="date">2026-12-09</span>
+      </div>
+      <ul>
+        <li>지도에 쓸 자료를 세어 보니 <b>이미 켜 둔 6종이 전부</b>였습니다 — 값어치가 가장 큰 <b>학교</b>를 새로 받습니다</li>
+        <li>원천이 <b>위도·경도를 함께 줘서</b> 주소를 좌표로 바꾸는 일이 없습니다(아파트 단지와 다른 점)</li>
+        <li>표가 없으면 <b>그 단추만</b> 사라집니다 — 나머지 6종은 그대로(묶어서 보면 다 같이 꺼집니다)</li>
+        <li>폐교는 지우지 않고 화면에서만 거릅니다 · 다시 받을 때 빈 값이 기존 주소를 지우지 않습니다</li>
+        <li><b>매일 03:40</b> 에 받습니다 — 원천에 "달라진 것만" 받는 조건이 없어 전부 받아 덮어쓰고, <b>새로 생긴 곳만 따로 셉니다</b></li>
+        <li>표 만들기는 끝났습니다(재기동 없이 인식) — 남은 것은 <b>공공데이터포털 활용신청</b> 하나입니다</li>
+      </ul>
+      <p><a href="../history_v4.78.md">history_v4.78.md 원문 보기</a></p>
+    </div>
+
+    <div class="card">
+      <div class="ver-head">
         <span class="tag">v4.77</span>
         <span class="ver-title">전세가율과 "신고가 · 직전 대비" 를 보여 줍니다<span class="ver-note">받아 둔 자료를 엮었습니다</span></span>
         <span class="date">2026-12-09</span>
