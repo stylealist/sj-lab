@@ -703,7 +703,8 @@
       <button type="button" class="vchip" role="tab" data-ver="4.72" aria-controls="pane-v4.72" title="표에 칸이 들어와 기능이 켜졌습니다 — 본 시점을 되돌려 실제로 한 통 받아 봤습니다"><span class="pv">v4.72</span><span class="pt">알림 받아보기</span></button>
       <button type="button" class="vchip" role="tab" data-ver="4.73" aria-controls="pane-v4.73" title="단추에 적힌 '실거래' 가 사이트 이름과 같은 말이라 어디로 가는 단추인지 알려 주지 못했습니다"><span class="pv">v4.73</span><span class="pt">지도 단추</span></button>
       <button type="button" class="vchip" role="tab" data-ver="4.74" aria-controls="pane-v4.74" title="배경지도 그림이 눌리지 않고, 첫 접속에 핀이 늦게 뜨고, 거래 내역 머리말이 비쳐 보이던 것을 함께 고쳤습니다"><span class="pv">v4.74</span><span class="pt">지도 손보기</span></button>
-      <button type="button" class="vchip" role="tab" data-ver="4.75" aria-controls="pane-v4.75" title="스크롤 막대가 머리말 옆까지 올라오던 것을 머리말·몸통을 나눠 해결했습니다"><span class="pv">v4.75<span class="dot" title="최신" aria-label="최신"></span></span><span class="pt">막대는 몸통에만</span></button>
+      <button type="button" class="vchip" role="tab" data-ver="4.75" aria-controls="pane-v4.75" title="스크롤 막대가 머리말 옆까지 올라오던 것을 머리말·몸통을 나눠 해결했습니다"><span class="pv">v4.75</span><span class="pt">막대는 몸통에만</span></button>
+      <button type="button" class="vchip" role="tab" data-ver="4.76" aria-controls="pane-v4.76" title="첫 화면이 기다리던 것을 미리 받아 두고, 무거운 핀 조회를 모두가 나눠 쓰게 했습니다"><span class="pv">v4.76<span class="dot" title="최신" aria-label="최신"></span></span><span class="pt">첫 화면 속도</span></button>
     </div>
     </div>
   </div>
@@ -14853,6 +14854,79 @@ response = requests.get("https://api.sj-lab.co.kr/open-api/v1/convenience-store"
 </section>
 </div>
 
+<!-- ===================== v4.76 ===================== -->
+<div class="vpane" data-ver="4.76" id="pane-v4.76" hidden>
+<header class="masthead">
+  <div class="wrap">
+    <div class="stamp">
+      <span class="ver">v4.76</span>
+      <span>2026-12-09</span>
+      <span>첫 화면 속도</span>
+    </div>
+    <h1>첫 화면이 기다리던 것을 미리 받아 둡니다</h1>
+    <p class="plainline">모든 요청이 끝나는 시각 <b>1900ms → 287ms</b> · 핀 요청 <b>2번 → 1번</b></p>
+    <dl class="facts">
+      <div><dt>지도 경계 3종</dt><dd class="ok">2.0 · 2.7 · 2.3초 → 16 · 4 · 6ms</dd></div>
+      <div><dt>패널 2종</dt><dd class="ok">386 · 658ms → 44 · 81ms</dd></div>
+      <div><dt>핀 자체</dt><dd class="ok">1183ms → 530ms(새 화면) · 17ms(가 본 화면)</dd></div>
+      <div><dt>오류</dt><dd class="ok">0건</dd></div>
+    </dl>
+  </div>
+</header>
+
+<section class="band">
+  <div class="wrap">
+    <p class="eyebrow">하나</p>
+    <h2>무거운 조회를 모두가 나눠 쓰게 했습니다</h2>
+    <p>
+      핀을 받을 때 "내가 담아 둔 단지" 목록을 <b>함께</b> 보내고 있었습니다(상한에 잘려도 내
+      단지는 먼저 고르라는 뜻). 그런데 그러면 <b>사람마다 응답이 달라집니다.</b> 서버는 받아 둔
+      답을 다시 쓰려고 "무엇을 물었는지"로 꼬리표를 붙이는데, 거기에 내 단지 목록까지 들어가니
+      <b>로그인한 사람은 저마다 혼자만 쓰는 답</b>을 갖고 있었습니다.
+    </p>
+    <div class="flow">
+      <div class="frow"><span class="fk">화면 영역</span><span class="fv">누구에게나 <b>같다</b> → 받아 둔 답을 다 함께 쓴다 (무겁다 0.5초)</span></div>
+      <div class="frow"><span class="fk">내 단지 보충</span><span class="fv">사람마다 다르다 → 잘렸을 때만, <b>빠진 것만</b> (가볍다)</span></div>
+    </div>
+    <p class="plainline">
+      덤으로 <b>같은 화면을 두 번 받던 것</b>도 없어졌습니다 — 지도가 "내 단지" 목록보다 먼저
+      떠서, 목록이 도착할 때마다 핀을 통째로 다시 받고 있었습니다.
+    </p>
+  </div>
+</section>
+
+<section class="band alt">
+  <div class="wrap">
+    <p class="eyebrow">둘</p>
+    <h2>미리 받아 두던 값이 화면이 부르는 값과 달랐습니다</h2>
+    <p>
+      서버는 기동할 때 지도 경계를 미리 깎아 둡니다. 그런데 <b>기간을 빼고</b> 깎아 두고
+      있었습니다 — 화면은 늘 기간을 붙여 부르므로 <b>다른 것으로 쳐서 헛돌았습니다.</b>
+      시도 경계와 기본 지역 읍면동은 아예 대상도 아니었습니다.
+    </p>
+    <p>이제 <b>화면이 부르는 세 가지를 똑같은 기간으로</b> 받아 둡니다.</p>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap">
+    <p class="eyebrow">셋</p>
+    <h2>지역을 고르면 바로 부르는 둘을 담아 둡니다</h2>
+    <p>
+      읍면동 목록과 단지 목록입니다. 990만 건에서 그 지역만 추려 묶는 일이라 <b>수집이 돌 때만</b>
+      바뀌는 값인데 매번 다시 계산하고 있었습니다. 6시간 담아 두고, 화면 기본 지역(강남구)은
+      기동할 때 미리 받아 둡니다.
+    </p>
+    <dl class="facts">
+      <div><dt>처음 보는 지역(분당)</dt><dd class="ok">1072 · 2029ms → 14 · 113ms</dd></div>
+      <div><dt>기본 지역(강남)</dt><dd class="ok">기동 때 미리 받아 둠</dd></div>
+      <div><dt>검색어가 붙은 조회</dt><dd class="warn">담지 않음(캐시가 불어남)</dd></div>
+      <div><dt>남은 몫</dt><dd class="warn">새 화면 핀 0.5초(질의 자체)</dd></div>
+    </dl>
+  </div>
+</section>
+</div>
+
 <footer>
   <div class="wrap">
     <p class="k">접속 URL</p>
@@ -14864,7 +14938,7 @@ response = requests.get("https://api.sj-lab.co.kr/open-api/v1/convenience-store"
       <li><em>운영 로그인 페이지</em><span class="url">https://api.sj-lab.co.kr/auth/login.html</span></li>
       <li><em>sj-lab-authserver</em><span class="url">https://github.com/stylealist/sj-lab-authserver</span></li>
       <li><em>API 센터</em><span class="url">https://sj-lab.co.kr/openapi/</span></li>
-      <li><em>기록 원본</em><span class="url">sj-lab/history/history_v1.0.md ~ v1.35.md, v2.0.md ~ v4.75.md</span></li>
+      <li><em>기록 원본</em><span class="url">sj-lab/history/history_v1.0.md ~ v1.35.md, v2.0.md ~ v4.76.md</span></li>
     </ul>
     <p class="colophon">
       총괄 허브 <code>C:\developer\workspace\sj-lab</code> 기준 · 저장과 push는 사용자가 요청할 때만 수행합니다 ·
