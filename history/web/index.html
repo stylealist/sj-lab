@@ -144,6 +144,54 @@
 
     <div class="card">
       <div class="ver-head">
+        <span class="tag">v4.83</span>
+        <span class="ver-title">공원 1만 7천 곳이 지도에 올라왔습니다<span class="ver-note">751곳 되살림</span></span>
+        <span class="date">2026-12-10</span>
+      </div>
+      <ul>
+        <li>전국 <b>17,696곳</b>을 담았습니다 — 좌표 100%, 서울 도심 한 화면에 170개</li>
+        <li>은마아파트 "주변 환경" 에 <b>한티근린공원 380m · 도보 5분</b> 이 섰습니다</li>
+        <li>"눌렀는데 안 나온다" 는 <b>표가 비어 있어서</b>였습니다(활용신청 전이라 수집이 0건)</li>
+        <li>받아 보니 <b>관리번호가 전국에서 유일하지 않아</b> 서로 다른 공원 <b>751곳이 버려지고</b> 있었습니다</li>
+        <li>열쇠를 <b>관리번호+좌표</b>로 고쳐 다시 받았습니다(이름은 넣지 않음 — 같은 자리에 점이 둘 생깁니다)</li>
+      </ul>
+      <p><a href="../history_v4.83.md">history_v4.83.md 원문 보기</a></p>
+    </div>
+
+    <div class="ver-card">
+      <div class="ver-head">
+        <span class="tag">v4.82</span>
+        <span class="ver-title">지도에 공원을 더했습니다<span class="ver-note">숲세권</span></span>
+        <span class="date">2026-12-10</span>
+      </div>
+      <ul>
+        <li>주변시설에 <b>공원</b> 단추가 생기고, 점을 누르면 <b>면적·놀이시설</b>까지 보입니다</li>
+        <li>단지 상세 "주변 환경" 에 <b>가장 가까운 공원의 이름과 거리</b>가 한 줄 늘었습니다</li>
+        <li>어제 지하철을 접은 이유였던 <b>좌표가 이 자료에는 있습니다</b> — 학교와 같은 표준데이터입니다</li>
+        <li>면적이 0 인 자료는 <b>비워 둡니다</b>("0㎡" 는 틀린 정보), 시설 글은 <b>60자에서 자릅니다</b></li>
+        <li>쓰려면 둘이 먼저입니다 — <code>db/map/map_park.sql</code> 실행 + 포털 <b>활용신청</b>(지금은 403)</li>
+      </ul>
+      <p><a href="../history_v4.82.md">history_v4.82.md 원문 보기</a></p>
+    </div>
+
+    <div class="ver-card">
+      <div class="ver-head">
+        <span class="tag">v4.81</span>
+        <span class="ver-title">지하철 레이어를 만들다 멈추고 되돌렸습니다<span class="ver-note">배경지도에 이미 있음</span></span>
+        <span class="date">2026-12-09</span>
+      </div>
+      <ul>
+        <li>전국 1,093개 역을 올리는 작업을 거의 끝냈는데 <b>배경지도가 이미 역 이름을 그리고</b> 있어 멈췄습니다</li>
+        <li>서버·화면·문서를 <b>모두 원래대로</b> 되돌리고, 만들어 둔 스크립트는 <code>trash/2026-12-09/</code> 에 보관했습니다</li>
+        <li>알아낸 것: <b>지하철 API(TAGO)는 있지만 좌표가 없습니다</b> — 포털의 오픈 API 46개를 모두 확인했습니다</li>
+        <li>전국을 좌표까지 주는 것은 <b>표준데이터(엑셀 파일)</b>뿐이고, 대전교통공사만 API 로 좌표를 줍니다(대전만)</li>
+        <li>남긴 것 하나 — <code>db/README.md</code> 의 학교 스크립트 상태를 <b>"실행 완료(12,004곳)"</b>로 고쳤습니다</li>
+      </ul>
+      <p><a href="../history_v4.81.md">history_v4.81.md 원문 보기</a></p>
+    </div>
+
+    <div class="ver-card">
+      <div class="ver-head">
         <span class="tag">v4.80</span>
         <span class="ver-title">단지마다 "가장 가까운 학교" 가 보입니다<span class="ver-note">새 데이터 없이</span></span>
         <span class="date">2026-12-09</span>

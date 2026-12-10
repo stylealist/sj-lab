@@ -107,10 +107,10 @@
 | `GET /estate/{propertyType}/complexes/{aptSeq}/rent/monthly` | 같음 | `estate.apt_rent` | 단지(평형) 전월세 추세 |
 | `GET /estate/{propertyType}/complexes/{aptSeq}/trades` | 같음 | `estate.apt_trade` | 단지(평형) 매매 거래 내역 |
 | `GET /estate/{propertyType}/complexes/{aptSeq}/rent/trades` | 같음 | `estate.apt_rent` | 단지(평형) 전월세 거래 내역 |
-| `GET /estate/{propertyType}/complexes/{aptSeq}/nearby?radius=` | 같음 | `estate.apt_complex` + `map.school`·`bus_stop_info`·`convenience_store`·`pharmacy`·`hospital`·`government_office`·`cctv_info` | 단지 주변 환경 — **가장 가까운 한 곳의 이름·거리**(`ComplexDetail.js`) |
+| `GET /estate/{propertyType}/complexes/{aptSeq}/nearby?radius=` | 같음 | `estate.apt_complex` + `map.school`·`park`·`bus_stop_info`·`convenience_store`·`pharmacy`·`hospital`·`government_office`·`cctv_info` | 단지 주변 환경 — **가장 가까운 한 곳의 이름·거리**(`ComplexDetail.js`) |
 | `GET /estate/{propertyType}/map/regions?level=sido\|sgg\|emd&sidoCd=&sggCd=&fromYm=&toYm=&stats=` | 같음 | `public.g_sido/g_sgg/g_emd` + `estate.apt_trade` | 지도 경계 색칠(`EstateMap.js`) |
 | `GET /estate/{propertyType}/map/complexes?bbox=&fromYm=&toYm=&limit=` | 같음 | `estate.apt_complex` + `estate.apt_trade`, 매매가 없는 단지는 `estate.apt_rent` | 지도 아파트 핀(`EstateMap.js`, `trade_available`) |
-| `GET /estate/{propertyType}/map/facilities?bbox=&kinds=` | 같음 | `map.convenience_store`·`bus_stop_info`·`pharmacy`·`hospital`·`government_office`·`cctv_info`·**`school`**(읽기만) | 지도 주변시설 레이어(`FacilityLayers.js`·`EstateMap.js`) |
+| `GET /estate/{propertyType}/map/facilities?bbox=&kinds=` | 같음 | `map.convenience_store`·`bus_stop_info`·`pharmacy`·`hospital`·`government_office`·`cctv_info`·**`school`**·**`park`**(읽기만) | 지도 주변시설 레이어(`FacilityLayers.js`·`EstateMap.js`) |
 | `GET /estate/member/status` | `MemberController`(sj-lab-estate) | 없음(표 유무 확인) | 회원 기능 켤지 판단(`App.js`) — **로그인 불필요** |
 | `GET /estate/member/me` | 같음 | `member.estate_*` | 내 정보(`MyEstate.js`) |
 | `GET /estate/member/favorites` · `/favorites/keys` | 같음 | `member.estate_favorite` + `estate.apt_trade`·`apt_rent`(새 거래 수) | 관심 단지 목록 · 별 모양 판단 |
@@ -225,7 +225,8 @@
     `geometry_columns` 에 SRID 0 으로 적혀 있지만 **값은 3857** 이라 `ST_SetSRID` 로 감쌀
     필요가 없다(감쌌더니 5.6만 행 전수 훑기였다).
   - **좌표가 없는 단지는 줄이 0개**이고 `coordinates_ready:false` 다. 학교 표가 없으면
-    학교 세 줄만 빠진다(`school_ready`). 화면은 그 칸만 숨긴다.
+    학교 세 줄만 빠진다(`school_ready`). 화면은 그 칸만 숨긴다. **공원 줄도 같다**
+    (`park_ready`, 2026-12-10) — 표가 없으면 그 한 줄만 빠진다.
   - **거리는 직선거리다** — 화면이 그렇게 적는다. 도보 시간은 부동산에서 쓰는 **분당 80m**
     환산이고 식은 서버 한 곳에만 둔다.
 - **지도에 주변시설을 켤 수 있다**(2026-11-27, `/estate/{propertyType}/map/facilities`). 편의점 ·
@@ -248,9 +249,9 @@
       6종 동시 조회가 가장 넓은 배율에서 **0.48초**다.
   - **학교(초·중·고)를 켤 수 있다**(2026-12-09). 부동산에서 **학군은 집을 고르는 1순위 조건**
     인데 지도에 그 정보가 하나도 없었다. 원천은 공공데이터포털 **전국초중등학교위치표준데이터**
-    (위도·경도가 함께 와 지오코딩이 필요 없다)이고, scheduler 가 **매월 2일 04:40** 에
+    (위도·경도가 함께 와 지오코딩이 필요 없다)이고, scheduler 가 **매일 03:40** 에
     `map.school` 로 받는다(`GET /scheduler/apis/school/list`). 표 생성은
-    `db/map/map_school.sql`(**담당자 실행, 미실행**).
+    `db/map/map_school.sql`(**2026-12-09 실행 완료 — 12,004곳 적재**).
     - **쓰려면 사람이 할 일이 둘이다**: 표 생성 스크립트 실행 + 공공데이터포털 **활용신청**
       (키마다 서비스별로 따로 걸린다). 둘 다 전에는 수집이 0건으로 끝난다.
     - **나머지 여섯 종류와 따로 확인한다** — 나중에 생긴 표라 권한 묶음에 없고, 함께 묶으면
@@ -260,6 +261,23 @@
     - **폐교는 표에 남겨 두고 조회에서 거른다** — 지우면 원천이 다시 '운영' 으로 바꿀 때
       되살릴 길이 없다. 적재는 `ON CONFLICT DO UPDATE`(좌표·주소가 바뀐다) + `coalesce` 로
       **빈 값이 기존 값을 지우지 않게** 한다.
+  - **공원(숲세권)을 켤 수 있다**(2026-12-10). 학군 다음으로 집을 고르는 데 쓰이는 조건인데
+    지도에 없었다. 원천은 공공데이터포털 **전국도시공원정보표준데이터**(위도·경도가 함께
+    온다)이고, scheduler 가 **매일 04:40** 에 `map.park` 로 받는다
+    (`GET /scheduler/apis/park/list`). 표 생성은 `db/map/map_park.sql`(**담당자 실행, 미실행**).
+    - **학교와 똑같이 사람이 할 일이 둘이다**: 표 생성 + 공공데이터포털 **활용신청**.
+      둘 다 전에는 수집이 0건으로 끝난다(지금 두 키 모두 **403**).
+    - **학교와 또 따로 확인한다**(`park_ready`). 한 플래그로 묶으면 한쪽이 없을 때 다른
+      쪽까지 꺼진다 — 표가 없으면 `facilityKinds` 에서 빠지고 **그 종류만** 조용히 빠진다.
+    - **단지 상세 "주변 환경" 에도 한 줄이 는다** — 가장 가까운 공원의 이름과 거리다.
+      줄 이름을 서버가 주므로 **화면은 고치지 않았다.**
+    - **면적을 사람이 읽는 꼴로 서버가 만들어 보낸다**(`12,345㎡`). 면적을 안 적은 공원이
+      있어 **0 은 비워 보낸다** — "0㎡" 로 보이면 틀린 정보가 된다. 보유시설 글(`놀이터+
+      그네+시소…`)은 수백 자가 오는 곳이 있어 **60자에서 자른다.**
+    - **포털 명세와 실제 응답의 항목 이름이 다르다**(2026-12-10 확인). 명세표는
+      `PARK_NM`(대문자)인데 **실제 JSON 은 `parkNm`(카멜)** 이다 — 명세만 믿고 한 이름으로
+      못 박았으면 **모든 칸이 조용히 비어** 들어왔을 것이다. 두 꼴을 함께 후보로 둔 덕에
+      그대로 동작했다. 전국 **18,558곳**.
   - **bbox 를 1km 격자로 끊을 때 바깥쪽으로 끊는다**(내림·올림). 양쪽 다 반올림하면 **크게 확대했을 때
     두 끝이 같은 값이 돼 상자가 납작해지고 아무것도 안 나온다**(2026-11-27 실제 발생). 단지 핀도 같다.
   - **`declutter` 는 글자에만 건다**(`declutterMode: "none"` 을 아이콘에). 레이어 전체에 걸면 겹친

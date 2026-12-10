@@ -23,7 +23,8 @@ psql -h <호스트> -p 5432 -U <계정> -d sjlab -f map/map_facility_office_work
 | `map/map_facility_icon.sql` | - | 아이콘 API가 빈 배열 → 프론트는 기본 아이콘으로 동작(정상) |
 | `map/map_facility_office_work.sql` | - | 시설물 목록은 폴백으로 동작, 내업 API만 500 |
 | `map/map_facility_office_work_photo.sql` | 위 내업 기록 표(FK) | 내업 사진 API만 500 |
-| `map/map_school.sql` | - | **부동산 지도의 학교(학군) 레이어만 안 켜짐** — `GET /estate/status` 의 `facilityKinds` 에서 `school` 이 빠지고 화면이 그 단추를 그리지 않음. 나머지 주변시설 6종·지도·시세는 전혀 영향 없음. 서비스가 60초마다 다시 보므로 실행하면 **재기동 없이** 켜짐. 표를 만든 뒤 **수집을 한 번 불러야** 점이 생긴다(`GET /scheduler/apis/school/list`) — 그 전에 공공데이터포털에서 "전국초중등학교위치표준데이터" **활용신청**이 필요 (2026-12-09 추가, **미실행**) |
+| `map/map_school.sql` | - | **부동산 지도의 학교(학군) 레이어만 안 켜짐** — `GET /estate/status` 의 `facilityKinds` 에서 `school` 이 빠지고 화면이 그 단추를 그리지 않음. 나머지 주변시설 6종·지도·시세는 전혀 영향 없음. 서비스가 60초마다 다시 보므로 실행하면 **재기동 없이** 켜짐. 표를 만든 뒤 **수집을 한 번 불러야** 점이 생긴다(`GET /scheduler/apis/school/list`) — 그 전에 공공데이터포털에서 "전국초중등학교위치표준데이터" **활용신청**이 필요 (2026-12-09 추가, **실행 완료** — 12,004곳 적재) |
+| `map/map_park.sql` | - | **부동산 지도의 공원(숲세권) 레이어만 안 켜짐** — `GET /estate/status` 의 `facilityKinds` 에서 `park` 이 빠지고 화면이 그 단추를 그리지 않음. 단지 상세 "주변 환경" 에서도 공원 줄만 빠짐. 나머지 종류·지도·시세는 영향 없음. 60초마다 다시 보므로 실행하면 **재기동 없이** 켜짐. 표를 만든 뒤 **수집을 한 번 불러야** 점이 생긴다(`GET /scheduler/apis/park/list`) — 그 전에 공공데이터포털에서 "전국도시공원정보표준데이터" **활용신청**이 필요 (2026-12-10 추가, **미실행**) |
 | `api/openapi_api_key.sql` | - | 키 API만 503, 공개 API 조회는 정상 |
 | `api/openapi_api_usage.sql` | 위 키 표(FK) | 〃 |
 | `estate/estate_apt.sql` | - | **아파트 매매·전월세 수집이 실패**하고 부동산 화면이 빈 상태. 다른 기능은 영향 없음 |
