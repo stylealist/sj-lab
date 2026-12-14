@@ -43,7 +43,7 @@
 | 공개 API | `sj-lab-openapi` · `C:\developer\workspace\sj-lab-openapi` | Spring Boot 3.3.2, 카탈로그 JSON + RestTemplate 중계 | `SJ-LAB-OPENAPI` | 그 저장소 `CLAUDE.md` |
 | 부동산 백엔드 | `sj-lab-estate` · `C:\developer\workspace\sj-lab-estate` | Spring Boot 3.3.2, MyBatis, PostgreSQL(읽기 전용) | `SJ-LAB-ESTATE` | 그 저장소 `CLAUDE.md` |
 | 활용 페이지 | `sj-lab-openapi-web` · `C:\vscode_develop\sj-lab-openapi-web` | React 18 + Webpack(허브와 같은 구성) | - | 그 저장소 `CLAUDE.md` |
-| 부동산 프론트 | `sj-lab-estate-web` · `C:\vscode_develop\sj-lab-estate-web` | React 18 + Webpack(활용 페이지와 같은 구성) | - | 그 저장소 `CLAUDE.md` |
+| 임장 노트(부동산 프론트) | `sj-lab-estate-web` · `C:\vscode_develop\sj-lab-estate-web` | React 18 + Webpack(활용 페이지와 같은 구성) | - | 그 저장소 `CLAUDE.md` |
 | 배치 | `sj-lab-scheduler` · `C:\developer\workspace\sj-lab-scheduler` | Spring Boot 3.3.2, MyBatis, `@Scheduled` | `SJ-LAB-SCHEDULER` | 그 저장소 `CLAUDE.md`(도메인별 cron 표 포함) |
 | AI | `fast-api-ai` · `C:\developer\workspace\fast-api-ai` | Python 3.12, FastAPI, py-eureka-client | `FAST-API-AI` (`APP_NAME: fast-api-ai`) | 그 저장소 `CLAUDE.md` |
 | 인증 | `sj-lab-authserver` · `C:\developer\workspace\sj-lab-authserver` | Spring Boot 3.3.2, JWT(jjwt), QFieldCloud 로그인 위임 | `SJ-LAB-AUTHSERVER` | 그 저장소 `CLAUDE.md` |
@@ -459,7 +459,7 @@
     비교가 안 되는데**, 점수를 붙이면 이미 있는 비교 창(`ComplexCompare.js`)에서 가격 옆에
     그대로 선다 — **공공데이터(객관) 옆에 내가 가 보고 매긴 것(주관)** 이 서는 것이 목적이다.
     - **항목을 JSON 한 칸이 아니라 컬럼으로 둔다.** 이 표의 존재 이유가 비교라서, JSON 이면
-      정렬·평균·견주기가 안 된다. 항목을 늘리면 `MemberService.reviewTableReady()` 가 세는
+      정렬·평균·비교가 안 된다. 항목을 늘리면 `MemberService.reviewTableReady()` 가 세는
       컬럼 개수도 **함께** 고칠 것(일부만 있는 상태로 질의하면 목록 전체가 오류다).
     - **안 매긴 항목은 null 이다(0 이 아니다).** 0 이면 "최악" 과 "안 봤음" 이 같은 값이 되어
       평균이 깎인다. 평균은 **DB 가 낸다** — 화면 두 곳이 같은 식을 따로 쓰면 언젠가 어긋난다.
@@ -526,7 +526,15 @@
   - 헤더는 **두 줄**(로고 + 메뉴)이고 메뉴는 가로로 민다. **오른쪽 묶음 안에 줄어들지 않는
     안쪽 줄이 늘 있어야 한다** — 없으면 큰 화면에서 메뉴가 네 줄로 쌓인다(실제 발생).
   - 360 · 390 · 430 · 844(가로) · 768 · 1024 · 1500 에서 **가로 넘침 0** 을 확인했다.
-- **프론트(`sj-lab-estate-web`, 로컬 4200)**: 활용 페이지와 같은 구성(React 18 + Webpack, 인라인 스타일, 차트 라이브러리 없이 SVG). 헤더와 접기 버튼은 지도 사이트와 같은 톤이고 **실거래 · 소개 · 저장소 · 문의** 세 화면이 있다. API 는 dev server 프록시(`/estate` → 8100)로 넘긴다. **authserver `login.html` 의 `ALLOWED_REDIRECT_ORIGINS` 에 주소를 넣어야** 로그인 후 되돌아온다(2026-10-12 `localhost:4200` 누락 때문에 허브 카드를 눌러도 페이지가 열리지 않았다).
+- **프론트(`sj-lab-estate-web`, 로컬 4200)**: 활용 페이지와 같은 구성(React 18 + Webpack, 인라인 스타일, 차트 라이브러리 없이 SVG). 헤더와 접기 버튼은 지도 사이트와 같은 톤이고 **지도 · 내 임장 노트 · 소개 · 저장소 · 문의** 화면이 있다.
+  - **이 사이트의 컨셉은 "임장 노트" 다**(2026-12-15 사용자 결정). 이름이 `SJ 임장 노트` 이고,
+    가 본 단지를 기록하고 비교하는 것이 중심이다 — 임장 체크리스트 → 나란히 비교 → 보고서 한 장.
+    **실거래 시세와 주변 환경은 그 판단을 돕는 재료**로 붙어 있다. 허브 카드 이름(`임장 노트`)과
+    README 의 서비스 표도 같은 이름이다. **서버(`sj-lab-estate`)와 API 경로는 바뀌지 않았다** —
+    이름과 화면 순서만 바꾼 것이다.
+  - 사람이 따라가는 길: 후보 고르기(지도·검색) → 담기(관심) → 기다리기(목표가·새 거래 알림)
+    → **가 보기(폰으로 임장)** → 비교하기 → 정하기(보고서). 기능을 더할 때 이 순서 중
+    어디에 놓을지 먼저 정한다. **안 하는 것**: 매물 등록·중개 · 커뮤니티 · 가격 예측. API 는 dev server 프록시(`/estate` → 8100)로 넘긴다. **authserver `login.html` 의 `ALLOWED_REDIRECT_ORIGINS` 에 주소를 넣어야** 로그인 후 되돌아온다(2026-10-12 `localhost:4200` 누락 때문에 허브 카드를 눌러도 페이지가 열리지 않았다).
 
 **로그인 및 SSO(`sj-lab-authserver`, 게이트웨이 `/auth/**`)**: 별도 회원 DB 없이 QFieldCloud 계정을 그대로 쓴다. `POST /auth/login {username,password}` → QFieldCloud `POST /api/v1/auth/login/`에 위임 검증(위 중계 흐름과 같은 계약) → 성공 시 이 서버가 서명한 sj-lab 전용 JWT 발급(`{accessToken, tokenType, expiresIn, username}`). `GET /auth/me`(`Authorization: Bearer`)로 토큰 유효성 확인.
 
