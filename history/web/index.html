@@ -62,6 +62,11 @@
   }
   .ver-title { font-size: 17px; font-weight: 700; }
   .date { color: var(--muted); font-size: 13px; }
+  p.files {
+    margin: 10px 0 0; font-size: 12.5px; line-height: 1.7; color: var(--muted);
+    word-break: keep-all; overflow-wrap: anywhere;
+  }
+  p.files b { font-weight: 600; color: #cbd5e1; }
   ul { margin: 10px 0 0; padding-left: 20px; }
   li { margin-bottom: 4px; }
   table { width: 100%; border-collapse: collapse; margin-top: 10px; font-size: 14px; }
@@ -144,324 +149,359 @@
 
     <div class="card">
       <div class="ver-head">
-        <span class="tag">v4.88</span>
-        <span class="ver-title">자료가 없는 레이어는 단추도 만들지 않습니다<span class="ver-note">빈 레이어</span></span>
+        <span class="tag">v4.89</span>
+        <span class="ver-title">작업로그 양식 통일 · 말투 정리<span class="ver-note">작업로그 양식</span></span>
         <span class="date">2026-12-14</span>
       </div>
       <ul>
-        <li>어린이집을 켜도 아무것도 안 나오던 것 — <b>자료가 0건인데 단추가 생긴 탓</b>이었습니다</li>
-        <li>표가 있어도 <b>안이 비어 있으면 그 종류를 뺍니다</b> — 쓰는 사람에게는 표가 없는 것과 똑같은 일입니다</li>
-        <li>쓸 수 있는 종류 <b>11가지 → 10가지</b>. 수집이 한 번 돌면 <b>60초 안에 저절로</b> 돌아옵니다</li>
-        <li>어린이집을 억지로 켜 달라고 불러도 조용히 빠지고 <b>도서관은 그대로</b> 나옵니다</li>
-        <li>표 이름을 질의에 글자로 끼워 넣지 않았습니다 — 갈래만 고르고 이름은 질의 안에 둡니다</li>
+        <li>작업로그를 쓰는 틀을 docs/work-log-format.md 한 문서로 못 박았습니다.</li>
+        <li>요청도 로그도 같은 여섯 칸을 씁니다. 뭐 했는지부터 확인한 것까지입니다.</li>
+        <li>최신 20개의 말투를 바꿨습니다. 제목은 짧게, 본문은 '~습니다' 로 끝맺습니다.</li>
+        <li>억지로 옮긴 낱말을 되돌렸습니다. 단추는 버튼, 머리말은 헤더입니다.</li>
+        <li>정보량은 줄이지 않았습니다. 구조는 그대로 두고 글만 바꿨습니다.</li>
+        <li>수행한 것은 ✓, 못 한 것은 ☐ 로 적습니다. 남은 일이 한눈에 보입니다.</li>
       </ul>
+      <p class="files"><b>sj-lab</b> docs/work-log-format.md(새 파일) · CLAUDE.md · history/history_v4.89.md(새 파일) · history/web/*</p>
+      <p><a href="../history_v4.89.md">history_v4.89.md 원문 보기</a></p>
+    </div>
+
+    <div class="card">
+      <div class="ver-head">
+        <span class="tag">v4.88</span>
+        <span class="ver-title">어린이집 버튼 숨김 (자료 0건)<span class="ver-note">빈 레이어</span></span>
+        <span class="date">2026-12-14</span>
+      </div>
+      <ul>
+        <li>어린이집 레이어를 켜도 지도에 표출되지 않던 것을 고쳤습니다. 자료가 0건인데 버튼이 생긴 탓입니다.</li>
+        <li>표가 있는지만 보던 판단에 자료가 들어 있는지를 함께 걸었습니다.</li>
+        <li>쓸 수 있는 종류가 11가지에서 10가지가 됐습니다. 수집이 한 번 돌면 60초 안에 돌아옵니다.</li>
+        <li>한 종류가 비어도 나머지 레이어는 그대로 나옵니다.</li>
+        <li>표 이름을 질의에 글자로 끼워 넣지 않았습니다. 종류만 고르고 이름은 질의 안에 둡니다.</li>
+      </ul>
+      <p class="files"><b>sj-lab-estate</b> EstateMapper.xml · EstateMapper.java · EstateService.java · CLAUDE.md · <b>sj-lab</b> CLAUDE.md · docs/system-architecture.md · history/history_v4.88.md · history/web/*</p>
       <p><a href="../history_v4.88.md">history_v4.88.md 원문 보기</a></p>
     </div>
 
     <div class="card">
       <div class="ver-head">
         <span class="tag">v4.87</span>
-        <span class="ver-title">도서관과 전통시장이 지도에 올라왔습니다<span class="ver-note">첫 수집</span></span>
+        <span class="ver-title">도서관 · 전통시장 첫 수집<span class="ver-note">첫 수집</span></span>
         <span class="date">2026-12-14</span>
       </div>
       <ul>
-        <li>활용신청이 끝나 첫 수집을 돌렸습니다 — <b>도서관 3,458곳 · 전통시장 1,382곳</b></li>
-        <li>받은 수와 올린 수가 다른 것은 정상입니다 — <b>위도·경도가 비어 있는 곳</b>은 지도에 찍을 수 없어 빠집니다</li>
-        <li>걱정했던 "칸이 조용히 비는 일" 은 없었습니다 — 항목 이름이 <b>명세 그대로</b>였습니다(오타 <code>COLSE</code>까지)</li>
-        <li>날마다 저절로 받아 옵니다 — <b>도서관 05:10 · 전통시장 05:40</b>(다른 수집과 30분씩 떨어뜨림)</li>
-        <li>단지 상세 "주변 환경" 에 두 줄이 늘었습니다 — 강남 경남아파트 기준 도서관 184m · 전통시장 571m</li>
-        <li>어린이집은 아직입니다 — 단추는 생기지만 <b>켜도 점이 없습니다</b>(제공처 인증키 대기)</li>
+        <li>활용신청이 끝나 첫 수집을 돌렸습니다. 도서관 3,458곳, 전통시장 1,382곳입니다.</li>
+        <li>받은 수와 담긴 수가 다른 것은 정상입니다. 좌표가 비면 지도에 찍을 수 없습니다.</li>
+        <li>칸이 조용히 비는 일은 없었습니다. 오타 COLSE 까지 명세 그대로 왔습니다.</li>
+        <li>날마다 저절로 받아 옵니다. 도서관 05:10, 전통시장 05:40 입니다.</li>
+        <li>단지 주변 환경에 두 줄이 늘었습니다. 화면은 고치지 않았습니다.</li>
       </ul>
+      <p class="files"><b>sj-lab</b> db/README.md · docs/system-architecture.md · history/history_v4.87.md · history/web/* · <b>sj-lab-scheduler</b> CLAUDE.md · <b>sj-lab-estate</b> CLAUDE.md</p>
       <p><a href="../history_v4.87.md">history_v4.87.md 원문 보기</a></p>
     </div>
 
     <div class="card">
       <div class="ver-head">
         <span class="tag">v4.86</span>
-        <span class="ver-title">표 세 개가 만들어졌고, 어린이집은 길이 막혀 있습니다<span class="ver-note">신청 · 막힌 길</span></span>
+        <span class="ver-title">표 3개 생성 · 어린이집 수집 막힘<span class="ver-note">신청 · 막힌 길</span></span>
         <span class="date">2026-12-14</span>
       </div>
       <ul>
-        <li><b>활용신청 단추의 자리를 찾았습니다</b> — 맨 위가 아니라 페이지 아래 "오픈 API 정보" 칸, 요청주소 줄 오른쪽 끝이고 <b>로그인해야 보입니다</b></li>
-        <li><b>어린이집은 공공데이터포털로 받을 수 없습니다</b>(지난주 판단 정정) — "LINK" 형식이라 포털이 API 를 주지 않고 제공기관으로 넘깁니다</li>
-        <li>대신 <b>어린이집정보공개포털 인증키</b>로 받을 수 있고, 그 사이트 API 가 살아 있는 것을 확인했습니다</li>
-        <li>표 세 개는 <b>만들어졌습니다</b> — 스크립트와 정확히 같고 조회 권한까지 들어가 있습니다(아직 0건)</li>
-        <li>같은 방식인 <b>학교 12,004곳 · 공원 18,558곳은 지금도 정상</b>입니다 — 막힌 것은 신청 여부입니다</li>
+        <li>활용신청 버튼의 자리를 찾았습니다. 페이지 아래 오픈 API 정보 칸이고 로그인해야 보입니다.</li>
+        <li>어린이집은 공공데이터포털로 받을 수 없습니다. LINK 형식이라 제공기관으로 넘깁니다.</li>
+        <li>대신 어린이집정보공개포털 인증키로 받을 수 있습니다. API 가 살아 있는 것을 확인했습니다.</li>
+        <li>표 세 개는 만들어졌습니다. 스크립트와 정확히 같고 조회 권한까지 들어가 있습니다.</li>
+        <li>같은 방식인 학교 12,004곳과 공원 18,558곳은 지금도 정상입니다.</li>
       </ul>
+      <p class="files"><b>sj-lab</b> db/README.md · docs/system-architecture.md · history/history_v4.86.md · history/web/* · <b>sj-lab-scheduler</b> CLAUDE.md</p>
       <p><a href="../history_v4.86.md">history_v4.86.md 원문 보기</a></p>
     </div>
 
     <div class="card">
       <div class="ver-head">
         <span class="tag">v4.85</span>
-        <span class="ver-title">어린이집 · 도서관 · 전통시장을 지도에 올립니다<span class="ver-note">생활 레이어</span></span>
+        <span class="ver-title">어린이집 · 도서관 · 전통시장 레이어 추가<span class="ver-note">생활 레이어</span></span>
         <span class="date">2026-12-10</span>
       </div>
       <ul>
-        <li>주변시설에 <b>어린이집 · 도서관 · 전통시장</b>을 더했습니다(교육 · 교육 · 생활·편의 묶음)</li>
-        <li>어린이집은 <b>정원 · 현재 인원 · 남은 자리</b>까지 보여 줍니다 — 안 적힌 곳은 빈 칸으로 둡니다</li>
-        <li>대형마트는 <b>전국 통합 자료가 없어</b> 전통시장을 썼습니다(학원은 좌표가 없습니다)</li>
-        <li>어린이집은 포털이 항목 이름을 안 알려 줘, <b>못 읽으면 실제 이름을 오류로 찍게</b> 해 뒀습니다</li>
-        <li>사람이 할 일: <b>표 만들기 3개 + 포털 활용신청 3건</b> — 그때까지는 그 셋만 안 보입니다</li>
+        <li>주변시설에 어린이집과 도서관, 전통시장을 더했습니다. 교육과 생활·편의 묶음입니다.</li>
+        <li>어린이집은 정원과 현재 인원, 남은 자리까지 보여 줍니다. 안 적힌 곳은 빈 칸으로 둡니다.</li>
+        <li>대형마트는 전국 통합 자료가 없어 전통시장을 썼습니다. 학원은 좌표가 없습니다.</li>
+        <li>어린이집은 포털이 항목 이름을 안 알려 줘, 못 읽으면 실제 이름을 오류로 찍게 해 뒀습니다.</li>
+        <li>사람이 할 일은 표 만들기 3개와 포털 활용신청 3건입니다.</li>
       </ul>
+      <p class="files"><b>sj-lab</b> db/map/map_daycare.sql · map_library.sql · map_market.sql(새 파일) · db/README.md · docs/system-architecture.md · <b>sj-lab-scheduler</b> DaycareInfoDto.java · LibraryInfoDto.java · MarketInfoDto.java(새 파일) · ApisDataSchedulerController.java · ApisDataService(+Impl).java · ApisDataMapper.java · ApisDataApi.xml · CLAUDE.md · <b>sj-lab-estate</b> EstateService.java · EstateMapper.java · EstateMapper.xml · CLAUDE.md · <b>sj-lab-estate-web</b> FacilityLayers.js · daycare.png · library.png · market.png(새 파일) · CLAUDE.md</p>
       <p><a href="../history_v4.85.md">history_v4.85.md 원문 보기</a></p>
     </div>
 
     <div class="card">
       <div class="ver-head">
         <span class="tag">v4.84</span>
-        <span class="ver-title">주변시설을 묶었고, 교통 정보는 만들었다가 되돌렸습니다<span class="ver-note">묶음 · 되돌림</span></span>
+        <span class="ver-title">주변시설 묶음 추가 · 교통 정보 되돌림<span class="ver-note">묶음 · 되돌림</span></span>
         <span class="date">2026-12-10</span>
       </div>
       <ul>
-        <li>주변시설을 <b>교통 · 의료 · 교육 · 생활·편의 · 녹지</b> 다섯 묶음으로 나눴습니다 — 묶음 이름을 누르면 통째로 켜집니다</li>
-        <li>묶음을 안 단 종류는 "그 밖" 으로 모입니다 — 나중에 빠뜨려도 단추가 사라지지 않게</li>
-        <li>교통에 넣었던 <b>돌발상황 · 전광판은 되돌렸습니다</b>(표를 만들기 전이라 운영 영향 없음)</li>
-        <li>알아낸 것: 도로 <b>속도는 받아지는데 좌표가 없고</b>, 도로 모양은 로그인 자료실 파일에만 있습니다</li>
-        <li>ITS 키는 더 받을 필요가 없습니다 — CCTV 를 받는 키로 그대로 호출됩니다</li>
+        <li>주변시설을 교통 · 의료 · 교육 · 생활 · 녹지 다섯 묶음으로 나눴습니다.</li>
+        <li>묶음 이름을 누르면 그 묶음이 통째로 켜지고 꺼집니다.</li>
+        <li>교통에 넣었던 돌발상황과 전광판은 다시 걷어냈습니다. 운영 영향은 없습니다.</li>
+        <li>만든 파일은 지우지 않고 trash/2026-12-10/ 에 보관했습니다.</li>
+        <li>도로가 막히는 정도는 아직 못 그립니다. 속도 정보에 좌표가 없습니다.</li>
       </ul>
+      <p class="files"><b>sj-lab-estate-web</b> FacilityLayers.js · CLAUDE.md · <b>sj-lab</b> trash/2026-12-10/ 로 옮김(돌발상황 · 전광판 만들어 둔 것)</p>
       <p><a href="../history_v4.84.md">history_v4.84.md 원문 보기</a></p>
     </div>
 
     <div class="ver-card">
       <div class="ver-head">
         <span class="tag">v4.83</span>
-        <span class="ver-title">공원 1만 7천 곳이 지도에 올라왔습니다<span class="ver-note">751곳 되살림</span></span>
+        <span class="ver-title">공원 17,696곳 첫 수집<span class="ver-note">751곳 되살림</span></span>
         <span class="date">2026-12-10</span>
       </div>
       <ul>
-        <li>전국 <b>17,696곳</b>을 담았습니다 — 좌표 100%, 서울 도심 한 화면에 170개</li>
-        <li>은마아파트 "주변 환경" 에 <b>한티근린공원 380m · 도보 5분</b> 이 섰습니다</li>
-        <li>"눌렀는데 안 나온다" 는 <b>표가 비어 있어서</b>였습니다(활용신청 전이라 수집이 0건)</li>
-        <li>받아 보니 <b>관리번호가 전국에서 유일하지 않아</b> 서로 다른 공원 <b>751곳이 버려지고</b> 있었습니다</li>
-        <li>열쇠를 <b>관리번호+좌표</b>로 고쳐 다시 받았습니다(이름은 넣지 않음 — 같은 자리에 점이 둘 생깁니다)</li>
+        <li>공원 17,696곳을 처음 받았습니다. 좌표는 100% 들어 있습니다.</li>
+        <li>안 나오던 까닭은 표가 비어 있어서였습니다. 활용신청 전이라 수집이 0건이었습니다.</li>
+        <li>관리번호가 전국에서 유일하지 않아 공원 751곳이 조용히 버려지고 있었습니다.</li>
+        <li>키에 좌표를 더해 되살렸습니다. 약 11m 단위로 반올림해 붙입니다.</li>
+        <li>명세는 PARK_NM 인데 실제는 parkNm 이었습니다. 두 가지를 함께 둬서 동작했습니다.</li>
       </ul>
+      <p class="files"><b>sj-lab</b> db/map/map_park_rekey.sql(새 파일, 실행 완료) · db/map/map_park.sql · docs/system-architecture.md · history/history_v4.82.md · <b>sj-lab-scheduler</b> ApisDataServiceImpl.java · CLAUDE.md</p>
       <p><a href="../history_v4.83.md">history_v4.83.md 원문 보기</a></p>
     </div>
 
     <div class="ver-card">
       <div class="ver-head">
         <span class="tag">v4.82</span>
-        <span class="ver-title">지도에 공원을 더했습니다<span class="ver-note">숲세권</span></span>
+        <span class="ver-title">공원 레이어 추가<span class="ver-note">숲세권</span></span>
         <span class="date">2026-12-10</span>
       </div>
       <ul>
-        <li>주변시설에 <b>공원</b> 단추가 생기고, 점을 누르면 <b>면적·놀이시설</b>까지 보입니다</li>
-        <li>단지 상세 "주변 환경" 에 <b>가장 가까운 공원의 이름과 거리</b>가 한 줄 늘었습니다</li>
-        <li>어제 지하철을 접은 이유였던 <b>좌표가 이 자료에는 있습니다</b> — 학교와 같은 표준데이터입니다</li>
-        <li>면적이 0 인 자료는 <b>비워 둡니다</b>("0㎡" 는 틀린 정보), 시설 글은 <b>60자에서 자릅니다</b></li>
-        <li>쓰려면 둘이 먼저입니다 — <code>db/map/map_park.sql</code> 실행 + 포털 <b>활용신청</b>(지금은 403)</li>
+        <li>지도 주변시설에 공원을 더했습니다. 학군 다음으로 보는 조건인 숲세권입니다.</li>
+        <li>어제 막혔던 좌표가 이 자료에는 들어 있습니다. 위도와 경도를 함께 줍니다.</li>
+        <li>면적이 0이면 비워 보냅니다. 0㎡ 로 보이면 틀린 정보가 됩니다.</li>
+        <li>명세는 PARK_NM 인데 실제 응답은 parkNm 입니다. 두 가지를 함께 둬서 살았습니다.</li>
+        <li>남은 일은 표 만들기와 포털 활용신청입니다. 둘 다 사람이 해야 합니다.</li>
       </ul>
+      <p class="files"><b>sj-lab</b> db/map/map_park.sql(새 파일) · db/README.md · docs/system-architecture.md · <b>sj-lab-scheduler</b> ParkInfoDto.java(새 파일) · ApisDataSchedulerController.java · ApisDataService(+Impl).java · ApisDataMapper.java · ApisDataApi.xml · CLAUDE.md · README.md · <b>sj-lab-estate</b> EstateMapper.java · EstateMapper.xml · EstateService.java · CLAUDE.md · <b>sj-lab-estate-web</b> FacilityLayers.js · park.png(새 파일) · CLAUDE.md</p>
       <p><a href="../history_v4.82.md">history_v4.82.md 원문 보기</a></p>
     </div>
 
     <div class="ver-card">
       <div class="ver-head">
         <span class="tag">v4.81</span>
-        <span class="ver-title">지하철 레이어를 만들다 멈추고 되돌렸습니다<span class="ver-note">배경지도에 이미 있음</span></span>
+        <span class="ver-title">지하철 레이어 작업 취소<span class="ver-note">배경지도에 이미 있음</span></span>
         <span class="date">2026-12-09</span>
       </div>
       <ul>
-        <li>전국 1,093개 역을 올리는 작업을 거의 끝냈는데 <b>배경지도가 이미 역 이름을 그리고</b> 있어 멈췄습니다</li>
-        <li>서버·화면·문서를 <b>모두 원래대로</b> 되돌리고, 만들어 둔 스크립트는 <code>trash/2026-12-09/</code> 에 보관했습니다</li>
-        <li>알아낸 것: <b>지하철 API(TAGO)는 있지만 좌표가 없습니다</b> — 포털의 오픈 API 46개를 모두 확인했습니다</li>
-        <li>전국을 좌표까지 주는 것은 <b>표준데이터(엑셀 파일)</b>뿐이고, 대전교통공사만 API 로 좌표를 줍니다(대전만)</li>
-        <li>남긴 것 하나 — <code>db/README.md</code> 의 학교 스크립트 상태를 <b>"실행 완료(12,004곳)"</b>로 고쳤습니다</li>
+        <li>지하철을 지도에 올리다 멈추고 되돌렸습니다. 배경지도에 역 이름이 이미 있습니다.</li>
+        <li>만든 것은 지우지 않고 trash/2026-12-09/ 로 옮겼습니다. 필요하면 되살립니다.</li>
+        <li>지하철 API 는 있습니다. 다만 응답에 위도와 경도가 없어 지도에 쓸 수 없습니다.</li>
+        <li>포털의 지하철 API 46개를 모두 훑었습니다. 전국 + 좌표는 엑셀 파일뿐입니다.</li>
+        <li>TAGO 에만 있는 것도 있습니다. 첫차와 막차, 출구별 버스 환승입니다.</li>
       </ul>
+      <p class="files"><b>sj-lab</b> db/README.md · trash/2026-12-09/ 로 옮김(만들어 둔 스크립트) · <b>되돌림</b> sj-lab-scheduler · sj-lab-estate · sj-lab-estate-web 변경분 전부</p>
       <p><a href="../history_v4.81.md">history_v4.81.md 원문 보기</a></p>
     </div>
 
     <div class="ver-card">
       <div class="ver-head">
         <span class="tag">v4.80</span>
-        <span class="ver-title">단지마다 "가장 가까운 학교" 가 보입니다<span class="ver-note">새 데이터 없이</span></span>
+        <span class="ver-title">단지 주변 환경 표시 추가<span class="ver-note">새 데이터 없이</span></span>
         <span class="date">2026-12-09</span>
       </div>
       <ul>
-        <li>단지 상세에 <b>주변 환경</b> 칸 — 초·중·고 · 버스정류장 · 편의점 · 약국 · 병원 · 관공서의 <b>이름과 거리</b></li>
-        <li><b>새로 받은 데이터가 없습니다</b> — 이미 DB 에 있는 좌표로 거리만 쟀습니다</li>
-        <li>주소는 지난달부터 있었지만 <b>개수만 줘서</b> 화면이 쓰지 않았습니다(어느 학교인지가 빠져 있었습니다)</li>
-        <li>가장 가까운 한 곳에는 <b>반경을 걸지 않습니다</b> — 외곽 단지는 줄이 통째로 빕니다</li>
-        <li>좌표 칸을 함수로 감싸면 <b>인덱스를 못 씁니다</b> — 1.7초 → <b>0.1초</b></li>
-        <li>공개 API 에도 함께 열어 <b>24개</b>가 됐습니다(반경은 열지 않음)</li>
+        <li>단지 상세에 주변 환경이 생겼습니다. 종류마다 가장 가까운 한 곳의 이름과 거리입니다.</li>
+        <li>새로 받은 데이터는 없습니다. 이미 가진 좌표로 거리만 쟀습니다.</li>
+        <li>초 · 중 · 고를 나눠 줍니다. 초등학교를 품은 아파트인지 보입니다.</li>
+        <li>좌표 칸을 함수로 감싸지 않게 고쳐 1.7초가 0.1초가 됐습니다.</li>
+        <li>공개 API 에도 열었습니다. 전체 24개가 됐습니다.</li>
       </ul>
+      <p class="files"><b>sj-lab-estate</b> EstateMapper.xml · EstateMapper.java · EstateService.java · CLAUDE.md · <b>sj-lab-estate-web</b> ComplexDetail.js · api.js · CLAUDE.md · <b>sj-lab-openapi</b> catalog/api-catalog.json · <b>sj-lab</b> docs/system-architecture.md</p>
       <p><a href="../history_v4.80.md">history_v4.80.md 원문 보기</a></p>
     </div>
 
     <div class="ver-card">
       <div class="ver-head">
         <span class="tag">v4.79</span>
-        <span class="ver-title">학교 1만 2천 곳이 지도에 올라왔습니다<span class="ver-note">빈 칸 없이</span></span>
+        <span class="ver-title">학교 12,004곳 첫 수집<span class="ver-note">빈 칸 없이</span></span>
         <span class="date">2026-12-09</span>
       </div>
       <ul>
-        <li><b>12,004곳</b>(초 6,286 · 중 3,316 · 고 2,402)을 <b>10초</b> 만에 받았고 <b>좌표가 하나도 빠지지 않았습니다</b></li>
-        <li>활용신청 단추는 페이지 맨 아래 "활용 정보" 를 <b>"오픈 API" 로 바꿔야</b> 나옵니다(로그인 필요)</li>
-        <li>신청 뒤에도 거절이 왔습니다 — <b>활용신청은 계정마다 따로</b>라 <b>되는 키를 골라 쓰게</b> 했습니다</li>
-        <li>항목 이름이 뜻과 달랐습니다(설립형태 <code>fondType</code> · 교육청 <code>cddcNm</code>) — <b>값만 조용히 빌 뻔</b>했습니다</li>
-        <li>두 번째 호출은 <b>새로 0곳 · 이미 12,004곳</b> — 날마다 보게 될 모습입니다</li>
-        <li>수집 하나만 돌리려 띄울 때 <b>CCTV 까지 받는 것</b>을 끌 수 있게 했습니다(기본은 켜짐)</li>
+        <li>학교 12,004곳을 처음 받았습니다. 초 6,286 · 중 3,316 · 고 2,402 입니다.</li>
+        <li>활용신청 버튼은 포털 페이지 맨 아래에 숨어 있었습니다. 오픈 API 로 바꿔야 나옵니다.</li>
+        <li>신청한 계정이 예비 키 쪽이라 주 키는 거절됐습니다. 되는 키를 골라 쓰게 했습니다.</li>
+        <li>짐작으로 적어 둔 항목 이름 다섯 가지가 어긋나 있었습니다. 명세대로 고쳤습니다.</li>
+        <li>띄울 때 CCTV 를 함께 받지 않도록 끌 수 있게 했습니다. 기본은 켜짐입니다.</li>
       </ul>
+      <p class="files"><b>sj-lab-scheduler</b> ApisDataSchedulerController.java · ApisDataServiceImpl.java · CctvStartupRunner.java · CLAUDE.md · <b>sj-lab</b> history/history_v4.79.md · history/web/*</p>
       <p><a href="../history_v4.79.md">history_v4.79.md 원문 보기</a></p>
     </div>
 
     <div class="ver-card">
       <div class="ver-head">
         <span class="tag">v4.78</span>
-        <span class="ver-title">지도에 학교(학군)를 켤 수 있게 했습니다<span class="ver-note">활용신청만 남음</span></span>
+        <span class="ver-title">학교 레이어 추가<span class="ver-note">활용신청만 남음</span></span>
         <span class="date">2026-12-09</span>
       </div>
       <ul>
-        <li>지도에 쓸 자료를 세어 보니 <b>이미 켜 둔 6종이 전부</b>였습니다 — 값어치가 가장 큰 <b>학교</b>를 새로 받습니다</li>
-        <li>원천이 <b>위도·경도를 함께 줘서</b> 주소를 좌표로 바꾸는 일이 없습니다(아파트 단지와 다른 점)</li>
-        <li>표가 없으면 <b>그 단추만</b> 사라집니다 — 나머지 6종은 그대로(묶어서 보면 다 같이 꺼집니다)</li>
-        <li>폐교는 지우지 않고 화면에서만 거릅니다 · 다시 받을 때 빈 값이 기존 주소를 지우지 않습니다</li>
-        <li><b>매일 03:40</b> 에 받습니다 — 원천에 "달라진 것만" 받는 조건이 없어 전부 받아 덮어쓰고, <b>새로 생긴 곳만 따로 셉니다</b></li>
-        <li>표 만들기는 끝났습니다(재기동 없이 인식) — 남은 것은 <b>공공데이터포털 활용신청</b> 하나입니다</li>
+        <li>지도 주변시설에 학교를 더했습니다. 초 · 중 · 고를 나눠 보여 줍니다.</li>
+        <li>원천이 위도와 경도를 함께 줘서 주소를 좌표로 바꾸는 일이 없습니다.</li>
+        <li>매일 03:40 에 받습니다. 새로 생긴 곳과 원래 있던 곳을 갈라 셉니다.</li>
+        <li>학교 표만 따로 확인합니다. 없으면 그 버튼만 사라지고 나머지는 그대로입니다.</li>
+        <li>남은 것은 포털 활용신청 하나입니다. 그전에는 수집이 0건으로 끝납니다.</li>
       </ul>
+      <p class="files"><b>sj-lab</b> db/map/map_school.sql(새 파일) · db/README.md · docs/system-architecture.md · <b>sj-lab-scheduler</b> SchoolInfoDto.java(새 파일) · ApisDataSchedulerController.java · ApisDataService(+Impl).java · ApisDataMapper.java · ApisDataApi.xml · CLAUDE.md · <b>sj-lab-estate</b> EstateController.java · EstateService.java · EstateMapper.java · EstateMapper.xml · CLAUDE.md · <b>sj-lab-estate-web</b> App.js · FacilityLayers.js · school.png(새 파일) · CLAUDE.md</p>
       <p><a href="../history_v4.78.md">history_v4.78.md 원문 보기</a></p>
     </div>
 
     <div class="card">
       <div class="ver-head">
         <span class="tag">v4.77</span>
-        <span class="ver-title">전세가율과 "신고가 · 직전 대비" 를 보여 줍니다<span class="ver-note">받아 둔 자료를 엮었습니다</span></span>
+        <span class="ver-title">전세가율 · 신고가 표시 추가<span class="ver-note">받아 둔 자료를 엮었습니다</span></span>
         <span class="date">2026-12-09</span>
       </div>
       <ul>
-        <li>단지 상세에 <b>전세가율 · 갭(차액)</b> 이 뜹니다 — 매매·전월세를 이미 둘 다 받아 두고도 엮어 쓰지 않았습니다</li>
-        <li>평균은 <b>건수로 가중</b>합니다(달마다 거래 수가 달라 단순 평균은 한 건짜리 달에 끌려갑니다)</li>
-        <li>월세 줄에 <b>"전세로 치면 N억"</b> — 보증금만 보면 월세가 훨씬 싸 보입니다. 전환율 <b>연 5%(가정)</b> 이라고 화면에 밝혀 적습니다</li>
-        <li>거래마다 <b>신고가</b> 와 <b>▲▼ 직전 대비</b> — 은마 31평 500건에 신고가 56 · 오름 260 · 내림 190</li>
-        <li>"신고가" 는 받아 둔 기록 안에서라는 뜻이라 말풍선에 적습니다 · 서버는 바뀌지 않았습니다(새 API 없음)</li>
+        <li>전세를 끼면 얼마가 드는지 보여 줍니다. 전세가율과 갭입니다.</li>
+        <li>매매와 전월세를 이미 둘 다 받아 두고도 따로 보여 주고 있었습니다.</li>
+        <li>월세는 전세로 환산한 금액을 함께 적습니다. 가정이라고 화면에 밝힙니다.</li>
+        <li>거래마다 신고가인지 직전보다 오른 것인지 배지를 붙입니다.</li>
+        <li>서버는 바뀌지 않았습니다. 새 API 없이 화면에서 엮었습니다.</li>
       </ul>
+      <p class="files"><b>sj-lab-estate-web</b> ComplexDetail.js · CLAUDE.md · <b>sj-lab-estate</b> CLAUDE.md · <b>sj-lab</b> docs/system-architecture.md</p>
       <p><a href="../history_v4.77.md">history_v4.77.md 원문 보기</a></p>
     </div>
 
     <div class="card">
       <div class="ver-head">
         <span class="tag">v4.76</span>
-        <span class="ver-title">첫 화면이 기다리던 것을 미리 받아 둡니다<span class="ver-note">1900ms → 287ms</span></span>
+        <span class="ver-title">첫 화면 속도 개선 (1.9초 → 0.29초)<span class="ver-note">1900ms → 287ms</span></span>
         <span class="date">2026-12-09</span>
       </div>
       <ul>
-        <li>핀 조회에 <b>내 단지 목록을 섞어</b> 보내 사람마다 답이 달랐습니다 — 무거운 조회를 아무도 나눠 쓰지 못했습니다</li>
-        <li>화면 영역(무겁다·누구에게나 같다)과 <b>내 단지 보충</b>(가볍다·잘렸을 때만)으로 나눴습니다 · 같은 요청 2번도 없어짐</li>
-        <li>미리 깎아 두던 지도 경계가 <b>기간을 빼고</b> 있어 헛돌았습니다 — 화면이 부르는 3종을 같은 기간으로</li>
-        <li>지역을 고르면 바로 부르는 둘(읍면동·단지 목록)을 6시간 담아 둡니다 — 처음 보는 지역 1072·2029ms → 14·113ms</li>
-        <li>모든 첫 화면 요청이 끝나는 시각 <b>1900ms → 287ms</b> · 콘솔 오류 0건</li>
+        <li>첫 화면이 1.9초에서 0.29초가 됐습니다. 핀 요청도 2번에서 1번입니다.</li>
+        <li>핀에 내 단지 목록을 함께 보내서 사람마다 답이 달라 함께 쓸 수 없었습니다.</li>
+        <li>화면 영역은 다 함께 쓰고 내 단지만 따로 보충하게 나눴습니다.</li>
+        <li>미리 받아 두던 지도 경계가 화면이 부르는 기간과 달라 헛돌고 있었습니다.</li>
+        <li>읍면동 목록과 단지 목록도 여섯 시간 담아 둡니다. 분당이 2초에서 0.1초입니다.</li>
       </ul>
+      <p class="files"><b>sj-lab-estate-web</b> EstateMap.js · CLAUDE.md · <b>sj-lab-estate</b> EstateController.java · EstateService.java · EstateMapper.java · EstateMapper.xml · CLAUDE.md</p>
       <p><a href="../history_v4.76.md">history_v4.76.md 원문 보기</a></p>
     </div>
 
     <div class="card">
       <div class="ver-head">
         <span class="tag">v4.75</span>
-        <span class="ver-title">거래 내역 스크롤 막대가 머리말 옆까지 올라오지 않습니다<span class="ver-note">머리말 칸 · 몸통 칸 분리</span></span>
+        <span class="ver-title">거래 내역 스크롤 막대 위치 수정<span class="ver-note">헤더 칸 · 몸통 칸 분리</span></span>
         <span class="date">2026-12-09</span>
       </div>
       <ul>
-        <li>머리말과 거래 줄이 <b>한 상자</b>라 막대가 상자 전체 높이에 생겼습니다 — 칸을 <b>둘로 나눴습니다</b></li>
-        <li>표가 둘이 되면 칸이 어긋나므로 <b>같은 너비표</b>(25 · 13 · 20 · 42%)를 두 표에 함께 넣습니다</li>
-        <li>막대 두께(이 PC 10px)만큼 머리말이 넓어져 <b>두께를 실제로 재어</b> 오른쪽에 같은 여백을 줍니다</li>
-        <li>"거래 내역이 바뀔 때만" 재면 <b>늘 0</b> 이라 10px 어긋났습니다 — 그릴 때마다 다시 잽니다</li>
-        <li>칸 어긋남 0 · 휴대폰 390px 도 0 · 다섯 폭 가로 넘침 0 · 콘솔 오류 0건</li>
+        <li>스크롤 막대가 헤더 옆까지 지나가던 것을 고쳤습니다. 거래 줄 높이에만 생깁니다.</li>
+        <li>헤더와 거래 줄이 한 영역에 들어 있어 통째로 스크롤되던 것이 원인입니다.</li>
+        <li>표가 둘이 되면 칸이 어긋나서 두 표에 같은 너비표를 넣었습니다.</li>
+        <li>막대 두께는 기계마다 달라 숫자를 적지 않고 그릴 때마다 잽니다.</li>
+        <li>칸 어긋남이 3 · 4 · 6 · 10px 에서 모두 0 이 됐습니다.</li>
       </ul>
+      <p class="files"><b>sj-lab-estate-web</b> ComplexDetail.js · CLAUDE.md</p>
       <p><a href="../history_v4.75.md">history_v4.75.md 원문 보기</a></p>
     </div>
 
     <div class="card">
       <div class="ver-head">
         <span class="tag">v4.74</span>
-        <span class="ver-title">지도에서 눈에 거슬리던 세 가지를 고쳤습니다<span class="ver-note">클릭 · 속도 · 머리말</span></span>
+        <span class="ver-title">배경지도 클릭 · 첫 화면 속도 · 헤더 수정<span class="ver-note">클릭 · 속도 · 헤더</span></span>
         <span class="date">2026-12-09</span>
       </div>
       <ul>
-        <li><b>배경지도</b>는 이제 <b>그림을 눌러도</b> 바뀝니다 — 검색 줄의 보이지 않는 빈 칸이 그림 위쪽 절반을 덮고 있었습니다</li>
-        <li><b>첫 접속</b>에서 핀 요청이 0.84초 뒤에야 시작했습니다 — 세 번 줄줄이 기다리던 것을 <b>두 번</b>으로 줄였습니다</li>
-        <li>적재 현황을 서버가 <b>받아 두고 다시 씁니다</b>(10분 · 기동 때 미리) · 내 단지 목록이 늦게 와도 핀을 다시 받지 않습니다</li>
-        <li><b>거래 내역 머리말</b>은 붙어 있었고 <b>바탕이 반투명이라 비쳐</b> 보인 것이었습니다 — 비치지 않는 색으로 바꿨습니다</li>
-        <li>360 · 390 · 430 · 768 · 1500 가로 넘침 0 · 콘솔 오류 0건 · 빌드 통과</li>
+        <li>배경지도 그림이 안 눌리던 것을 고쳤습니다. 보이지 않는 빈 영역이 위쪽 절반을 덮고 있었습니다.</li>
+        <li>첫 화면 핀 요청이 0.84초 뒤에야 시작되던 것을 나란히 묻게 바꿨습니다.</li>
+        <li>적재 현황을 받아 두고 다시 씁니다. 0.27초가 0이 됐습니다.</li>
+        <li>거래 내역 헤더는 제자리에 있었고 바탕이 반투명이라 뒤가 비쳤습니다. 색을 바꿨습니다.</li>
+        <li>검색 줄 너비는 줄이지 않았습니다. 줄이면 태블릿에서 다시 넘칩니다.</li>
       </ul>
+      <p class="files"><b>sj-lab-estate-web</b> App.js · EstateMap.js · ComplexDetail.js · theme.js · CLAUDE.md · <b>sj-lab-estate</b> EstateService.java · CLAUDE.md</p>
       <p><a href="../history_v4.74.md">history_v4.74.md 원문 보기</a></p>
     </div>
 
     <div class="card">
       <div class="ver-head">
         <span class="tag">v4.73</span>
-        <span class="ver-title">머리말의 "실거래" 단추를 "지도" 로 바꿨습니다<span class="ver-note">이름만</span></span>
+        <span class="ver-title">헤더 버튼 이름 변경 (실거래 → 지도)<span class="ver-note">이름만</span></span>
         <span class="date">2026-12-09</span>
       </div>
       <ul>
-        <li>사이트 이름이 이미 <b>SJ 부동산 실거래</b> 라, 단추의 "실거래" 는 <b>어디로 가는지 알려 주지 못했습니다</b></li>
-        <li>그 화면의 본문은 지도이고 마이페이지에서 돌아갈 곳도 지도입니다 → <b>지도 · 마이페이지</b></li>
-        <li>안에서 화면을 가려내는 값은 <b>그대로</b> — 그 값까지 바꾸면 그것을 보는 곳을 전부 고쳐야 합니다</li>
-        <li>로고 설명 · 마이페이지 빈 화면 안내 문구도 "지도 화면" 으로 맞췄습니다</li>
-        <li>데스크톱 1400 · 휴대폰 390 가로 넘침 0 · 콘솔 오류 0건 · 빌드 통과</li>
+        <li>헤더 버튼 이름을 실거래에서 지도로 바꿨습니다.</li>
+        <li>사이트 이름이 이미 실거래라서 버튼까지 실거래면 어디로 가는지 알 수 없었습니다.</li>
+        <li>화면을 가려내는 값은 그대로 뒀습니다. 그 값까지 바꾸면 보는 곳을 모두 고쳐야 합니다.</li>
+        <li>로고 설명과 마이페이지 안내 문구도 지도로 맞췄습니다.</li>
+        <li>실거래 건수와 실거래 자료는 그대로입니다. 자료 이름이기 때문입니다.</li>
       </ul>
+      <p class="files"><b>sj-lab-estate-web</b> App.js · Header.js · MyPage.js · CLAUDE.md</p>
       <p><a href="../history_v4.73.md">history_v4.73.md 원문 보기</a></p>
     </div>
 
     <div class="card">
       <div class="ver-head">
         <span class="tag">v4.72</span>
-        <span class="ver-title">새 거래 알림을 실제로 한 통 받아 봤습니다<span class="ver-note">5곳 → 1통</span></span>
+        <span class="ver-title">새 거래 알림 발송 확인<span class="ver-note">5곳 → 1통</span></span>
         <span class="date">2026-12-08</span>
       </div>
       <ul>
-        <li>표에 칸 2개가 들어와 <b>"새 거래도 받기"</b> 가 켜졌습니다</li>
-        <li>체험 계정의 <b>본 시점을 되돌려</b> 실제로 카카오톡 한 통을 받았습니다(2026-12-08 15:02, 실패 0건)</li>
-        <li>단지 5곳이 <b>한 통으로</b> 묶였고, 어디까지 알렸는지가 적혀 <b>같은 거래로는 다시 가지 않습니다</b></li>
-        <li>되돌리기도 스크립트로 남겼습니다(<b>db/estate/estate_member_new_deal_demo_test.sql</b>, 체험 계정 5줄만)</li>
+        <li>칸이 들어와 새 거래 알림이 켜졌습니다. 실제로 한 통을 받아 확인했습니다.</li>
+        <li>단지 5곳이 한 통으로 묶여 왔습니다. 실패 0건입니다.</li>
+        <li>단지마다 어디까지 알렸는지 적혀서 다시 돌아도 같은 거래는 건너뜁니다.</li>
+        <li>본 시점을 되돌리는 SQL 을 저장소에 글로 남겼습니다.</li>
+        <li>체험 계정의 관심 단지 5줄만 고쳤습니다. 거래 자료는 읽기만 했습니다.</li>
       </ul>
+      <p class="files"><b>sj-lab</b> db/estate/estate_member_new_deal_demo_test.sql(새 파일, 실행 완료)</p>
       <p><a href="../history_v4.72.md">history_v4.72.md 원문 보기</a></p>
     </div>
 
     <div class="card">
       <div class="ver-head">
         <span class="tag">v4.71</span>
-        <span class="ver-title">담아 둔 단지에 새 거래가 올라오면 카카오톡으로 알려 드립니다<span class="ver-note">기본 꺼짐</span></span>
+        <span class="ver-title">새 거래 카카오톡 알림 추가<span class="ver-note">기본 꺼짐</span></span>
         <span class="date">2026-12-08</span>
       </div>
       <ul>
-        <li>종전에는 카카오톡 알림이 <b>목표가 도달</b> 하나뿐이었습니다(새 거래는 들어와야 보이는 배지)</li>
-        <li>마이페이지 카카오 칸의 <b>"새 거래도 받기"</b> 로 켭니다 — <b>기본은 꺼짐</b></li>
-        <li>여러 단지면 <b>한 통으로 묶어</b> 보냅니다(5곳까지, 나머지는 "외 N곳")</li>
-        <li>월세는 <b>"보증금/월세"</b> 로 적습니다 — 보증금만 적으면 싸 보입니다</li>
-        <li>표에 칸 2개를 더하면 켜집니다(<b>db/estate/estate_member_new_deal.sql</b>, 미실행)</li>
+        <li>담아 둔 단지에 새 거래가 오면 카카오톡으로 보냅니다. 마이페이지에서 켭니다.</li>
+        <li>기본은 꺼짐입니다. 새 거래는 흔해서 저절로 켜지면 날마다 메시지를 받습니다.</li>
+        <li>사람별로 묶어 한 통입니다. 5곳까지 적고 넘으면 '외 N곳' 으로 적습니다.</li>
+        <li>보내기 전에 DB 에 먼저 적습니다. 서버가 여러 대여도 두 번 가지 않습니다.</li>
+        <li>표에 칸 2개를 더하면 켜집니다. 그전에는 그 스위치만 보이지 않습니다.</li>
       </ul>
+      <p class="files"><b>sj-lab</b> db/estate/estate_member_new_deal.sql(새 파일) · docs/system-architecture.md · db/README.md · <b>sj-lab-estate</b> MemberService.java · KakaoNotifyService.java · KakaoController.java · KakaoDealTextTest.java(새 파일) · CLAUDE.md · <b>sj-lab-estate-web</b> api.js · KakaoLink.js · CLAUDE.md</p>
       <p><a href="../history_v4.71.md">history_v4.71.md 원문 보기</a></p>
     </div>
 
     <div class="card">
       <div class="ver-head">
         <span class="tag">v4.70</span>
-        <span class="ver-title">멀쩡한 보증금에 "비어 있다"고 적던 안내를 고쳤습니다<span class="ver-note">실제 99.9%</span></span>
+        <span class="ver-title">보증금 안내 문구 수정<span class="ver-note">실제 99.9%</span></span>
         <span class="date">2026-12-08</span>
       </div>
       <ul>
-        <li>"<b>화면 문구 정리</b>부터 해줘"</li>
-        <li>보증금은 한때 약 4%만 저장돼 있었지만 <b>지금은 99.9%</b> 입니다(표본 5.9만 건, 연도별로도 빈 비율 0.4% 아래)</li>
-        <li>고쳐서 다시 받은 뒤에도 <b>"재수집이 남았습니다" 경고가 그대로</b> 떠 있었습니다</li>
-        <li>안내를 "<b>원천에 금액이 없는 거래입니다</b>" 로 바꿨습니다 — 대비 동작은 그대로</li>
-        <li>주차 점수 스크립트가 문서에 "미실행" 으로 적혀 있던 것도 바로잡았습니다(이미 실행됨)</li>
+        <li>DB 를 직접 세어 보니 보증금은 99.9% 채워져 있었습니다. 표본 5.9만 건입니다.</li>
+        <li>한때 4%만 들어 있던 때 붙인 경고가 고친 뒤에도 그대로 남아 있었습니다.</li>
+        <li>수집기 탓이라는 설명을 빼고 원천에 금액이 없는 거래라고 적었습니다.</li>
+        <li>대비 동작은 그대로입니다. 보증금이 없으면 건수와 '보증금 없음' 을 적습니다.</li>
+        <li>주차 점수 스크립트가 미실행으로 적혀 있던 문서도 바로잡았습니다.</li>
       </ul>
+      <p class="files"><b>sj-lab-estate-web</b> ComplexDetail.js · CLAUDE.md · <b>sj-lab</b> docs/system-architecture.md · db/README.md</p>
       <p><a href="../history_v4.70.md">history_v4.70.md 원문 보기</a></p>
     </div>
 
     <div class="card">
       <div class="ver-head">
         <span class="tag">v4.69</span>
-        <span class="ver-title">보고서 단추를 빼고 비교를 관심 단지로 되돌렸습니다<span class="ver-note">자리 정리</span></span>
+        <span class="ver-title">보고서 버튼 삭제 · 비교 자리 되돌림<span class="ver-note">자리 정리</span></span>
         <span class="date">2026-12-08</span>
       </div>
       <ul>
-        <li>"임장기록에서 바로 <b>보고서로뽑는 버튼없애줘</b> · 비교는 <b>다시 관심단지로</b>"</li>
-        <li>임장 기록 탭은 <b>단추 없는 원래 목록</b>으로 — 가 본 곳을 모아 보는 자리입니다</li>
-        <li>고르기는 <b>관심 단지 카드</b>로 돌아갔습니다(오른쪽 아래 비교 단추)</li>
-        <li>보고서는 <b>비교 창 머리말</b>에서 뽑습니다</li>
-        <li>뜯었던 임장 기록 카드도 <b>카드 전체가 하나의 단추</b>이던 모습으로 되돌렸습니다</li>
+        <li>마이페이지 임장 기록 탭에서 보고서 버튼과 체크칸을 뺐습니다.</li>
+        <li>고르는 일은 관심 단지 카드에서 하고 보고서는 비교 창 헤더에서 뽑습니다.</li>
+        <li>뜯어 놓았던 임장 기록 카드를 하나의 버튼이던 모습으로 되돌렸습니다.</li>
+        <li>서버는 고치지 않았습니다. 화면만 바뀌었습니다.</li>
+        <li>다섯 폭에서 가로 넘침 0 · 콘솔 오류 0건입니다.</li>
       </ul>
+      <p class="files"><b>sj-lab-estate-web</b> MyPage.js · CLAUDE.md</p>
       <p><a href="../history_v4.69.md">history_v4.69.md 원문 보기</a></p>
     </div>
 

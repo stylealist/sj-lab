@@ -256,6 +256,34 @@
   .band { background: var(--surface); border-block: 1px solid var(--line); }
   .band + section { border-top: 0; }
 
+  /* ---------- 바뀐 파일(2026-12-14) ---------- */
+  .filehead { margin: 0 0 .35rem; }
+  ul.files { margin: 0; padding: 0; list-style: none; max-width: 72ch; }
+  ul.files li {
+    font-size: .88rem; line-height: 1.65; color: var(--muted); margin: 0 0 .3rem;
+    word-break: keep-all; overflow-wrap: anywhere;
+  }
+  ul.files .repo {
+    font-family: var(--f-mono); font-size: .76rem; color: var(--accent); margin-right: .45rem;
+  }
+
+  /* ---------- 작업로그 양식 여섯 칸(2026-12-14, docs/work-log-format.md) ---------- */
+  .eyebrow .no {
+    font-family: var(--f-mono); color: var(--muted); margin-right: .5rem;
+  }
+  ul.checks { margin: 0; padding: 0; list-style: none; max-width: 74ch; }
+  ul.checks li {
+    position: relative; padding-left: 1.6rem; margin: 0 0 .5rem;
+    line-height: 1.75; word-break: keep-all; overflow-wrap: anywhere;
+  }
+  ul.checks li::before {
+    position: absolute; left: 0; top: 0;
+    font-family: var(--f-mono); font-size: .85rem;
+  }
+  ul.checks li.done::before { content: "✓"; color: var(--ok, #4ade80); font-size: .95rem; }
+  ul.checks li.todo::before { content: "☐"; color: var(--muted); font-size: .95rem; }
+  ul.checks li.todo { color: var(--muted); }
+
   .eyebrow {
     font-family: var(--f-mono);
     font-size: .7rem; letter-spacing: .18em; text-transform: uppercase;
@@ -697,22 +725,22 @@
       <button type="button" class="vchip" role="tab" data-ver="4.66" aria-controls="pane-v4.66" title="패널 바탕이 그라데이션이라 어떤 색을 깔아도 그 자리만 떠 보였습니다"><span class="pv">v4.66</span><span class="pt">바탕 지우기</span></button>
       <button type="button" class="vchip" role="tab" data-ver="4.67" aria-controls="pane-v4.67" title="나란히 비교를 지도 왼쪽 패널에서만 고를 수 있었습니다"><span class="pv">v4.67</span><span class="pt">마이페이지 비교</span></button>
       <button type="button" class="vchip" role="tab" data-ver="4.68" aria-controls="pane-v4.68" title="비교 창은 가격 옆에 내가 매긴 점수를 세우는 화면입니다"><span class="pv">v4.68</span><span class="pt">자리 옮김</span></button>
-      <button type="button" class="vchip" role="tab" data-ver="4.69" aria-controls="pane-v4.69" title="임장 기록 탭은 가 본 고을 모아 보는 자리로 둡니다"><span class="pv">v4.69</span><span class="pt">자리 정리</span></button>
-      <button type="button" class="vchip" role="tab" data-ver="4.70" aria-controls="pane-v4.70" title="고쳐서 다시 받은 뒤에도 경고가 남아 있었습니다"><span class="pv">v4.70</span><span class="pt">문구 정리</span></button>
-      <button type="button" class="vchip" role="tab" data-ver="4.71" aria-controls="pane-v4.71" title="새 거래는 들어와야 보이는 배지였습니다"><span class="pv">v4.71</span><span class="pt">새 거래 알림</span></button>
-      <button type="button" class="vchip" role="tab" data-ver="4.72" aria-controls="pane-v4.72" title="표에 칸이 들어와 기능이 켜졌습니다 — 본 시점을 되돌려 실제로 한 통 받아 봤습니다"><span class="pv">v4.72</span><span class="pt">알림 받아보기</span></button>
-      <button type="button" class="vchip" role="tab" data-ver="4.73" aria-controls="pane-v4.73" title="단추에 적힌 '실거래' 가 사이트 이름과 같은 말이라 어디로 가는 단추인지 알려 주지 못했습니다"><span class="pv">v4.73</span><span class="pt">지도 단추</span></button>
-      <button type="button" class="vchip" role="tab" data-ver="4.74" aria-controls="pane-v4.74" title="배경지도 그림이 눌리지 않고, 첫 접속에 핀이 늦게 뜨고, 거래 내역 머리말이 비쳐 보이던 것을 함께 고쳤습니다"><span class="pv">v4.74</span><span class="pt">지도 손보기</span></button>
-      <button type="button" class="vchip" role="tab" data-ver="4.75" aria-controls="pane-v4.75" title="스크롤 막대가 머리말 옆까지 올라오던 것을 머리말·몸통을 나눠 해결했습니다"><span class="pv">v4.75</span><span class="pt">막대는 몸통에만</span></button>
-      <button type="button" class="vchip" role="tab" data-ver="4.76" aria-controls="pane-v4.76" title="첫 화면이 기다리던 것을 미리 받아 두고, 무거운 핀 조회를 모두가 나눠 쓰게 했습니다"><span class="pv">v4.76</span><span class="pt">첫 화면 속도</span></button>
-      <button type="button" class="vchip" role="tab" data-ver="4.77" aria-controls="pane-v4.77" title="전세가율(갭)과 거래마다 신고가·직전 대비를 보여 줍니다"><span class="pv">v4.77</span><span class="pt">전세가율 · 신고가</span></button>
-      <button type="button" class="vchip" role="tab" data-ver="4.78" aria-controls="pane-v4.78" title="지도에 학교(학군) 레이어를 켤 수 있게 했습니다"><span class="pv">v4.78</span><span class="pt">학교 레이어</span></button>
-      <button type="button" class="vchip" role="tab" data-ver="4.79" aria-controls="pane-v4.79" title="학교 1만 2천 곳이 지도에 올라왔습니다"><span class="pv">v4.79</span><span class="pt">학교 수집</span></button>
-      <button type="button" class="vchip" role="tab" data-ver="4.80" aria-controls="pane-v4.80" title="단지마다 가장 가까운 학교가 보입니다"><span class="pv">v4.80</span><span class="pt">주변 환경</span></button>
-      <button type="button" class="vchip" role="tab" data-ver="4.81" aria-controls="pane-v4.81" title="지하철 레이어를 만들다 멈추고 되돌렸습니다"><span class="pv">v4.81</span><span class="pt">되돌림</span></button>
-      <button type="button" class="vchip" role="tab" data-ver="4.82" aria-controls="pane-v4.82" title="지도에 공원을 더했습니다"><span class="pv">v4.82</span><span class="pt">공원 레이어</span></button>
-      <button type="button" class="vchip" role="tab" data-ver="4.83" aria-controls="pane-v4.83" title="공원 1만 7천 곳이 지도에 올라왔습니다"><span class="pv">v4.83</span><span class="pt">공원 수집</span></button>
-      <button type="button" class="vchip" role="tab" data-ver="4.84" aria-controls="pane-v4.84" title="주변시설을 묶었고, 교통 정보는 만들었다가 되돌렸습니다"><span class="pv">v4.84</span><span class="pt">묶음 · 되돌림</span></button><button type="button" class="vchip" role="tab" data-ver="4.85" aria-controls="pane-v4.85" title="어린이집 · 도서관 · 전통시장을 지도에 올립니다"><span class="pv">v4.85</span><span class="pt">생활 레이어</span></button><button type="button" class="vchip" role="tab" data-ver="4.86" aria-controls="pane-v4.86" title="표 세 개가 만들어졌고, 어린이집은 길이 막혀 있습니다"><span class="pv">v4.86</span><span class="pt">신청 · 막힌 길</span></button><button type="button" class="vchip" role="tab" data-ver="4.87" aria-controls="pane-v4.87" title="도서관과 전통시장이 지도에 올라왔습니다"><span class="pv">v4.87</span><span class="pt">첫 수집</span></button><button type="button" class="vchip" role="tab" data-ver="4.88" aria-controls="pane-v4.88" title="자료가 없는 레이어는 단추도 만들지 않습니다"><span class="pv">v4.88<span class="dot" title="최신" aria-label="최신"></span></span><span class="pt">빈 레이어</span></button>
+      <button type="button" class="vchip" role="tab" data-ver="4.69" aria-controls="pane-v4.69" title="보고서 버튼 삭제 · 비교 자리 되돌림"><span class="pv">v4.69</span><span class="pt">자리 정리</span></button>
+      <button type="button" class="vchip" role="tab" data-ver="4.70" aria-controls="pane-v4.70" title="보증금 안내 문구 수정"><span class="pv">v4.70</span><span class="pt">문구 정리</span></button>
+      <button type="button" class="vchip" role="tab" data-ver="4.71" aria-controls="pane-v4.71" title="새 거래 카카오톡 알림 추가"><span class="pv">v4.71</span><span class="pt">새 거래 알림</span></button>
+      <button type="button" class="vchip" role="tab" data-ver="4.72" aria-controls="pane-v4.72" title="새 거래 알림 발송 확인"><span class="pv">v4.72</span><span class="pt">알림 받아보기</span></button>
+      <button type="button" class="vchip" role="tab" data-ver="4.73" aria-controls="pane-v4.73" title="헤더 버튼 이름 변경 (실거래 → 지도)"><span class="pv">v4.73</span><span class="pt">지도 단추</span></button>
+      <button type="button" class="vchip" role="tab" data-ver="4.74" aria-controls="pane-v4.74" title="배경지도 클릭 · 첫 화면 속도 · 헤더 수정"><span class="pv">v4.74</span><span class="pt">지도 손보기</span></button>
+      <button type="button" class="vchip" role="tab" data-ver="4.75" aria-controls="pane-v4.75" title="거래 내역 스크롤 막대 위치 수정"><span class="pv">v4.75</span><span class="pt">막대는 몸통에만</span></button>
+      <button type="button" class="vchip" role="tab" data-ver="4.76" aria-controls="pane-v4.76" title="첫 화면 속도 개선 (1.9초 → 0.29초)"><span class="pv">v4.76</span><span class="pt">첫 화면 속도</span></button>
+      <button type="button" class="vchip" role="tab" data-ver="4.77" aria-controls="pane-v4.77" title="전세가율 · 신고가 표시 추가"><span class="pv">v4.77</span><span class="pt">전세가율 · 신고가</span></button>
+      <button type="button" class="vchip" role="tab" data-ver="4.78" aria-controls="pane-v4.78" title="학교 레이어 추가"><span class="pv">v4.78</span><span class="pt">학교 레이어</span></button>
+      <button type="button" class="vchip" role="tab" data-ver="4.79" aria-controls="pane-v4.79" title="학교 12,004곳 첫 수집"><span class="pv">v4.79</span><span class="pt">학교 수집</span></button>
+      <button type="button" class="vchip" role="tab" data-ver="4.80" aria-controls="pane-v4.80" title="단지 주변 환경 표시 추가"><span class="pv">v4.80</span><span class="pt">주변 환경</span></button>
+      <button type="button" class="vchip" role="tab" data-ver="4.81" aria-controls="pane-v4.81" title="지하철 레이어 작업 취소"><span class="pv">v4.81</span><span class="pt">되돌림</span></button>
+      <button type="button" class="vchip" role="tab" data-ver="4.82" aria-controls="pane-v4.82" title="공원 레이어 추가"><span class="pv">v4.82</span><span class="pt">공원 레이어</span></button>
+      <button type="button" class="vchip" role="tab" data-ver="4.83" aria-controls="pane-v4.83" title="공원 17,696곳 첫 수집"><span class="pv">v4.83</span><span class="pt">공원 수집</span></button>
+      <button type="button" class="vchip" role="tab" data-ver="4.84" aria-controls="pane-v4.84" title="주변시설 묶음 추가 · 교통 정보 되돌림"><span class="pv">v4.84</span><span class="pt">묶음 · 되돌림</span></button><button type="button" class="vchip" role="tab" data-ver="4.85" aria-controls="pane-v4.85" title="어린이집 · 도서관 · 전통시장 레이어 추가"><span class="pv">v4.85</span><span class="pt">생활 레이어</span></button><button type="button" class="vchip" role="tab" data-ver="4.86" aria-controls="pane-v4.86" title="표 3개 생성 · 어린이집 수집 막힘"><span class="pv">v4.86</span><span class="pt">신청 · 막힌 길</span></button><button type="button" class="vchip" role="tab" data-ver="4.87" aria-controls="pane-v4.87" title="도서관 · 전통시장 첫 수집"><span class="pv">v4.87</span><span class="pt">첫 수집</span></button><button type="button" class="vchip" role="tab" data-ver="4.88" aria-controls="pane-v4.88" title="어린이집 버튼 숨김 (자료 0건)"><span class="pv">v4.88</span><span class="pt">빈 레이어</span></button><button type="button" class="vchip" role="tab" data-ver="4.89" aria-controls="pane-v4.89" title="작업로그 양식 통일 · 말투 정리"><span class="pv">v4.89<span class="dot" title="최신" aria-label="최신"></span></span><span class="pt">작업로그 양식</span></button>
     </div>
     </div>
   </div>
@@ -12251,7 +12279,7 @@ response = requests.get("https://api.sj-lab.co.kr/open-api/v1/convenience-store"
 <section>
   <div class="wrap">
     <p class="eyebrow">둘</p>
-    <h2>무엇이 보이나</h2>
+    <h2>단지 상세에 보이는 것</h2>
     <div class="flow">
       <div class="frow"><span class="fk">말풍선</span><span class="fv">금액 뒤에 <b>★점수</b>(31평 33억 ★3.0). <b>색은 늘리지 않았습니다</b> — 말풍선 색은 이미 네 가지 뜻(선택·관심·메모·전월세)을 지고 있어 다섯 번째 색은 아무 뜻도 못 가집니다</span></div>
       <div class="frow"><span class="fk">쪽지</span><span class="fv">마우스를 올리면 평균 · 다녀온 날 · 한 줄평. 종전에는 <b>메모가 있어야만</b> 떴습니다</span></div>
@@ -14406,16 +14434,12 @@ response = requests.get("https://api.sj-lab.co.kr/open-api/v1/convenience-store"
       <span>2026-12-08</span>
       <span>자리 정리</span>
     </div>
-    <h1>보고서 단추를 빼고 비교를 관심 단지로 되돌렸습니다</h1>
-    <p class="plainline">"임장기록에서 바로 <b>보고서로뽑는 버튼없애줘</b> · 비교는 <b>다시 관심단지로</b>"</p>
-    <p class="dek">
-      마이페이지 임장 기록 탭은 <b>가 본 곳을 모아 보는 자리</b>로 두고, 고르고 뽑는 일은
-      관심 단지와 비교 창에서 합니다.
-    </p>
+    <h1>보고서 버튼 삭제 · 비교 자리 되돌림</h1>
+    <p class="plainline">마이페이지 임장 기록 탭은 가 본 곳을 모아 보는 자리로 둡니다. 고르고 뽑는 일은 관심 단지와 비교 창에서 합니다.</p>
     <dl class="facts">
-      <div><dt>임장 기록 탭</dt><dd class="ok">단추 없는 원래 목록</dd></div>
+      <div><dt>임장 기록 탭</dt><dd class="ok">버튼 없이 원래 목록만</dd></div>
       <div><dt>고르는 곳</dt><dd class="ok">관심 단지 카드</dd></div>
-      <div><dt>보고서</dt><dd class="ok">비교 창 안에서</dd></div>
+      <div><dt>보고서</dt><dd class="ok">비교 창 안</dd></div>
       <div><dt>콘솔 오류</dt><dd class="ok">0건</dd></div>
     </dl>
   </div>
@@ -14423,38 +14447,67 @@ response = requests.get("https://api.sj-lab.co.kr/open-api/v1/convenience-store"
 
 <section class="band">
   <div class="wrap">
-    <p class="eyebrow">하나</p>
-    <h2>두 가지를 제자리로 보냈습니다</h2>
-    <div class="flow">
-      <div class="frow"><span class="fk">임장 기록</span><span class="fv">보고서 단추 · 체크칸 → <b>아무 단추도 없음</b></span></div>
-      <div class="frow"><span class="fk">관심 단지</span><span class="fv">카드 왼쪽 체크칸 → <b>오른쪽 아래 비교</b></span></div>
-    </div>
-    <p>보고서는 이제 <b>비교 창 머리말</b>에서 뽑습니다. 비교 창은 지도 왼쪽 패널과 마이페이지 관심 단지, 두 곳에서 엽니다.</p>
+    <p class="eyebrow"><span class="no">1</span>뭐 했는지</p>
+    <p>임장 기록 탭에서 보고서 버튼과 체크칸을 뺐습니다. 고르는 일은 관심 단지 카드에서 하고, 보고서는 비교 창 헤더에서 뽑습니다. 비교 창은 지도 왼쪽 패널과 마이페이지 관심 단지 두 곳에서 엽니다.</p>
+    <pre class="prompt">임장기록에서 바로 보고서로뽑는 버튼없애줘 · 비교는 다시 관심단지로</pre>
   </div>
 </section>
 
 <section class="band alt">
   <div class="wrap">
-    <p class="eyebrow">둘</p>
-    <h2>뜯었던 카드도 되돌렸습니다</h2>
-    <p>
-      바로 앞에서 임장 기록 카드를 <b>틀 + 작은 단추들</b>로 뜯었습니다. 체크칸을 넣으려고 한
-      일이라 이제 필요 없어, <b>카드 전체가 하나의 단추</b>이던 원래 모습으로 되돌렸습니다 —
-      어디를 눌러도 그 단지로 갑니다.
-    </p>
+    <p class="eyebrow"><span class="no">2</span>본 파일 / 바뀐 파일</p>
+    <ul class="files">
+      <li><span class="repo">sj-lab-estate-web</span>MyPage.js · CLAUDE.md</li>
+    </ul>
+    <div class="flow">
+      <div class="frow"><span class="fk">연관 API</span><span class="fv">없음. 화면만 바꿨습니다</span></div>
+    </div>
   </div>
 </section>
 
 <section class="band">
   <div class="wrap">
-    <p class="eyebrow">셋</p>
-    <h2>두 탭을 다시 눌러 봤습니다</h2>
-    <dl class="facts">
-      <div><dt>임장 기록 탭</dt><dd class="ok">체크칸 · 보고서 단추 모두 없음</dd></div>
-      <div><dt>관심 단지 탭</dt><dd class="ok">체크칸 5개 · 24px</dd></div>
-      <div><dt>3곳 고르면</dt><dd class="ok">비교 창 + 그 안에 보고서 단추</dd></div>
-      <div><dt>다섯 폭(360~1500)</dt><dd class="ok">가로 넘침 없음</dd></div>
-    </dl>
+    <p class="eyebrow"><span class="no">3</span>구현한 내용</p>
+    <ul class="checks">
+      <li class="done">임장 기록 탭에서 보고서 버튼과 체크칸을 뺐습니다.</li>
+      <li class="done">관심 단지 카드에 체크칸을 왼쪽, 비교 버튼을 오른쪽 아래에 두었습니다.</li>
+      <li class="done">뜯어 놓았던 임장 기록 카드를 카드 전체가 하나의 버튼이던 모습으로 되돌렸습니다.</li>
+      <li class="done">카드 어디를 눌러도 그 단지로 갑니다.</li>
+    </ul>
+  </div>
+</section>
+
+<section class="band alt">
+  <div class="wrap">
+    <p class="eyebrow"><span class="no">4</span>건드리지 않은 것</p>
+    <div class="flow">
+      <div class="frow"><span class="fk">서버 쪽</span><span class="fv">고치지 않았습니다. 새 API 도 없습니다.</span></div>
+      <div class="frow"><span class="fk">비교 창</span><span class="fv">창 자체는 그대로입니다. 여는 자리만 옮겼습니다.</span></div>
+      <div class="frow"><span class="fk">임장 기록 내용</span><span class="fv">점수 · 사진 · 한 줄평은 건드리지 않았습니다.</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap">
+    <p class="eyebrow"><span class="no">5</span>예외 처리</p>
+    <div class="flow">
+      <div class="frow"><span class="fk">기록이 없을 때</span><span class="fv">전과 같습니다. 빈 목록 안내가 그대로 나옵니다.</span></div>
+      <div class="frow"><span class="fk">로그인 전</span><span class="fv">마이페이지 자체가 열리지 않습니다. 바뀐 것이 없습니다.</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="band alt">
+  <div class="wrap">
+    <p class="eyebrow"><span class="no">6</span>확인한 것</p>
+    <ul class="checks">
+      <li class="done">임장 기록 탭에 체크칸과 보고서 버튼이 모두 없습니다.</li>
+      <li class="done">관심 단지 탭에 체크칸 5개 · 24px 로 보입니다.</li>
+      <li class="done">3곳을 고르면 비교 창이 열리고 그 안에 보고서 버튼이 있습니다.</li>
+      <li class="done">화면 폭 360 · 390 · 430 · 768 · 1500 가로 넘침 0.</li>
+      <li class="done">콘솔 오류 0건.</li>
+    </ul>
   </div>
 </section>
 </div>
@@ -14468,16 +14521,12 @@ response = requests.get("https://api.sj-lab.co.kr/open-api/v1/convenience-store"
       <span>2026-12-08</span>
       <span>문구 정리</span>
     </div>
-    <h1>멀쩡한 보증금에 "비어 있다"고 적던 안내를 고쳤습니다</h1>
-    <p class="plainline">"<b>화면 문구 정리</b>부터 해줘"</p>
-    <p class="dek">
-      전월세 보증금은 한때 약 4%만 저장돼 있었고, 그때 붙인 경고가 <b>고쳐서 다시 받은
-      뒤에도</b> 화면과 문서에 남아 있었습니다.
-    </p>
+    <h1>보증금 안내 문구 수정</h1>
+    <p class="plainline">전월세 보증금은 한때 약 4%만 저장돼 있었습니다. 그때 붙인 경고가 고쳐서 다시 받은 뒤에도 화면과 문서에 남아 있었습니다.</p>
     <dl class="facts">
       <div><dt>실제 채워진 비율</dt><dd class="ok">99.9%</dd></div>
       <div><dt>연도별 빈 비율</dt><dd class="ok">0.4% 아래</dd></div>
-      <div><dt>대비 동작</dt><dd class="ok">그대로 둠</dd></div>
+      <div><dt>대비 동작</dt><dd class="ok">그대로</dd></div>
       <div><dt>콘솔 오류</dt><dd class="ok">0건</dd></div>
     </dl>
   </div>
@@ -14485,40 +14534,67 @@ response = requests.get("https://api.sj-lab.co.kr/open-api/v1/convenience-store"
 
 <section class="band">
   <div class="wrap">
-    <p class="eyebrow">하나</p>
-    <h2>DB 를 직접 세어 봤습니다</h2>
-    <dl class="facts">
-      <div><dt>보증금이 들어 있는 비율</dt><dd class="ok">99.9% (표본 5.9만 건)</dd></div>
-      <div><dt>2011~2026 전 연도</dt><dd class="ok">빈 비율 0.4% 아래</dd></div>
-      <div><dt>강남구 2026년 전세 평균</dt><dd class="ok">약 13억 4천만원 (468건)</dd></div>
-    </dl>
+    <p class="eyebrow"><span class="no">1</span>뭐 했는지</p>
+    <p>DB 를 직접 세어 보니 보증금은 99.9% 채워져 있었습니다(표본 5.9만 건). 2011년부터 2026년까지 어느 해도 빈 비율이 0.4%를 넘지 않았습니다. 멀쩡한 자료에 경고가 붙어 있던 셈이라 화면 문구와 문서를 사실에 맞게 고쳤습니다.</p>
+    <pre class="prompt">화면 문구 정리부터 해줘</pre>
   </div>
 </section>
 
 <section class="band alt">
   <div class="wrap">
-    <p class="eyebrow">둘</p>
-    <h2>원인을 더는 수집기 탓으로 적지 않습니다</h2>
+    <p class="eyebrow"><span class="no">2</span>본 파일 / 바뀐 파일</p>
+    <ul class="files">
+      <li><span class="repo">sj-lab-estate-web</span>ComplexDetail.js · CLAUDE.md</li>
+      <li><span class="repo">sj-lab</span>docs/system-architecture.md · db/README.md</li>
+    </ul>
     <div class="flow">
-      <div class="frow"><span class="fk">전</span><span class="fv">"수집기가 금액을 저장하지 못한 구간입니다(재수집이 남았습니다)"</span></div>
-      <div class="frow"><span class="fk">후</span><span class="fv"><b>"원천(국토교통부)에 금액이 없는 거래입니다"</b></span></div>
+      <div class="frow"><span class="fk">연관 표</span><span class="fv">estate.apt_rent 의 deposit 칸</span></div>
+      <div class="frow"><span class="fk">확인한 값</span><span class="fv">강남구 2026년 전세 평균 약 13억 4천만원 (468건)</span></div>
     </div>
-    <p>
-      <b>대비 동작은 그대로 뒀습니다</b> — 보증금이 없으면 금액 자리에 "-" 만 찍지 않고
-      건수와 "보증금 없음" 을 적고, 추세선은 월세액으로 바꿔 그립니다. 드물지만 원천에 금액이
-      없는 거래가 있기 때문입니다.
-    </p>
   </div>
 </section>
 
 <section class="band">
   <div class="wrap">
-    <p class="eyebrow">셋</p>
-    <h2>문서도 하나 더 바로잡았습니다</h2>
-    <p>
-      주차 점수 · 사진 설명을 만드는 스크립트가 문서에는 <b>미실행</b>으로 적혀 있었는데
-      실제로는 <b>이미 실행돼 있었습니다</b>. 화면에 주차 별점이 잘 나오는 이유입니다.
-    </p>
+    <p class="eyebrow"><span class="no">3</span>구현한 내용</p>
+    <ul class="checks">
+      <li class="done">안내 문구를 바꿨습니다. 수집기가 저장하지 못했다는 설명을 뺐습니다.</li>
+      <li class="done">원천에 금액이 없는 거래라고 적었습니다. 드물지만 실제로 있습니다.</li>
+      <li class="done">주차 점수와 사진 설명 스크립트가 미실행으로 적혀 있던 문서를 바로잡았습니다.</li>
+    </ul>
+  </div>
+</section>
+
+<section class="band alt">
+  <div class="wrap">
+    <p class="eyebrow"><span class="no">4</span>건드리지 않은 것</p>
+    <div class="flow">
+      <div class="frow"><span class="fk">대비 동작</span><span class="fv">그대로 두었습니다. 보증금이 없으면 건수와 '보증금 없음' 을 적습니다.</span></div>
+      <div class="frow"><span class="fk">추세선</span><span class="fv">보증금이 없는 달은 월세액으로 바꿔 그리는 동작을 그대로 두었습니다.</span></div>
+      <div class="frow"><span class="fk">서버 · DB</span><span class="fv">고치지 않았습니다. 조회만 했습니다.</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap">
+    <p class="eyebrow"><span class="no">5</span>예외 처리</p>
+    <div class="flow">
+      <div class="frow"><span class="fk">보증금이 비었을 때</span><span class="fv">금액 자리에 '-' 만 찍지 않고 건수와 '보증금 없음' 을 적습니다.</span></div>
+      <div class="frow"><span class="fk">그 달 전체가 비면</span><span class="fv">추세선을 월세액으로 바꿔 그립니다. 빈 칸으로 두면 거래 없는 달로 읽힙니다.</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="band alt">
+  <div class="wrap">
+    <p class="eyebrow"><span class="no">6</span>확인한 것</p>
+    <ul class="checks">
+      <li class="done">DB 표본 5.9만 건에서 보증금이 들어 있는 비율 99.9%.</li>
+      <li class="done">2011~2026 전 연도에서 빈 비율 0.4% 아래.</li>
+      <li class="done">강남구 2026년 전세 평균 약 13억 4천만원 (468건).</li>
+      <li class="done">콘솔 오류 0건.</li>
+    </ul>
   </div>
 </section>
 </div>
@@ -14532,16 +14608,12 @@ response = requests.get("https://api.sj-lab.co.kr/open-api/v1/convenience-store"
       <span>2026-12-08</span>
       <span>새 거래 알림</span>
     </div>
-    <h1>담아 둔 단지에 새 거래가 올라오면 카카오톡으로 알려 드립니다</h1>
-    <p class="plainline">"<b>이어서 진행해줘</b>" (앞에서 꼽은 다음 작업)</p>
-    <p class="dek">
-      지금까지 카카오톡으로 가는 알림은 <b>목표가 도달</b> 하나뿐이었습니다. "새 거래" 는
-      사이트에 들어와야 배지로 보였습니다 — 들어오지 않으면 모릅니다.
-    </p>
+    <h1>새 거래 카카오톡 알림 추가</h1>
+    <p class="plainline">지금까지 카카오톡으로 가는 알림은 목표가 도달 하나뿐이었습니다. 새 거래는 사이트에 들어와야 배지로 보였습니다.</p>
     <dl class="facts">
       <div><dt>켜는 곳</dt><dd class="ok">마이페이지 · 새 거래도 받기</dd></div>
       <div><dt>기본값</dt><dd class="ok">꺼짐</dd></div>
-      <div><dt>보내는 방식</dt><dd class="ok">여러 곳이면 한 통으로</dd></div>
+      <div><dt>보내는 방식</dt><dd class="ok">여러 곳이면 한 통</dd></div>
       <div><dt>남은 일</dt><dd class="warn">표에 칸 2개 추가(미실행)</dd></div>
     </dl>
   </div>
@@ -14549,45 +14621,81 @@ response = requests.get("https://api.sj-lab.co.kr/open-api/v1/convenience-store"
 
 <section class="band">
   <div class="wrap">
-    <p class="eyebrow">하나</p>
-    <h2>이렇게 옵니다</h2>
+    <p class="eyebrow"><span class="no">1</span>뭐 했는지</p>
+    <p>담아 둔 단지에 새 거래가 올라오면 카카오톡으로 보냅니다. 마이페이지 카카오 칸의 '새 거래도 받기' 로 켭니다. 기본은 꺼짐입니다.</p>
+    <p>월세는 보증금과 월세를 붙여 적습니다. 보증금만 적으면 월세 거래가 싸 보입니다.</p>
+    <pre class="prompt">이어서 진행해줘</pre>
     <pre class="prompt">🏠 담아 둔 단지에 새 거래
 
 • 은마 34평 매매 34억 · 2026-11-20
 • 도곡렉슬 34평 전세 18억 · 2026-11-28
 • 삼성동힐스테이트 34평 월세 3,000만/196만 · 2026-12-02
 외 3곳</pre>
-    <p>월세는 <b>"보증금/월세"</b> 로 붙여 적습니다 — 보증금만 적으면 월세 거래가 싸 보입니다.</p>
   </div>
 </section>
 
 <section class="band alt">
   <div class="wrap">
-    <p class="eyebrow">둘</p>
-    <h2>이렇게 정한 이유가 있습니다</h2>
+    <p class="eyebrow"><span class="no">2</span>본 파일 / 바뀐 파일</p>
+    <ul class="files">
+      <li><span class="repo">sj-lab</span>db/estate/estate_member_new_deal.sql(새 파일) · docs/system-architecture.md · db/README.md</li>
+      <li><span class="repo">sj-lab-estate</span>MemberService.java · KakaoNotifyService.java · KakaoController.java · KakaoDealTextTest.java(새 파일) · CLAUDE.md</li>
+      <li><span class="repo">sj-lab-estate-web</span>api.js · KakaoLink.js · CLAUDE.md</li>
+    </ul>
     <div class="flow">
-      <div class="frow"><span class="fk">기본 꺼짐</span><span class="fv">목표가 도달은 드물지만 <b>새 거래는 흔합니다</b> — 저절로 켜지면 날마다 쪽지를 받습니다</span></div>
-      <div class="frow"><span class="fk">스위치 따로</span><span class="fv">하나로 묶으면 "목표가만 받고 싶다" 를 고를 수 없습니다</span></div>
-      <div class="frow"><span class="fk">한 통으로</span><span class="fv">단지마다 보내면 담아 둔 곳이 다섯이면 쪽지도 다섯 통입니다</span></div>
-      <div class="frow"><span class="fk">먼저 적고 보내기</span><span class="fv">서버가 여러 대일 때 두 번 갑니다 — <b>카카오톡은 취소할 수 없습니다</b></span></div>
+      <div class="frow"><span class="fk">새 API</span><span class="fv">PUT /estate/member/kakao/new-deal</span></div>
+      <div class="frow"><span class="fk">연관 표</span><span class="fv">member.estate_kakao 의 notify_new_deal · estate_favorite 의 알림 기준일</span></div>
     </div>
   </div>
 </section>
 
 <section class="band">
   <div class="wrap">
-    <p class="eyebrow">셋</p>
-    <h2>확인했고, 표에 칸 2개가 남았습니다</h2>
-    <dl class="facts">
-      <div><dt>스위치</dt><dd class="ok">켜고 끄기 · 안내 쪽지까지</dd></div>
-      <div><dt>쪽지 본문</dt><dd class="ok">자동 검사 4가지 통과</dd></div>
-      <div><dt>네 폭(360~1400)</dt><dd class="ok">가로 넘침 0 · 오류 0건</dd></div>
-      <div><dt>준비 전</dt><dd class="ok">스위치가 숨을 뿐 나머지는 그대로</dd></div>
-    </dl>
-    <p>
-      <b>db/estate/estate_member_new_deal.sql</b> 을 한 번 실행하면 재기동 없이 60초 안에
-      켜집니다. 그전에는 오류가 아니라 <b>이 기능만 꺼져</b> 있습니다.
-    </p>
+    <p class="eyebrow"><span class="no">3</span>구현한 내용</p>
+    <ul class="checks">
+      <li class="done">새 거래를 카카오톡으로 보내는 기능을 넣었습니다. 기본은 꺼짐입니다.</li>
+      <li class="done">목표가 스위치와 따로 뒀습니다. 목표가만 받고 싶은 선택을 막지 않습니다.</li>
+      <li class="done">사람별로 묶어 한 통으로 보냅니다. 5곳까지 적고 넘으면 '외 N곳' 입니다.</li>
+      <li class="done">보내기 전에 DB 에 먼저 적습니다. 서버가 여러 대여도 두 번 가지 않습니다.</li>
+      <li class="done">기준일은 담은 시점과 마지막으로 알린 시점 중 뒤쪽입니다.</li>
+      <li class="todo">db/estate/estate_member_new_deal.sql 은 아직 실행하지 않았습니다.</li>
+    </ul>
+  </div>
+</section>
+
+<section class="band alt">
+  <div class="wrap">
+    <p class="eyebrow"><span class="no">4</span>건드리지 않은 것</p>
+    <div class="flow">
+      <div class="frow"><span class="fk">목표가 알림</span><span class="fv">그대로입니다. 스위치도 동작도 바뀌지 않았습니다.</span></div>
+      <div class="frow"><span class="fk">화면 배지</span><span class="fv">화면에서 보던 '새 거래' 배지는 그대로 돕니다.</span></div>
+      <div class="frow"><span class="fk">배지용 기록</span><span class="fv">seen_deal_ymd 를 알림 기록으로 돌려쓰지 않았습니다. 보내는 순간 배지가 꺼집니다.</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap">
+    <p class="eyebrow"><span class="no">5</span>예외 처리</p>
+    <div class="flow">
+      <div class="frow"><span class="fk">칸이 없을 때</span><span class="fv">오류가 아니라 이 스위치만 숨습니다. 나머지 카카오 기능은 그대로입니다.</span></div>
+      <div class="frow"><span class="fk">키가 없을 때</span><span class="fv">조용히 꺼집니다. 화면 배지는 그대로 돕니다.</span></div>
+      <div class="frow"><span class="fk">연결하지 않았으면</span><span class="fv">보내지 않습니다. 마이페이지에서 연결하라고 알립니다.</span></div>
+      <div class="frow"><span class="fk">보내기가 실패하면</span><span class="fv">다음 번에 다시 보냅니다. 적어 둔 기준일은 그대로 둡니다.</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="band alt">
+  <div class="wrap">
+    <p class="eyebrow"><span class="no">6</span>확인한 것</p>
+    <ul class="checks">
+      <li class="done">스위치 켜고 끄기와 안내 메시지가 나옵니다.</li>
+      <li class="done">메시지 본문 자동 검사 4가지 통과.</li>
+      <li class="done">화면 폭 360 · 390 · 430 · 1400 가로 넘침 0 · 콘솔 오류 0건.</li>
+      <li class="done">칸이 없는 상태에서 스위치만 숨고 나머지는 정상입니다.</li>
+      <li class="todo">실제 발송은 다음 작업에서 확인합니다.</li>
+    </ul>
   </div>
 </section>
 </div>
@@ -14601,25 +14709,23 @@ response = requests.get("https://api.sj-lab.co.kr/open-api/v1/convenience-store"
       <span>2026-12-08</span>
       <span>알림 받아보기</span>
     </div>
-    <h1>새 거래 알림을 실제로 한 통 받아 봤습니다</h1>
-    <p class="plainline">"<b>DB추가했어 확인가능하도록 서버 재기동해줘</b>" · "<b>본 시점 되돌려서 한 통 받아보게 해줘</b>"</p>
-    <p class="dek">
-      앞 작업에서 만든 <b>"새 거래도 받기"</b> 는 표에 칸이 없어 꺼져 있었습니다. 칸이 들어와
-      켜졌는지 보고, 카카오톡이 정말 오는지까지 확인했습니다.
-    </p>
+    <h1>새 거래 알림 발송 확인</h1>
+    <p class="plainline">앞 작업에서 만든 새 거래도 받기는 표에 칸이 없어 꺼져 있었습니다. 칸이 들어와 켜졌는지 보고 카카오톡이 정말 오는지까지 확인했습니다.</p>
     <dl class="facts">
       <div><dt>보낸 시각</dt><dd class="ok">2026-12-08 15:02</dd></div>
-      <div><dt>묶인 단지</dt><dd class="ok">5곳 → 쪽지 1통</dd></div>
+      <div><dt>묶인 단지</dt><dd class="ok">5곳 → 메시지 1통</dd></div>
       <div><dt>실패</dt><dd class="ok">0건</dd></div>
-      <div><dt>다시 보내기</dt><dd class="ok">같은 거래로는 가지 않음</dd></div>
+      <div><dt>다시 보내기</dt><dd class="ok">같은 거래로는 안 감</dd></div>
     </dl>
   </div>
 </header>
 
 <section class="band">
   <div class="wrap">
-    <p class="eyebrow">하나</p>
-    <h2>실제로 이렇게 왔습니다</h2>
+    <p class="eyebrow"><span class="no">1</span>뭐 했는지</p>
+    <p>칸이 들어와 기능이 켜졌습니다. 본 시점을 되돌려 실제로 한 통을 받아 봤습니다. 단지 5곳이 한 통으로 묶여 왔고 실패는 0건입니다. 단지마다 어디까지 알렸는지가 함께 적혀서 감시가 다시 돌아도 이 거래들은 건너뜁니다.</p>
+    <pre class="prompt">DB추가했어 확인가능하도록 서버 재기동해줘</pre>
+    <pre class="prompt">본 시점 되돌려서 한 통 받아보게 해줘</pre>
     <pre class="prompt">🏠 담아 둔 단지에 새 거래
 
 • 반포자이 24평 월세 19억/160만 · 2026-12-02
@@ -14627,25 +14733,65 @@ response = requests.get("https://api.sj-lab.co.kr/open-api/v1/convenience-store"
 • 도곡렉슬 34평 전세 18억 · 2026-11-28
 • 은마 34평 매매 34억 · 2026-11-20
 • 메이플자이 34평 전세 8억 3,460만 · 2026-11-10</pre>
-    <p>
-      단지마다 <b>어디까지 알렸는지</b>가 함께 적혀, 감시가 다시 돌아도 이 거래들은 건너뜁니다.
-    </p>
   </div>
 </section>
 
 <section class="band alt">
   <div class="wrap">
-    <p class="eyebrow">둘</p>
-    <h2>되돌리기도 스크립트로 남겼습니다</h2>
+    <p class="eyebrow"><span class="no">2</span>본 파일 / 바뀐 파일</p>
+    <ul class="files">
+      <li><span class="repo">sj-lab</span>db/estate/estate_member_new_deal_demo_test.sql(새 파일, 실행 완료)</li>
+    </ul>
     <div class="flow">
-      <div class="frow"><span class="fk">파일</span><span class="fv">db/estate/estate_member_new_deal_demo_test.sql</span></div>
-      <div class="frow"><span class="fk">대상</span><span class="fv">DB sjlab · 계정 openapi_svc</span></div>
-      <div class="frow"><span class="fk">범위</span><span class="fv"><b>체험 계정의 관심 단지 5줄만</b> — 본 시점 되돌리기 + 알린 기록 비우기</span></div>
-      <div class="frow"><span class="fk">성격</span><span class="fv">일회성 확인용 — 다시 실행할 일이 없습니다</span></div>
+      <div class="frow"><span class="fk">대상 DB</span><span class="fv">sjlab · 계정 openapi_svc</span></div>
+      <div class="frow"><span class="fk">연관 표</span><span class="fv">member.estate_favorite 의 본 시점과 알린 기록</span></div>
     </div>
-    <p>
-      값을 손으로 고치지 않고 글로 남겨 두면 <b>어떤 DB에 무엇을 했는지</b> 나중에도 읽을 수 있습니다.
-    </p>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap">
+    <p class="eyebrow"><span class="no">3</span>구현한 내용</p>
+    <ul class="checks">
+      <li class="done">서버를 다시 띄워 칸이 들어온 것을 확인했습니다.</li>
+      <li class="done">체험 계정의 관심 단지 5줄만 본 시점을 되돌렸습니다.</li>
+      <li class="done">카카오톡 한 통을 실제로 받았습니다. 5곳이 묶여 왔습니다.</li>
+      <li class="done">되돌리는 SQL 을 저장소에 글로 남겼습니다. 손으로 고치지 않았습니다.</li>
+    </ul>
+  </div>
+</section>
+
+<section class="band alt">
+  <div class="wrap">
+    <p class="eyebrow"><span class="no">4</span>건드리지 않은 것</p>
+    <div class="flow">
+      <div class="frow"><span class="fk">다른 계정</span><span class="fv">건드리지 않았습니다. 체험 계정의 5줄만 고쳤습니다.</span></div>
+      <div class="frow"><span class="fk">거래 자료</span><span class="fv">estate 스키마는 읽기만 했습니다.</span></div>
+      <div class="frow"><span class="fk">알림 설정</span><span class="fv">목표가 알림과 기본값은 그대로입니다.</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap">
+    <p class="eyebrow"><span class="no">5</span>예외 처리</p>
+    <div class="flow">
+      <div class="frow"><span class="fk">이미 알린 거래</span><span class="fv">다시 보내지 않습니다. 단지마다 어디까지 알렸는지 적어 둡니다.</span></div>
+      <div class="frow"><span class="fk">연결하지 않은 사람</span><span class="fv">줄이 아예 잡히지 않습니다. 평소에는 대상이 0명입니다.</span></div>
+      <div class="frow"><span class="fk">보내기가 실패하면</span><span class="fv">실패로 적고 다음 차례에 다시 봅니다. 이번에는 0건입니다.</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="band alt">
+  <div class="wrap">
+    <p class="eyebrow"><span class="no">6</span>확인한 것</p>
+    <ul class="checks">
+      <li class="done">2026-12-08 15:02 에 한 통 받았습니다.</li>
+      <li class="done">단지 5곳이 한 통으로 묶였습니다.</li>
+      <li class="done">실패 0건.</li>
+      <li class="done">감시를 한 번 더 돌려도 같은 거래로는 오지 않습니다.</li>
+    </ul>
   </div>
 </section>
 </div>
@@ -14657,14 +14803,10 @@ response = requests.get("https://api.sj-lab.co.kr/open-api/v1/convenience-store"
     <div class="stamp">
       <span class="ver">v4.73</span>
       <span>2026-12-09</span>
-      <span>지도 단추</span>
+      <span>지도 버튼</span>
     </div>
-    <h1>머리말의 "실거래" 단추를 "지도" 로 바꿨습니다</h1>
-    <p class="plainline">"<b>마이페이지 왼쪽에 실거래 버튼을 지도 버튼으로 변경해줘</b>"</p>
-    <p class="dek">
-      사이트 이름이 이미 <b>"SJ 부동산 실거래"</b> 입니다. 단추에까지 "실거래" 라고 적혀 있으면
-      <b>어디로 가는 단추인지 알려 주지 못합니다</b> — 사이트 이름을 한 번 더 적은 셈입니다.
-    </p>
+    <h1>헤더 버튼 이름 변경 (실거래 → 지도)</h1>
+    <p class="plainline">사이트 이름이 이미 SJ 부동산 실거래입니다. 버튼에까지 실거래라고 적혀 있으면 어디로 가는 버튼인지 알려 주지 못합니다.</p>
     <dl class="facts">
       <div><dt>전</dt><dd>실거래 · 마이페이지</dd></div>
       <div><dt>후</dt><dd class="ok">지도 · 마이페이지</dd></div>
@@ -14676,34 +14818,64 @@ response = requests.get("https://api.sj-lab.co.kr/open-api/v1/convenience-store"
 
 <section class="band">
   <div class="wrap">
-    <p class="eyebrow">하나</p>
-    <h2>이름만 바꾸고 속은 그대로 뒀습니다</h2>
-    <p>
-      그 화면의 본문은 <b>지도</b>이고, 마이페이지에서 돌아갈 곳도 지도입니다. 이름을 "지도" 로
-      두면 무엇이 나오는 단추인지가 한눈에 읽힙니다.
-    </p>
-    <p>
-      안에서 화면을 가려내는 값은 <b>그대로</b> 뒀습니다. 그 값까지 바꾸면 조건 초기화 · 화면
-      전환처럼 그 값을 보는 곳을 전부 찾아 고쳐야 하고, 하나만 빠져도 단추가 먹지 않습니다.
-    </p>
+    <p class="eyebrow"><span class="no">1</span>뭐 했는지</p>
+    <p>헤더 버튼 이름을 실거래에서 지도로 바꿨습니다. 그 화면의 본문은 지도이고 마이페이지에서 돌아갈 곳도 지도입니다. 이름을 지도로 두면 무엇이 나오는 버튼인지 한눈에 읽힙니다.</p>
+    <pre class="prompt">마이페이지 왼쪽에 실거래 버튼을 지도 버튼으로 변경해줘</pre>
   </div>
 </section>
 
 <section class="band alt">
   <div class="wrap">
-    <p class="eyebrow">둘</p>
-    <h2>같이 적힌 말도 맞췄습니다</h2>
+    <p class="eyebrow"><span class="no">2</span>본 파일 / 바뀐 파일</p>
+    <ul class="files">
+      <li><span class="repo">sj-lab-estate-web</span>App.js · Header.js · MyPage.js · CLAUDE.md</li>
+    </ul>
     <div class="flow">
-      <div class="frow"><span class="fk">로고 설명</span><span class="fv">"실거래 화면을 처음부터 다시 엽니다" → <b>"지도 화면을 …"</b></span></div>
-      <div class="frow"><span class="fk">마이페이지 안내</span><span class="fv">"실거래 화면에서 단지를 열고 ☆ 를 …" → <b>"지도 화면에서 …"</b></span></div>
-      <div class="frow"><span class="fk">그대로 둔 것</span><span class="fv">실거래 건수 · 실거래 자료 — 단추 이름이 아니라 <b>자료 이름</b>입니다</span></div>
+      <div class="frow"><span class="fk">연관 API</span><span class="fv">없음. 화면 글자만 바꿨습니다</span></div>
     </div>
-    <dl class="facts">
-      <div><dt>데스크톱 1400</dt><dd class="ok">가로 넘침 0</dd></div>
-      <div><dt>휴대폰 390</dt><dd class="ok">가로 넘침 0</dd></div>
-      <div><dt>콘솔 오류</dt><dd class="ok">0건</dd></div>
-      <div><dt>빌드</dt><dd class="ok">통과</dd></div>
-    </dl>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap">
+    <p class="eyebrow"><span class="no">3</span>구현한 내용</p>
+    <ul class="checks">
+      <li class="done">헤더 버튼 이름을 지도로 바꿨습니다.</li>
+      <li class="done">로고 설명을 '지도 화면을 처음부터 다시 엽니다' 로 고쳤습니다.</li>
+      <li class="done">마이페이지 안내를 '지도 화면에서 단지를 열고 ☆ 를' 로 고쳤습니다.</li>
+    </ul>
+  </div>
+</section>
+
+<section class="band alt">
+  <div class="wrap">
+    <p class="eyebrow"><span class="no">4</span>건드리지 않은 것</p>
+    <div class="flow">
+      <div class="frow"><span class="fk">화면을 가려내는 값</span><span class="fv">그대로 두었습니다. 그 값을 보는 곳을 전부 찾아 고쳐야 하고 하나만 빠져도 버튼이 먹지 않습니다.</span></div>
+      <div class="frow"><span class="fk">실거래 건수 · 실거래 자료</span><span class="fv">그대로입니다. 버튼 이름이 아니라 자료 이름입니다.</span></div>
+      <div class="frow"><span class="fk">서버 쪽</span><span class="fv">고치지 않았습니다.</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap">
+    <p class="eyebrow"><span class="no">5</span>예외 처리</p>
+    <div class="flow">
+      <div class="frow"><span class="fk">해당 없음</span><span class="fv">글자만 바꿔 실패할 자리가 없습니다.</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="band alt">
+  <div class="wrap">
+    <p class="eyebrow"><span class="no">6</span>확인한 것</p>
+    <ul class="checks">
+      <li class="done">데스크톱 1400 가로 넘침 0.</li>
+      <li class="done">휴대폰 390 가로 넘침 0.</li>
+      <li class="done">콘솔 오류 0건.</li>
+      <li class="done">빌드 통과.</li>
+    </ul>
   </div>
 </section>
 </div>
@@ -14717,12 +14889,12 @@ response = requests.get("https://api.sj-lab.co.kr/open-api/v1/convenience-store"
       <span>2026-12-09</span>
       <span>지도 손보기</span>
     </div>
-    <h1>지도에서 눈에 거슬리던 세 가지를 고쳤습니다</h1>
-    <p class="plainline">"<b>배경지도 이미지 부분 클릭시에 선택이 안되고</b>" · "<b>최초 접속하면 핀들이 나오는데 시간이 오래걸려</b>" · "<b>거래내역 헤더가 고정이 아니라 내용을 가린다</b>"</p>
+    <h1>배경지도 클릭 · 첫 화면 속도 · 헤더 수정</h1>
+    <p class="plainline">지도에서 불편하던 세 가지를 한 번에 고쳤습니다. 배경지도 그림이 안 눌리던 것, 첫 화면 핀이 늦던 것, 거래 내역 헤더가 비치던 것입니다.</p>
     <dl class="facts">
       <div><dt>배경지도</dt><dd class="ok">그림을 눌러도 바뀜</dd></div>
       <div><dt>첫 화면</dt><dd class="ok">기다리는 차례 셋 → 둘</dd></div>
-      <div><dt>거래 내역</dt><dd class="ok">머리말이 비치지 않음</dd></div>
+      <div><dt>거래 내역</dt><dd class="ok">헤더가 비치지 않음</dd></div>
       <div><dt>오류</dt><dd class="ok">0건</dd></div>
     </dl>
   </div>
@@ -14730,64 +14902,79 @@ response = requests.get("https://api.sj-lab.co.kr/open-api/v1/convenience-store"
 
 <section class="band">
   <div class="wrap">
-    <p class="eyebrow">하나</p>
-    <h2>보이지 않는 빈 칸이 그림을 덮고 있었습니다</h2>
-    <p>
-      왼쪽 위 <b>검색 줄</b>은 좁은 화면에서 넘치지 않게 오른쪽 끝까지 뻗어 있습니다. 그
-      <b>빈 자리</b>가 오른쪽 위 배경지도 미리보기 그림의 <b>위쪽 절반</b>을 덮고 있었습니다 —
-      그래서 그림은 안 눌리고 그 아래 글자는 눌렸습니다.
-    </p>
+    <p class="eyebrow"><span class="no">1</span>뭐 했는지</p>
+    <p>왼쪽 위 검색 줄은 좁은 화면에서 넘치지 않게 오른쪽 끝까지 뻗어 있습니다. 그 빈 자리가 오른쪽 위 배경지도 미리보기 그림의 위쪽 절반을 덮고 있었습니다. 그래서 그림은 안 눌리고 그 아래 글자는 눌렸습니다.</p>
+    <p>첫 화면은 세 가지를 차례로 기다리느라 핀 요청이 0.84초 뒤에야 시작됐습니다. 나란히 묻게 바꿔 차례를 둘로 줄였습니다.</p>
+    <p>거래 내역 헤더는 제자리에 있었지만 바탕이 반투명이라 그 아래로 지나가는 거래 줄이 글자 사이로 비쳤습니다.</p>
+    <pre class="prompt">배경지도 이미지 부분 클릭시에 선택이 안되고</pre>
+    <pre class="prompt">최초 접속하면 핀들이 나오는데 시간이 오래걸려</pre>
+    <pre class="prompt">거래내역 헤더가 고정이 아니라 내용을 가린다</pre>
     <pre class="prompt">그림이 있는 자리    세로 149 ~ 191
 검색 줄이 덮은 자리  세로 140 ~ 177   ← 위쪽 절반만 가렸다
 글자가 있는 자리    세로 195 ~ 208   ← 그래서 글자는 눌렸다</pre>
-    <p>
-      빈 자리는 <b>클릭을 그냥 통과</b>시키고 안에 든 검색창·"내 단지" 단추만 다시 받게 했습니다.
-      자리를 줄이는 쪽은 고르지 않았습니다 — 줄이면 태블릿에서 다시 넘칩니다.
-    </p>
   </div>
 </section>
 
 <section class="band alt">
   <div class="wrap">
-    <p class="eyebrow">둘</p>
-    <h2>핀을 부르는 일이 0.84초 뒤에야 시작하고 있었습니다</h2>
+    <p class="eyebrow"><span class="no">2</span>본 파일 / 바뀐 파일</p>
+    <ul class="files">
+      <li><span class="repo">sj-lab-estate-web</span>App.js · EstateMap.js · ComplexDetail.js · theme.js · CLAUDE.md</li>
+      <li><span class="repo">sj-lab-estate</span>EstateService.java · CLAUDE.md</li>
+    </ul>
     <div class="flow">
-      <div class="frow"><span class="fk">0.37~0.43초</span><span class="fv">쓸 수 있는 상태인지 묻기</span></div>
-      <div class="frow"><span class="fk">0.52~0.80초</span><span class="fv"><b>그게 끝나야</b> 적재 현황·지역 목록 묻기</span></div>
-      <div class="frow"><span class="fk">0.84~2.14초</span><span class="fv"><b>그게 끝나야</b> 지도가 핀을 묻기</span></div>
+      <div class="frow"><span class="fk">연관 API</span><span class="fv">GET /estate/status · /meta · /regions · /map/complexes</span></div>
+      <div class="frow"><span class="fk">바뀐 차례</span><span class="fv">0.37초 상태 → 0.52초 적재 현황 → 0.84초 핀</span></div>
     </div>
-    <p>
-      가운데 "적재 현황"이 필요한 이유는 하나뿐입니다 — 화면이 <b>기본 기간(최근 12개월)</b>을
-      그 값으로 정하기 때문입니다. 그래서 세 가지를 고쳤습니다.
-    </p>
-    <dl class="facts">
-      <div><dt>나란히 묻기</dt><dd class="ok">기다리는 차례 셋 → 둘</dd></div>
-      <div><dt>적재 현황</dt><dd class="ok">받아 두고 다시 씀(0.27초 → 0)</dd></div>
-      <div><dt>내 단지 목록</dt><dd class="ok">늦게 와도 핀을 다시 안 받음</dd></div>
-      <div><dt>남은 몫</dt><dd class="warn">핀 만들기 0.5~1.3초(서버 일)</dd></div>
-    </dl>
   </div>
 </section>
 
 <section class="band">
   <div class="wrap">
-    <p class="eyebrow">셋</p>
-    <h2>머리말은 붙어 있었고, 비쳐 보였던 것입니다</h2>
-    <p>
-      거래 내역을 내리면 "계약일 · 층 · 전용 · 거래가" 가 흔들려 보였습니다. 머리말은 제자리에
-      있었지만 <b>바탕이 반투명</b>이라 그 아래로 지나가는 거래 줄이 <b>글자 사이로 비쳐</b>
-      두 겹으로 읽혔습니다. 같아 보이지만 <b>비치지 않는 색</b>으로 바꿨습니다.
-    </p>
-    <dl class="facts">
-      <div><dt>그림 클릭</dt><dd class="ok">430 · 768 · 1500 에서 바뀜</dd></div>
-      <div><dt>가로 넘침</dt><dd class="ok">다섯 폭 모두 0</dd></div>
-      <div><dt>머리말</dt><dd class="ok">300px 내려도 맨 위 그대로</dd></div>
-      <div><dt>빌드</dt><dd class="ok">통과</dd></div>
-    </dl>
-    <p>
-      중간에 <b>되레 넓어진 것</b>도 잡았습니다 — 검색창을 상자로 감쌌더니 좁은 화면에서
-      줄어들지 않아 390px 화면이 414px 가 됐습니다.
-    </p>
+    <p class="eyebrow"><span class="no">3</span>구현한 내용</p>
+    <ul class="checks">
+      <li class="done">빈 자리가 클릭을 통과시키게 하고 검색창과 내 단지 버튼만 다시 받게 했습니다.</li>
+      <li class="done">첫 화면에서 세 가지를 나란히 묻습니다. 기다리는 차례가 셋에서 둘이 됐습니다.</li>
+      <li class="done">적재 현황을 받아 두고 다시 씁니다. 0.27초가 0이 됐습니다.</li>
+      <li class="done">내 단지 목록이 늦게 와도 핀을 다시 받지 않습니다.</li>
+      <li class="done">거래 내역 헤더 바탕을 비치지 않는 색으로 바꿨습니다.</li>
+      <li class="todo">핀 만들기 0.5~1.3초는 그대로입니다. 서버가 하는 일입니다.</li>
+    </ul>
+  </div>
+</section>
+
+<section class="band alt">
+  <div class="wrap">
+    <p class="eyebrow"><span class="no">4</span>건드리지 않은 것</p>
+    <div class="flow">
+      <div class="frow"><span class="fk">검색 줄 너비</span><span class="fv">줄이지 않았습니다. 줄이면 태블릿에서 다시 넘칩니다.</span></div>
+      <div class="frow"><span class="fk">헤더 고정</span><span class="fv">고치지 않았습니다. 처음부터 제자리에 있었습니다. 색만 바꿨습니다.</span></div>
+      <div class="frow"><span class="fk">핀 질의</span><span class="fv">서버 질의는 그대로입니다. 부르는 차례만 바꿨습니다.</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap">
+    <p class="eyebrow"><span class="no">5</span>예외 처리</p>
+    <div class="flow">
+      <div class="frow"><span class="fk">적재 현황이 늦으면</span><span class="fv">기본 기간으로 먼저 그립니다. 핀을 기다리게 하지 않습니다.</span></div>
+      <div class="frow"><span class="fk">내 단지 목록이 늦으면</span><span class="fv">핀을 다시 받지 않고 표시만 나중에 올립니다.</span></div>
+      <div class="frow"><span class="fk">로그인 전</span><span class="fv">내 단지 요청을 아예 보내지 않습니다.</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="band alt">
+  <div class="wrap">
+    <p class="eyebrow"><span class="no">6</span>확인한 것</p>
+    <ul class="checks">
+      <li class="done">배경지도 그림 클릭이 430 · 768 · 1500 에서 모두 바뀝니다.</li>
+      <li class="done">다섯 폭 가로 넘침 0.</li>
+      <li class="done">거래 내역을 300px 내려도 헤더가 맨 위 그대로입니다.</li>
+      <li class="done">빌드 통과 · 콘솔 오류 0건.</li>
+      <li class="done">중간에 390px 화면이 414px 로 넓어진 것도 잡았습니다.</li>
+    </ul>
   </div>
 </section>
 </div>
@@ -14801,10 +14988,10 @@ response = requests.get("https://api.sj-lab.co.kr/open-api/v1/convenience-store"
       <span>2026-12-09</span>
       <span>막대는 몸통에만</span>
     </div>
-    <h1>거래 내역 스크롤 막대가 머리말 옆까지 올라오지 않습니다</h1>
-    <p class="plainline">"<b>y스크롤이 테이블의 헤더영역까지 생기는게아니라 body부분에만 생기면 좋겠어</b>"</p>
+    <h1>거래 내역 스크롤 막대 위치 수정</h1>
+    <p class="plainline">헤더와 거래 줄이 한 영역에 들어 있어 스크롤 막대가 헤더 옆까지 지나갔습니다. 두 칸으로 나눴습니다.</p>
     <dl class="facts">
-      <div><dt>머리말 칸</dt><dd class="ok">스크롤 없음</dd></div>
+      <div><dt>헤더 칸</dt><dd class="ok">스크롤 없음</dd></div>
       <div><dt>몸통 칸</dt><dd class="ok">여기에만 막대</dd></div>
       <div><dt>칸 어긋남</dt><dd class="ok">네 칸 모두 0px</dd></div>
       <div><dt>오류</dt><dd class="ok">0건</dd></div>
@@ -14814,50 +15001,68 @@ response = requests.get("https://api.sj-lab.co.kr/open-api/v1/convenience-store"
 
 <section class="band">
   <div class="wrap">
-    <p class="eyebrow">원인</p>
-    <h2>한 상자 안에서 머리말만 붙여 둔 방식이었습니다</h2>
-    <p>
-      앞 작업(v4.74)에서 머리말이 비쳐 보이던 것은 고쳤지만, <b>상자 전체가 스크롤</b>되니
-      막대도 상자 전체 높이에 생겼습니다. 머리말은 움직이지 않는 자리인데 그 옆으로 막대가
-      지나가 한 덩어리로 보이지 않았습니다.
-    </p>
+    <p class="eyebrow"><span class="no">1</span>뭐 했는지</p>
+    <p>앞 작업에서 헤더가 비쳐 보이던 것은 고쳤습니다. 그런데 영역 전체가 스크롤되니 막대도 영역 전체 높이에 생겼습니다. 헤더는 움직이지 않는 자리인데 그 옆으로 막대가 지나가 한 덩어리로 보이지 않았습니다. 헤더 칸과 몸통 칸을 나눠 막대가 거래 줄 높이에만 생기게 했습니다.</p>
+    <pre class="prompt">y스크롤이 테이블의 헤더영역까지 생기는게아니라 body부분에만 생기면 좋겠어</pre>
+  </div>
+</section>
+
+<section class="band alt">
+  <div class="wrap">
+    <p class="eyebrow"><span class="no">2</span>본 파일 / 바뀐 파일</p>
+    <ul class="files">
+      <li><span class="repo">sj-lab-estate-web</span>ComplexDetail.js · CLAUDE.md</li>
+    </ul>
     <div class="flow">
-      <div class="frow"><span class="fk">종전</span><span class="fv">한 상자(머리말 + 거래 줄)가 통째로 스크롤</span></div>
-      <div class="frow"><span class="fk">지금</span><span class="fv">머리말 칸 <b>따로</b> · 몸통 칸 <b>따로</b> — 막대는 거래 줄 높이에만</span></div>
+      <div class="frow"><span class="fk">연관 API</span><span class="fv">없음. 화면만 바꿨습니다</span></div>
+      <div class="frow"><span class="fk">칸 너비</span><span class="fv">25 · 13 · 20 · 42%</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap">
+    <p class="eyebrow"><span class="no">3</span>구현한 내용</p>
+    <ul class="checks">
+      <li class="done">헤더 칸과 몸통 칸을 나눴습니다. 막대가 거래 줄 높이에만 생깁니다.</li>
+      <li class="done">두 표에 같은 너비표를 넣어 칸이 어긋나지 않게 했습니다.</li>
+      <li class="done">막대 두께를 실제로 재어 헤더 오른쪽에 같은 여백을 줍니다.</li>
+      <li class="done">그릴 때마다 다시 잽니다. 거래 내역이 바뀔 때만 재니 늘 0이 나왔습니다.</li>
+    </ul>
+  </div>
+</section>
+
+<section class="band alt">
+  <div class="wrap">
+    <p class="eyebrow"><span class="no">4</span>건드리지 않은 것</p>
+    <div class="flow">
+      <div class="frow"><span class="fk">헤더 색</span><span class="fv">앞 작업에서 고친 그대로입니다.</span></div>
+      <div class="frow"><span class="fk">거래 내역 내용</span><span class="fv">줄 수와 정렬은 바뀌지 않았습니다.</span></div>
+      <div class="frow"><span class="fk">서버 쪽</span><span class="fv">고치지 않았습니다.</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap">
+    <p class="eyebrow"><span class="no">5</span>예외 처리</p>
+    <div class="flow">
+      <div class="frow"><span class="fk">막대가 겹쳐 뜨는 곳</span><span class="fv">두께가 0이라 여백도 0입니다. 휴대폰이 그렇습니다.</span></div>
+      <div class="frow"><span class="fk">기계마다 두께가 다르면</span><span class="fv">숫자를 적어 두지 않고 그때그때 잽니다.</span></div>
+      <div class="frow"><span class="fk">거래가 없을 때</span><span class="fv">몸통 칸이 비고 막대도 생기지 않습니다.</span></div>
     </div>
   </div>
 </section>
 
 <section class="band alt">
   <div class="wrap">
-    <p class="eyebrow">나눌 때 챙긴 것</p>
-    <h2>표가 둘이 되면 칸이 어긋납니다</h2>
-    <p>
-      <b>하나, 칸 너비.</b> 표가 둘이면 각자 제 내용에 맞춰 너비를 정해 머리말과 거래 줄이
-      어긋납니다. 두 표에 <b>같은 너비표</b>를 넣어 똑같이 나눕니다(25 · 13 · 20 · 42%).
-    </p>
-    <p>
-      <b>둘, 막대 두께.</b> 몸통에만 막대가 있으니 그 두께(이 PC 에서 10px)만큼 머리말이 더
-      넓어집니다. 두께를 <b>실제로 재어</b> 머리말 오른쪽에 같은 여백을 줍니다 — 기계마다 다르고
-      휴대폰처럼 막대가 겹쳐 뜨는 곳은 0 이라 숫자를 적어 둘 수 없습니다.
-    </p>
-    <p class="plainline">
-      처음에는 "거래 내역이 바뀔 때만" 재게 했는데 <b>늘 0 이 나와</b> 마지막 칸이 10px
-      어긋났습니다 — <b>그릴 때마다 다시 재는</b> 방식으로 바꿔 해결했습니다.
-    </p>
-  </div>
-</section>
-
-<section class="band">
-  <div class="wrap">
-    <p class="eyebrow">확인</p>
-    <h2>머리말은 그 자리 그대로였습니다</h2>
-    <dl class="facts">
-      <div><dt>머리말</dt><dd class="ok">몸통 320px 내려도 0px 움직임</dd></div>
-      <div><dt>칸 어긋남</dt><dd class="ok">0 · 0 · 0 · 0 (고치기 전 3 · 4 · 6 · 10)</dd></div>
-      <div><dt>휴대폰 390px</dt><dd class="ok">막대 0 · 어긋남 0</dd></div>
-      <div><dt>다섯 폭</dt><dd class="ok">가로 넘침 모두 0</dd></div>
-    </dl>
+    <p class="eyebrow"><span class="no">6</span>확인한 것</p>
+    <ul class="checks">
+      <li class="done">몸통을 320px 내려도 헤더가 0px 움직입니다.</li>
+      <li class="done">칸 어긋남 0 · 0 · 0 · 0 입니다. 전에는 3 · 4 · 6 · 10 이었습니다.</li>
+      <li class="done">휴대폰 390px 에서 막대 0 · 어긋남 0.</li>
+      <li class="done">다섯 폭 가로 넘침 모두 0 · 콘솔 오류 0건.</li>
+    </ul>
   </div>
 </section>
 </div>
@@ -14871,12 +15076,12 @@ response = requests.get("https://api.sj-lab.co.kr/open-api/v1/convenience-store"
       <span>2026-12-09</span>
       <span>첫 화면 속도</span>
     </div>
-    <h1>첫 화면이 기다리던 것을 미리 받아 둡니다</h1>
-    <p class="plainline">모든 요청이 끝나는 시각 <b>1900ms → 287ms</b> · 핀 요청 <b>2번 → 1번</b></p>
+    <h1>첫 화면 속도 개선 (1.9초 → 0.29초)</h1>
+    <p class="plainline">모든 요청이 끝나는 시각이 1900ms 에서 287ms 로 줄었습니다. 핀 요청은 2번에서 1번이 됐습니다.</p>
     <dl class="facts">
       <div><dt>지도 경계 3종</dt><dd class="ok">2.0 · 2.7 · 2.3초 → 16 · 4 · 6ms</dd></div>
       <div><dt>패널 2종</dt><dd class="ok">386 · 658ms → 44 · 81ms</dd></div>
-      <div><dt>핀 자체</dt><dd class="ok">1183ms → 530ms(새 화면) · 17ms(가 본 화면)</dd></div>
+      <div><dt>핀 자체</dt><dd class="ok">1183ms → 530ms, 가 본 화면은 17ms</dd></div>
       <div><dt>오류</dt><dd class="ok">0건</dd></div>
     </dl>
   </div>
@@ -14884,53 +15089,74 @@ response = requests.get("https://api.sj-lab.co.kr/open-api/v1/convenience-store"
 
 <section class="band">
   <div class="wrap">
-    <p class="eyebrow">하나</p>
-    <h2>무거운 조회를 모두가 나눠 쓰게 했습니다</h2>
-    <p>
-      핀을 받을 때 "내가 담아 둔 단지" 목록을 <b>함께</b> 보내고 있었습니다(상한에 잘려도 내
-      단지는 먼저 고르라는 뜻). 그런데 그러면 <b>사람마다 응답이 달라집니다.</b> 서버는 받아 둔
-      답을 다시 쓰려고 "무엇을 물었는지"로 꼬리표를 붙이는데, 거기에 내 단지 목록까지 들어가니
-      <b>로그인한 사람은 저마다 혼자만 쓰는 답</b>을 갖고 있었습니다.
-    </p>
-    <div class="flow">
-      <div class="frow"><span class="fk">화면 영역</span><span class="fv">누구에게나 <b>같다</b> → 받아 둔 답을 다 함께 쓴다 (무겁다 0.5초)</span></div>
-      <div class="frow"><span class="fk">내 단지 보충</span><span class="fv">사람마다 다르다 → 잘렸을 때만, <b>빠진 것만</b> (가볍다)</span></div>
-    </div>
-    <p class="plainline">
-      덤으로 <b>같은 화면을 두 번 받던 것</b>도 없어졌습니다 — 지도가 "내 단지" 목록보다 먼저
-      떠서, 목록이 도착할 때마다 핀을 통째로 다시 받고 있었습니다.
-    </p>
+    <p class="eyebrow"><span class="no">1</span>뭐 했는지</p>
+    <p>핀을 받을 때 내가 담아 둔 단지 목록을 함께 보내고 있었습니다. 상한에 잘려도 내 단지는 먼저 고르라는 뜻이었는데, 그러면 사람마다 응답이 달라져 받아 둔 답을 함께 쓸 수 없었습니다. 화면 영역은 다 함께 쓰고 내 단지만 따로 보충하게 나눴습니다.</p>
+    <p>미리 받아 두던 지도 경계는 기간을 빼고 깎아 두어 화면이 부르는 값과 달랐습니다. 헛돌고 있었습니다. 읍면동 목록과 단지 목록도 여섯 시간 담아 둡니다.</p>
+    <pre class="prompt">최초 접속 속도 더 줄여줘</pre>
   </div>
 </section>
 
 <section class="band alt">
   <div class="wrap">
-    <p class="eyebrow">둘</p>
-    <h2>미리 받아 두던 값이 화면이 부르는 값과 달랐습니다</h2>
-    <p>
-      서버는 기동할 때 지도 경계를 미리 깎아 둡니다. 그런데 <b>기간을 빼고</b> 깎아 두고
-      있었습니다 — 화면은 늘 기간을 붙여 부르므로 <b>다른 것으로 쳐서 헛돌았습니다.</b>
-      시도 경계와 기본 지역 읍면동은 아예 대상도 아니었습니다.
-    </p>
-    <p>이제 <b>화면이 부르는 세 가지를 똑같은 기간으로</b> 받아 둡니다.</p>
+    <p class="eyebrow"><span class="no">2</span>본 파일 / 바뀐 파일</p>
+    <ul class="files">
+      <li><span class="repo">sj-lab-estate-web</span>EstateMap.js · CLAUDE.md</li>
+      <li><span class="repo">sj-lab-estate</span>EstateController.java · EstateService.java · EstateMapper.java · EstateMapper.xml · CLAUDE.md</li>
+    </ul>
+    <div class="flow">
+      <div class="frow"><span class="fk">연관 API</span><span class="fv">GET /estate/{type}/map/regions · /map/complexes · /regions/emd · /complexes</span></div>
+      <div class="frow"><span class="fk">미리 받아 두는 것</span><span class="fv">시도 경계 · 기본 지역 시군구와 읍면동 · 강남구 단지 목록</span></div>
+    </div>
   </div>
 </section>
 
 <section class="band">
   <div class="wrap">
-    <p class="eyebrow">셋</p>
-    <h2>지역을 고르면 바로 부르는 둘을 담아 둡니다</h2>
-    <p>
-      읍면동 목록과 단지 목록입니다. 990만 건에서 그 지역만 추려 묶는 일이라 <b>수집이 돌 때만</b>
-      바뀌는 값인데 매번 다시 계산하고 있었습니다. 6시간 담아 두고, 화면 기본 지역(강남구)은
-      기동할 때 미리 받아 둡니다.
-    </p>
-    <dl class="facts">
-      <div><dt>처음 보는 지역(분당)</dt><dd class="ok">1072 · 2029ms → 14 · 113ms</dd></div>
-      <div><dt>기본 지역(강남)</dt><dd class="ok">기동 때 미리 받아 둠</dd></div>
-      <div><dt>검색어가 붙은 조회</dt><dd class="warn">담지 않음(캐시가 불어남)</dd></div>
-      <div><dt>남은 몫</dt><dd class="warn">새 화면 핀 0.5초(질의 자체)</dd></div>
-    </dl>
+    <p class="eyebrow"><span class="no">3</span>구현한 내용</p>
+    <ul class="checks">
+      <li class="done">화면 영역 핀은 다 함께 쓰고 내 단지만 따로 보충합니다.</li>
+      <li class="done">같은 화면을 두 번 받던 것을 없앴습니다. 목록이 늦게 와도 다시 받지 않습니다.</li>
+      <li class="done">미리 받아 두는 지도 경계를 화면이 부르는 기간과 똑같이 맞췄습니다.</li>
+      <li class="done">시도 경계와 기본 지역 읍면동도 미리 받아 둡니다.</li>
+      <li class="done">읍면동 목록과 단지 목록을 여섯 시간 담아 둡니다.</li>
+      <li class="todo">새 화면 핀 0.5초는 그대로입니다. 질의 자체에 드는 시간입니다.</li>
+    </ul>
+  </div>
+</section>
+
+<section class="band alt">
+  <div class="wrap">
+    <p class="eyebrow"><span class="no">4</span>건드리지 않은 것</p>
+    <div class="flow">
+      <div class="frow"><span class="fk">검색어가 붙은 조회</span><span class="fv">담아 두지 않습니다. 캐시가 끝없이 불어납니다.</span></div>
+      <div class="frow"><span class="fk">핀 질의 자체</span><span class="fv">SQL 은 그대로입니다. 부르는 방식만 바꿨습니다.</span></div>
+      <div class="frow"><span class="fk">화면 그리기</span><span class="fv">지도 그리는 코드는 손대지 않았습니다.</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap">
+    <p class="eyebrow"><span class="no">5</span>예외 처리</p>
+    <div class="flow">
+      <div class="frow"><span class="fk">담아 둔 값이 없으면</span><span class="fv">그 자리에서 계산합니다. 느릴 뿐 실패하지 않습니다.</span></div>
+      <div class="frow"><span class="fk">로그인 전</span><span class="fv">내 단지 보충을 아예 부르지 않습니다.</span></div>
+      <div class="frow"><span class="fk">상한에 잘리면</span><span class="fv">빠진 내 단지만 따로 받아 채웁니다.</span></div>
+      <div class="frow"><span class="fk">기한이 지나면</span><span class="fv">가진 값을 먼저 주고 갱신은 뒤에서 합니다.</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="band alt">
+  <div class="wrap">
+    <p class="eyebrow"><span class="no">6</span>확인한 것</p>
+    <ul class="checks">
+      <li class="done">모든 요청이 끝나는 시각 1900ms → 287ms.</li>
+      <li class="done">지도 경계 3종 2.0 · 2.7 · 2.3초 → 16 · 4 · 6ms.</li>
+      <li class="done">처음 보는 지역(분당) 1072 · 2029ms → 14 · 113ms.</li>
+      <li class="done">핀 요청 2번 → 1번.</li>
+      <li class="done">콘솔 오류 0건.</li>
+    </ul>
   </div>
 </section>
 </div>
@@ -14944,11 +15170,11 @@ response = requests.get("https://api.sj-lab.co.kr/open-api/v1/convenience-store"
       <span>2026-12-09</span>
       <span>전세가율 · 신고가</span>
     </div>
-    <h1>전세가율과 "신고가 · 직전 대비" 를 보여 줍니다</h1>
-    <p class="plainline">이미 받아 두고도 <b>엮어 쓰지 않던</b> 두 자료를 붙였습니다 — 새로 받아 오는 것은 없습니다</p>
+    <h1>전세가율 · 신고가 표시 추가</h1>
+    <p class="plainline">이미 받아 두고도 엮어 쓰지 않던 두 자료를 붙였습니다. 새로 받아 오는 것은 없습니다.</p>
     <dl class="facts">
-      <div><dt>전세가율(은마 31평)</dt><dd class="ok">매매 33억 · 전세 6.8억 → <b>21%</b> · 갭 26억</dd></div>
-      <div><dt>월세 환산</dt><dd class="ok">보증금 2억 + 월세 165만 → 전세로 치면 6억</dd></div>
+      <div><dt>전세가율(은마 31평)</dt><dd class="ok">매매 33억 · 전세 6.8억 → 21% · 갭 26억</dd></div>
+      <div><dt>월세 환산</dt><dd class="ok">보증금 2억 + 월세 165만 → 전세로 6억</dd></div>
       <div><dt>거래 배지</dt><dd class="ok">500건에 신고가 56 · ▲260 · ▼190</dd></div>
       <div><dt>휴대폰 · 오류</dt><dd class="ok">360~1500px 넘침 0 · 오류 0건</dd></div>
     </dl>
@@ -14957,54 +15183,74 @@ response = requests.get("https://api.sj-lab.co.kr/open-api/v1/convenience-store"
 
 <section class="band">
   <div class="wrap">
-    <p class="eyebrow">하나</p>
-    <h2>전세를 끼면 얼마가 드는지가 한눈에 보입니다</h2>
-    <p>
-      매매와 전월세 자료를 <b>이미 둘 다 받아 두고도 따로따로</b> 보여 주고 있었습니다. 같은
-      평형·같은 기간의 두 평균을 나누기만 하면 <b>"얼마를 들고 들어가야 하나"</b>가 바로 보입니다.
-    </p>
-    <div class="flow">
-      <div class="frow"><span class="fk">전세가율</span><span class="fv">전세 보증금이 매매가의 몇 %인가</span></div>
-      <div class="frow"><span class="fk">갭(차액)</span><span class="fv">전세를 끼고 살 때 <b>실제로 드는 돈</b></span></div>
-    </div>
-    <p class="plainline">
-      평균은 <b>건수로 가중</b>합니다 — 달마다 거래 수가 달라, 그냥 평균 내면 한 건뿐인 달에
-      끌려갑니다.
-    </p>
+    <p class="eyebrow"><span class="no">1</span>뭐 했는지</p>
+    <p>매매와 전월세 자료를 이미 둘 다 받아 두고도 따로 보여 주고 있었습니다. 같은 평형, 같은 기간의 두 평균을 나누면 전세를 끼고 살 때 얼마가 드는지 바로 보입니다.</p>
+    <p>월세는 보증금만 보면 전세보다 훨씬 싸 보여 나란히 둘 수 없어, 전세로 환산한 금액을 함께 적습니다.</p>
+    <p>거래 내역은 숫자 나열이라 비싼지 싼지 보이지 않았습니다. 신고가와 직전 거래 대비를 붙였습니다.</p>
+    <pre class="prompt">이어서 진행해줘</pre>
   </div>
 </section>
 
 <section class="band alt">
   <div class="wrap">
-    <p class="eyebrow">둘</p>
-    <h2>월세도 "전세로 치면 얼마" 를 함께 적습니다</h2>
-    <p>
-      월세는 보증금만 보면 전세보다 훨씬 싸 보여 <b>나란히 둘 수가 없습니다.</b> 그래서 전월세
-      거래 내역의 월세 줄에 전세로 환산한 금액을 붙입니다.
-    </p>
-    <p class="plainline">
-      <b>이 값은 가정입니다.</b> 전세와 월세를 바꾸는 비율은 원천 자료에 없어 <b>연 5%</b>를
-      썼고, 화면에 그렇게 밝혀 적습니다 — 평형을 환산하며 전용 면적을 함께 적어 두는 것과
-      같은 규칙입니다. 숨기고 쓰면 원천 숫자로 오해합니다.
-    </p>
+    <p class="eyebrow"><span class="no">2</span>본 파일 / 바뀐 파일</p>
+    <ul class="files">
+      <li><span class="repo">sj-lab-estate-web</span>ComplexDetail.js · CLAUDE.md</li>
+      <li><span class="repo">sj-lab-estate</span>CLAUDE.md</li>
+      <li><span class="repo">sj-lab</span>docs/system-architecture.md</li>
+    </ul>
+    <div class="flow">
+      <div class="frow"><span class="fk">연관 API</span><span class="fv">새 API 없음. 이미 있는 단지 조회 네 가지를 그대로 씁니다</span></div>
+      <div class="frow"><span class="fk">가정한 값</span><span class="fv">전세와 월세를 바꾸는 비율 연 5% (원천에 없습니다)</span></div>
+    </div>
   </div>
 </section>
 
 <section class="band">
   <div class="wrap">
-    <p class="eyebrow">셋</p>
-    <h2>거래마다 "신고가" 와 "직전 대비" 가 붙습니다</h2>
-    <p>
-      거래 내역이 숫자 나열이라 <b>이게 비싼 건지 싼 건지</b> 보이지 않았습니다. 그때까지 중
-      가장 높으면 <b>신고가</b>, 직전 거래와 견준 값은 <b>▲ 4.8% · ▼ 1.9%</b> 로 붙입니다
-      (오름 빨강 · 내림 파랑).
-    </p>
-    <dl class="facts">
-      <div><dt>전월세</dt><dd class="ok">전세끼리만 견줌(월세와 섞으면 "폭락" 으로 보임)</dd></div>
-      <div><dt>"신고가" 의 범위</dt><dd class="warn">받아 둔 기록(최근 500건) 안에서 — 말풍선에 적음</dd></div>
-      <div><dt>가장 오래된 한 건</dt><dd class="warn">견줄 것이 없어 아무것도 붙이지 않음</dd></div>
-      <div><dt>서버</dt><dd class="ok">바뀌지 않음(새 API 없음)</dd></div>
-    </dl>
+    <p class="eyebrow"><span class="no">3</span>구현한 내용</p>
+    <ul class="checks">
+      <li class="done">전세가율과 갭을 단지 상세에 넣었습니다.</li>
+      <li class="done">평균은 건수로 가중합니다. 한 건뿐인 달에 끌려가지 않습니다.</li>
+      <li class="done">월세 줄에 전세로 환산한 금액을 붙였습니다. 가정이라고 화면에 적습니다.</li>
+      <li class="done">거래마다 신고가와 직전 대비를 붙였습니다. 오름은 빨강, 내림은 파랑입니다.</li>
+      <li class="done">전월세는 전세끼리만 견줍니다.</li>
+    </ul>
+  </div>
+</section>
+
+<section class="band alt">
+  <div class="wrap">
+    <p class="eyebrow"><span class="no">4</span>건드리지 않은 것</p>
+    <div class="flow">
+      <div class="frow"><span class="fk">서버 쪽</span><span class="fv">바뀌지 않았습니다. 새 API 가 없습니다.</span></div>
+      <div class="frow"><span class="fk">가장 오래된 한 건</span><span class="fv">견줄 것이 없어 아무것도 붙이지 않습니다.</span></div>
+      <div class="frow"><span class="fk">원천 숫자</span><span class="fv">환산값과 원천값을 섞지 않고 따로 적습니다.</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap">
+    <p class="eyebrow"><span class="no">5</span>예외 처리</p>
+    <div class="flow">
+      <div class="frow"><span class="fk">전세 거래가 없으면</span><span class="fv">전세가율을 적지 않습니다. 0%로 적으면 틀린 정보가 됩니다.</span></div>
+      <div class="frow"><span class="fk">매매 거래가 없으면</span><span class="fv">같습니다. 그 칸만 빠집니다.</span></div>
+      <div class="frow"><span class="fk">신고가의 범위</span><span class="fv">받아 둔 기록 500건 안에서입니다. 말풍선에 그렇게 적습니다.</span></div>
+      <div class="frow"><span class="fk">직전 거래가 없으면</span><span class="fv">배지를 붙이지 않습니다.</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="band alt">
+  <div class="wrap">
+    <p class="eyebrow"><span class="no">6</span>확인한 것</p>
+    <ul class="checks">
+      <li class="done">은마 31평 매매 33억 · 전세 6.8억 → 전세가율 21% · 갭 26억.</li>
+      <li class="done">보증금 2억 + 월세 165만 → 전세로 6억.</li>
+      <li class="done">거래 500건에 신고가 56 · ▲260 · ▼190.</li>
+      <li class="done">화면 폭 360~1500 가로 넘침 0 · 콘솔 오류 0건.</li>
+    </ul>
   </div>
 </section>
 </div>
@@ -15018,101 +15264,91 @@ response = requests.get("https://api.sj-lab.co.kr/open-api/v1/convenience-store"
       <span>2026-12-09</span>
       <span>학교 레이어</span>
     </div>
-    <h1>지도에 학교(학군)를 켤 수 있게 했습니다</h1>
-    <p class="plainline">집을 고르는 <b>1순위 조건</b>인데 지도에 그 정보가 하나도 없었습니다</p>
+    <h1>학교 레이어 추가</h1>
+    <p class="plainline">집을 고르는 1순위 조건인데 지도에 그 정보가 하나도 없었습니다.</p>
     <dl class="facts">
-      <div><dt>새로 받는 것</dt><dd class="ok">전국 초·중·고 위치(공공데이터, 좌표 포함)</dd></div>
-      <div><dt>받는 때</dt><dd class="ok">매일 03:40 · 손으로도 부를 수 있음</dd></div>
-      <div><dt>화면</dt><dd class="ok">"주변시설" 에 <b>학교</b> 단추 + 새 아이콘</dd></div>
-      <div><dt>남은 것</dt><dd class="warn">포털 활용신청 하나(표 만들기는 끝)</dd></div>
+      <div><dt>새로 받는 것</dt><dd class="ok">전국 초·중·고 위치(좌표 포함)</dd></div>
+      <div><dt>받는 때</dt><dd class="ok">매일 03:40 · 손으로도 가능</dd></div>
+      <div><dt>화면</dt><dd class="ok">주변시설에 학교 버튼 + 새 아이콘</dd></div>
+      <div><dt>남은 것</dt><dd class="warn">포털 활용신청 하나</dd></div>
     </dl>
   </div>
 </header>
 
 <section class="band">
   <div class="wrap">
-    <p class="eyebrow">하나</p>
-    <h2>먼저 "지금 있는 것" 부터 세어 봤습니다</h2>
-    <p>
-      지도에 쓸 수 있는 자료는 <b>이미 켜 둔 6종이 전부</b>였습니다(편의점 · 버스정류장 · 약국 ·
-      병원 · 관공서 · CCTV). 남은 하나는 전국에 <b>4천 개뿐</b>이라 한 화면에 0~1개입니다 —
-      켜도 "안 나온다" 가 됩니다.
-    </p>
-    <p class="plainline">
-      그래서 새로 받아야 하는데, 그중 부동산에서 값어치가 가장 큰 것이 <b>학교</b>입니다.
-      원천이 <b>위도·경도를 함께 주므로</b> 주소를 좌표로 바꾸는 일도 필요 없습니다
-      (아파트 단지 좌표와 다른 점입니다).
-    </p>
+    <p class="eyebrow"><span class="no">1</span>뭐 했는지</p>
+    <p>지도에 쓸 수 있는 자료는 이미 켜 둔 6종이 전부였습니다. 편의점과 버스정류장, 약국, 병원, 관공서, CCTV 입니다. 새로 받아야 하는데 그중 부동산에서 값이 가장 큰 것이 학교입니다. 원천이 위도와 경도를 함께 주므로 주소를 좌표로 바꾸는 일도 필요 없습니다. 아파트 단지 좌표와 다른 점입니다.</p>
+    <p>처음에는 원천 설명대로 매월 한 번만 받게 했다가 매일 03:40 으로 바꿨습니다. 1만 2천 건이라 받는 값이 싸고, 늦게 알아채는 것보다 매일 보는 쪽이 낫습니다.</p>
+    <pre class="prompt">지도에 쓸만한 공공데이터 더 있는지 보고 괜찮은거 추가해줘</pre>
   </div>
 </section>
 
 <section class="band alt">
   <div class="wrap">
-    <p class="eyebrow">둘</p>
-    <h2>학교 하나 때문에 주변시설이 통째로 꺼지지 않게 했습니다</h2>
-    <p>
-      학교 표는 <b>나중에 생긴 것</b>이라 아직 없을 수 있습니다. 나머지 6종과 묶어서 확인하면
-      <b>다 같이 꺼집니다</b> — 따로 봅니다.
-    </p>
+    <p class="eyebrow"><span class="no">2</span>본 파일 / 바뀐 파일</p>
+    <ul class="files">
+      <li><span class="repo">sj-lab</span>db/map/map_school.sql(새 파일) · db/README.md · docs/system-architecture.md</li>
+      <li><span class="repo">sj-lab-scheduler</span>SchoolInfoDto.java(새 파일) · ApisDataSchedulerController.java · ApisDataService(+Impl).java · ApisDataMapper.java · ApisDataApi.xml · CLAUDE.md</li>
+      <li><span class="repo">sj-lab-estate</span>EstateController.java · EstateService.java · EstateMapper.java · EstateMapper.xml · CLAUDE.md</li>
+      <li><span class="repo">sj-lab-estate-web</span>App.js · FacilityLayers.js · school.png(새 파일) · CLAUDE.md</li>
+    </ul>
     <div class="flow">
-      <div class="frow"><span class="fk">표가 없을 때</span><span class="fv">그 <b>단추만</b> 사라짐 · 나머지 6종 그대로</span></div>
-      <div class="frow"><span class="fk">표를 만든 뒤</span><span class="fv">60초 안에 <b>다시 켜기 없이</b> 나타남</span></div>
+      <div class="frow"><span class="fk">새 API</span><span class="fv">GET /scheduler/apis/school/list</span></div>
+      <div class="frow"><span class="fk">연관 표</span><span class="fv">map.school (새 표)</span></div>
+      <div class="frow"><span class="fk">원천</span><span class="fv">공공데이터포털 전국초중등학교위치표준데이터</span></div>
     </div>
-    <p class="plainline">
-      눌러도 아무것도 안 나오는 단추를 두지 않으려고, <b>지금 켤 수 있는 종류를 서버가 알려
-      주고</b> 화면은 그 목록만 그립니다.
-    </p>
   </div>
 </section>
 
 <section class="band">
   <div class="wrap">
-    <p class="eyebrow">셋</p>
-    <h2>미리 막아 둔 것</h2>
-    <dl class="facts">
-      <div><dt>폐교</dt><dd class="ok">지우지 않고 화면에서만 거름(되살릴 길을 남긴다)</dd></div>
-      <div><dt>다시 받을 때</dt><dd class="ok">빈 값이 기존 주소·좌표를 지우지 않게</dd></div>
-      <div><dt>항목 이름이 바뀌면</dt><dd class="ok">후보를 여럿 두고 <b>받은 이름을 로그에 한 번</b> 적음</dd></div>
-      <div><dt>이름 표기</dt><dd class="ok">"대치초등학교 초등학교" 가 되지 않게</dd></div>
-    </dl>
-    <p class="plainline">
-      확인: 표가 없을 때 <b>약국과 섞어 불러도 약국 263개 정상</b> · 화면에 학교 단추 없음 ·
-      표가 생긴 상황을 흉내 내면 <b>단추와 아이콘 정상</b> · 콘솔 오류 0건.
-    </p>
+    <p class="eyebrow"><span class="no">3</span>구현한 내용</p>
+    <ul class="checks">
+      <li class="done">학교 표와 수집을 만들었습니다. 매일 03:40 에 받고 손으로도 돌립니다.</li>
+      <li class="done">주변시설에 학교 버튼과 아이콘을 넣었습니다.</li>
+      <li class="done">학교 표만 따로 확인합니다. 나머지 6종과 묶지 않았습니다.</li>
+      <li class="done">지금 켤 수 있는 종류를 서버가 알려 주고 화면은 그 목록만 그립니다.</li>
+      <li class="done">넣을 때 새로 생긴 곳과 원래 있던 곳을 갈라 셉니다.</li>
+      <li class="done">원천 주소를 코드가 아니라 설정값으로 뺐습니다.</li>
+      <li class="todo">포털 활용신청이 아직입니다. 그전에는 수집이 0건으로 끝납니다.</li>
+    </ul>
   </div>
 </section>
 
 <section class="band alt">
   <div class="wrap">
-    <p class="eyebrow">넷</p>
-    <h2>날마다 받고, 늘어난 곳만 셉니다</h2>
-    <p>
-      처음에는 원천 설명대로 <b>매월 한 번</b>만 받게 했는데 <b>매일 03:40</b> 으로 바꿨습니다
-      — 1만 2천 건이라 받는 값이 싸고, 늦게 알아채는 것보다 매일 보는 쪽이 낫습니다.
-    </p>
+    <p class="eyebrow"><span class="no">4</span>건드리지 않은 것</p>
     <div class="flow">
-      <div class="frow"><span class="fk">원천의 한계</span><span class="fv">"달라진 것만" 받는 조건이 <b>없다</b> → 날마다 전부 받아 덮어쓴다</span></div>
-      <div class="frow"><span class="fk">그래서</span><span class="fv">넣을 때 <b>새로 생긴 곳과 원래 있던 곳을 갈라 센다</b> → 로그의 "새로 들어온 곳 N곳"</span></div>
+      <div class="frow"><span class="fk">나머지 6종</span><span class="fv">확인 방법도 동작도 그대로입니다.</span></div>
+      <div class="frow"><span class="fk">폐교</span><span class="fv">표에서 지우지 않고 보여 줄 때만 거릅니다. 다시 열 수 있습니다.</span></div>
+      <div class="frow"><span class="fk">기존 좌표·주소</span><span class="fv">다시 받을 때 빈 값이 기존 값을 지우지 않게 했습니다.</span></div>
     </div>
-    <p class="plainline">
-      전체 건수만 찍으면 <b>매일 같은 숫자</b>라 아무것도 알려 주지 않습니다.
-      주소도 코드가 아니라 <b>설정값</b>으로 뺐습니다 — 공공데이터 주소는 개편 때 바뀝니다.
-    </p>
   </div>
 </section>
 
 <section class="band">
   <div class="wrap">
-    <p class="eyebrow">다섯</p>
-    <h2>남은 것은 포털 활용신청 하나입니다</h2>
+    <p class="eyebrow"><span class="no">5</span>예외 처리</p>
     <div class="flow">
-      <div class="frow"><span class="fk">표 만들기</span><span class="fv"><b>끝났습니다</b> — 서비스가 <b>다시 켜지 않고</b> 학교를 알아봤습니다</span></div>
-      <div class="frow"><span class="fk">활용신청</span><span class="fv">"전국초중등학교위치표준데이터" — <b>아직입니다</b>(자동승인)</span></div>
+      <div class="frow"><span class="fk">표가 없을 때</span><span class="fv">그 버튼만 사라지고 나머지 6종은 그대로입니다.</span></div>
+      <div class="frow"><span class="fk">표를 만든 뒤</span><span class="fv">60초 안에 다시 켜기 없이 나타납니다.</span></div>
+      <div class="frow"><span class="fk">항목 이름이 바뀌면</span><span class="fv">후보를 여럿 두고 실제로 받은 이름을 로그에 적습니다.</span></div>
+      <div class="frow"><span class="fk">이름이 겹치면</span><span class="fv">'대치초등학교 초등학교' 가 되지 않게 적습니다.</span></div>
+      <div class="frow"><span class="fk">활용신청 전</span><span class="fv">수집이 0건으로 끝납니다. 오류로 멈추지 않습니다.</span></div>
     </div>
-    <p class="plainline">
-      같은 계열의 다른 데이터로 견줘 봤습니다 — <b>신청한 것은 200, 신청하지 않은 것은 본문 없는
-      403</b> 입니다. 지금 학교 주소가 받는 응답이 그 403 입니다. <b>키는 쓰던 것 그대로</b> 입니다.
-    </p>
+  </div>
+</section>
+
+<section class="band alt">
+  <div class="wrap">
+    <p class="eyebrow"><span class="no">6</span>확인한 것</p>
+    <ul class="checks">
+      <li class="done">표가 없을 때 약국과 섞어 불러도 약국 263개가 정상으로 나옵니다.</li>
+      <li class="done">그때 화면에 학교 버튼이 없습니다.</li>
+      <li class="done">표가 생긴 상황을 흉내 내면 버튼과 아이콘이 정상입니다.</li>
+      <li class="done">콘솔 오류 0건.</li>
+    </ul>
   </div>
 </section>
 </div>
@@ -15126,84 +15362,88 @@ response = requests.get("https://api.sj-lab.co.kr/open-api/v1/convenience-store"
       <span>2026-12-09</span>
       <span>학교 수집</span>
     </div>
-    <h1>학교 1만 2천 곳이 지도에 올라왔습니다</h1>
-    <p class="plainline">활용신청을 마치고 수집을 돌렸습니다 — <b>한 번에, 빈 칸 없이</b> 들어왔습니다</p>
+    <h1>학교 12,004곳 첫 수집</h1>
+    <p class="plainline">활용신청을 마치고 수집을 돌렸습니다. 한 번에, 빈 칸 없이 들어왔습니다.</p>
     <dl class="facts">
       <div><dt>받은 학교</dt><dd class="ok">12,004곳 (초 6,286 · 중 3,316 · 고 2,402)</dd></div>
-      <div><dt>좌표</dt><dd class="ok">12,004곳 — 하나도 빠지지 않음</dd></div>
+      <div><dt>좌표</dt><dd class="ok">12,004곳 모두 들어옴</dd></div>
       <div><dt>걸린 시간</dt><dd class="ok">10초 (12쪽)</dd></div>
-      <div><dt>화면</dt><dd class="ok">아파트 말풍선과 <b>함께</b> 보임 · 가로 넘침 0 · 콘솔 오류 0</dd></div>
+      <div><dt>화면</dt><dd class="ok">가로 넘침 0 · 콘솔 오류 0</dd></div>
     </dl>
   </div>
 </header>
 
 <section class="band">
   <div class="wrap">
-    <p class="eyebrow">하나</p>
-    <h2>활용신청 단추가 숨어 있었습니다</h2>
-    <p>
-      포털 페이지 맨 아래 "활용 정보" 칸이 처음에는 <b>"그리드"</b> 쪽으로 열려 있습니다 —
-      <b>"오픈 API" 로 바꿔야</b> 단추가 나오고, 로그인도 해야 합니다.
-    </p>
+    <p class="eyebrow"><span class="no">1</span>뭐 했는지</p>
+    <p>활용신청 버튼은 포털 페이지 맨 아래 활용 정보 칸에 있었습니다. 오픈 API 로 바꿔야 나오고 로그인도 해야 합니다.</p>
+    <p>신청을 마쳤는데도 거절이 계속 왔습니다. 활용신청은 계정마다 따로 걸리는데 신청한 계정이 예비 키 쪽이었습니다. 한 건만 불러 보고 되는 키를 골라 쓰게 했습니다.</p>
+    <p>짐작으로 적어 둔 항목 이름도 여럿 어긋나 있었습니다. 포털 명세를 그대로 확인해 고쳤습니다. 안 고쳤으면 값만 조용히 비어서 들어올 뻔했습니다.</p>
+    <pre class="prompt">활용신청 했어 수집 돌려줘</pre>
   </div>
 </section>
 
 <section class="band alt">
   <div class="wrap">
-    <p class="eyebrow">둘</p>
-    <h2>주 키로는 거절, 예비 키로는 통과했습니다</h2>
-    <p>
-      신청을 마쳤는데도 거절이 계속 왔습니다. <b>활용신청은 계정마다 따로</b> 걸리는데,
-      신청한 계정이 <b>예비 키 쪽</b>이었습니다.
-    </p>
+    <p class="eyebrow"><span class="no">2</span>본 파일 / 바뀐 파일</p>
+    <ul class="files">
+      <li><span class="repo">sj-lab-scheduler</span>ApisDataSchedulerController.java · ApisDataServiceImpl.java · CctvStartupRunner.java · CLAUDE.md</li>
+      <li><span class="repo">sj-lab</span>history/history_v4.79.md · history/web/*</li>
+    </ul>
     <div class="flow">
-      <div class="frow"><span class="fk">그래서</span><span class="fv">한 건만 불러 보고 <b>되는 키를 골라</b> 쓴다</span></div>
-      <div class="frow"><span class="fk">왜</span><span class="fv">키를 못 박아 두면 이 일이 <b>"수집 0건"</b> 으로만 보여 원인을 못 찾는다</span></div>
+      <div class="frow"><span class="fk">부른 API</span><span class="fv">GET /scheduler/apis/school/list</span></div>
+      <div class="frow"><span class="fk">연관 표</span><span class="fv">map.school</span></div>
+      <div class="frow"><span class="fk">고친 항목 이름</span><span class="fv">fondType · bnhhSe · fondDate · cddcNm · edcSportNm</span></div>
     </div>
   </div>
 </section>
 
 <section class="band">
   <div class="wrap">
-    <p class="eyebrow">셋</p>
-    <h2>항목 이름이 뜻과 달랐습니다</h2>
-    <p>
-      짐작으로 적어 둔 이름이 여럿 어긋나 있었습니다. 포털 명세를 그대로 확인해 고쳤습니다 —
-      <b>안 고쳤으면 값만 조용히 비어서</b> 들어올 뻔했습니다.
-    </p>
+    <p class="eyebrow"><span class="no">3</span>구현한 내용</p>
+    <ul class="checks">
+      <li class="done">학교 12,004곳을 받았습니다. 초 6,286 · 중 3,316 · 고 2,402 입니다.</li>
+      <li class="done">한 건만 불러 보고 되는 키를 골라 쓰게 했습니다.</li>
+      <li class="done">항목 이름 다섯 가지를 포털 명세대로 고쳤습니다.</li>
+      <li class="done">띄울 때 CCTV 를 함께 받지 않도록 끌 수 있게 했습니다. 기본은 켜짐입니다.</li>
+      <li class="done">한 번 더 불러 날마다 돌 때의 모습을 확인했습니다.</li>
+    </ul>
+  </div>
+</section>
+
+<section class="band alt">
+  <div class="wrap">
+    <p class="eyebrow"><span class="no">4</span>건드리지 않은 것</p>
     <div class="flow">
-      <div class="frow"><span class="fk">설립형태</span><span class="fv">짐작 <code>establishmentType</code> → 실제 <b><code>fondType</code></b></span></div>
-      <div class="frow"><span class="fk">본교분교</span><span class="fv">짐작 <code>mainBranchSe</code> → 실제 <b><code>bnhhSe</code></b></span></div>
-      <div class="frow"><span class="fk">설립일자</span><span class="fv">짐작 <code>establishDate</code> → 실제 <b><code>fondDate</code></b></span></div>
-      <div class="frow"><span class="fk">교육청명</span><span class="fv">짐작 <code>edofcNm</code> → 실제 <b><code>cddcNm</code></b> · 지원청은 <b><code>edcSportNm</code></b></span></div>
+      <div class="frow"><span class="fk">CCTV 기본 동작</span><span class="fv">기본값이 켜짐이라 평소 동작은 그대로입니다.</span></div>
+      <div class="frow"><span class="fk">다른 수집</span><span class="fv">건드리지 않았습니다. 학교만 손으로 돌렸습니다.</span></div>
+      <div class="frow"><span class="fk">거래 자료</span><span class="fv">읽지도 쓰지도 않았습니다.</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap">
+    <p class="eyebrow"><span class="no">5</span>예외 처리</p>
+    <div class="flow">
+      <div class="frow"><span class="fk">주 키가 거절되면</span><span class="fv">예비 키로 넘어갑니다. 한 건만 먼저 불러 봅니다.</span></div>
+      <div class="frow"><span class="fk">두 키 모두 안 되면</span><span class="fv">0건으로 끝나고 로그에 남습니다. 멈추지 않습니다.</span></div>
+      <div class="frow"><span class="fk">항목 이름이 어긋나면</span><span class="fv">후보를 여럿 두고 받은 이름을 로그에 적습니다.</span></div>
+      <div class="frow"><span class="fk">이미 있는 학교</span><span class="fv">덮어씁니다. 빈 값이 기존 주소와 좌표를 지우지 않습니다.</span></div>
     </div>
   </div>
 </section>
 
 <section class="band alt">
   <div class="wrap">
-    <p class="eyebrow">넷</p>
-    <h2>매일 돌 때의 모습도 확인했습니다</h2>
-    <p>바로 한 번 더 불러 봤습니다.</p>
-    <div class="flow">
-      <div class="frow"><span class="fk">첫 번째</span><span class="fv">새로 들어온 곳 <b>12,004곳</b> · 이미 있던 곳 0곳</span></div>
-      <div class="frow"><span class="fk">두 번째</span><span class="fv">새로 들어온 곳 <b>0곳</b> · 이미 있던 곳 12,004곳 — 날마다 보게 될 모습</span></div>
-    </div>
-    <p class="plainline">
-      날마다 전부 받아 덮어쓰지만 <b>오늘 늘어난 학교가 몇 곳인지</b>는 이 숫자로 바로 보입니다.
-    </p>
-  </div>
-</section>
-
-<section class="band">
-  <div class="wrap">
-    <p class="eyebrow">다섯</p>
-    <h2>CCTV 기동 수집을 끌 수 있게 했습니다</h2>
-    <p>
-      수집 하나만 손으로 돌리려고 잠깐 띄웠는데 <b>CCTV 까지 함께 받아 운영 DB 에 쓰는 것은
-      뜻밖의 일</b>입니다(개발·운영이 같은 DB 입니다). 이번에는 끄고 돌렸습니다.
-      <b>기본값은 켜짐</b>이라 평소 동작은 그대로입니다.
-    </p>
+    <p class="eyebrow"><span class="no">6</span>확인한 것</p>
+    <ul class="checks">
+      <li class="done">12,004곳 모두 좌표가 들어왔습니다.</li>
+      <li class="done">걸린 시간 10초 · 12쪽.</li>
+      <li class="done">첫 번째는 새로 들어온 곳 12,004 · 이미 있던 곳 0 입니다.</li>
+      <li class="done">두 번째는 새로 0 · 이미 있던 곳 12,004 입니다. 날마다 보게 될 모습입니다.</li>
+      <li class="done">화면 가로 넘침 0 · 콘솔 오류 0건.</li>
+    </ul>
   </div>
 </section>
 </div>
@@ -15217,73 +15457,88 @@ response = requests.get("https://api.sj-lab.co.kr/open-api/v1/convenience-store"
       <span>2026-12-09</span>
       <span>주변 환경</span>
     </div>
-    <h1>단지마다 "가장 가까운 학교" 가 보입니다</h1>
-    <p class="plainline">레이어를 늘리기 전에 <b>이미 가진 데이터로 할 수 있는 일</b>을 먼저 했습니다</p>
+    <h1>단지 주변 환경 표시 추가</h1>
+    <p class="plainline">레이어를 늘리기 전에 이미 가진 데이터로 할 수 있는 일을 먼저 했습니다.</p>
     <dl class="facts">
-      <div><dt>새로 받은 데이터</dt><dd class="ok">없음 — 이미 DB 에 있는 좌표로 거리만 잼</dd></div>
-      <div><dt>보이는 것</dt><dd class="ok">초·중·고 · 버스정류장 · 편의점 · 약국 · 병원 · 관공서의 <b>이름과 거리</b></dd></div>
+      <div><dt>새로 받은 데이터</dt><dd class="ok">없음 · 가진 좌표로 거리만 잼</dd></div>
+      <div><dt>보이는 것</dt><dd class="ok">학교·버스·편의점·약국·병원·관공서의 이름과 거리</dd></div>
       <div><dt>속도</dt><dd class="ok">0.1초 (다시 보면 0.03초)</dd></div>
-      <div><dt>화면</dt><dd class="ok">360~1500 가로 넘침 0 · 콘솔 오류 0</dd></div>
+      <div><dt>화면</dt><dd class="ok">360~1500 가로 넘침 0 · 오류 0</dd></div>
     </dl>
   </div>
 </header>
 
 <section class="band">
   <div class="wrap">
-    <p class="eyebrow">하나</p>
-    <h2>무엇이 보이나</h2>
-    <div class="flow">
-      <div class="frow"><span class="fk">초등학교</span><span class="fv">서울대곡초등학교 <b>306m</b> · 도보 4분</span></div>
-      <div class="frow"><span class="fk">중학교</span><span class="fv">단국대학교사범대학부속중학교 <b>714m</b> · 도보 9분</span></div>
-      <div class="frow"><span class="fk">버스정류장</span><span class="fv">은마아파트 <b>226m</b> · 도보 3분</span></div>
-      <div class="frow"><span class="fk">병원</span><span class="fv">본디올대치한의원 <b>24m</b> · 도보 1분</span></div>
-    </div>
-    <p class="plainline">
-      학교 1만 2천 · 버스정류장 20만 · 병원 7만 8천이 <b>이미 DB 에 좌표로</b> 들어 있어
-      거리를 재기만 했습니다.
-    </p>
+    <p class="eyebrow"><span class="no">1</span>뭐 했는지</p>
+    <p>학교 1만 2천 곳과 버스정류장 20만 곳, 병원 7만 8천 곳이 이미 DB 에 좌표로 들어 있어 거리를 재기만 했습니다. 단지 상세에 가장 가까운 곳의 이름과 거리가 종류마다 한 줄씩 나옵니다.</p>
+    <p>주소는 지난달부터 있었는데 화면이 한 번도 부르지 않았습니다. 500m 안에 학교 1곳이라고만 알려 줘서 어느 학교인지 알 수 없었기 때문입니다. 이름과 학교급을 더해 붙였습니다.</p>
+    <pre class="prompt">이어서 진행해줘</pre>
   </div>
 </section>
 
 <section class="band alt">
   <div class="wrap">
-    <p class="eyebrow">둘</p>
-    <h2>사실 서버에는 반쯤 있었습니다</h2>
-    <p>
-      주소는 지난달부터 있었는데 <b>화면이 한 번도 부르지 않았습니다.</b> 들여다보니
-      쓸 수가 없는 모양이었습니다.
-    </p>
+    <p class="eyebrow"><span class="no">2</span>본 파일 / 바뀐 파일</p>
+    <ul class="files">
+      <li><span class="repo">sj-lab-estate</span>EstateMapper.xml · EstateMapper.java · EstateService.java · CLAUDE.md</li>
+      <li><span class="repo">sj-lab-estate-web</span>ComplexDetail.js · api.js · CLAUDE.md</li>
+      <li><span class="repo">sj-lab-openapi</span>catalog/api-catalog.json</li>
+      <li><span class="repo">sj-lab</span>docs/system-architecture.md</li>
+    </ul>
     <div class="flow">
-      <div class="frow"><span class="fk">종전</span><span class="fv">"500m 안에 학교 1곳" — 학교급도 이름도 없음</span></div>
-      <div class="frow"><span class="fk">지금</span><span class="fv"><b>서울대곡초등학교 306m</b> — 초·중·고를 나눠서</span></div>
+      <div class="frow"><span class="fk">연관 API</span><span class="fv">GET /estate/{type}/complexes/{aptSeq}/nearby</span></div>
+      <div class="frow"><span class="fk">연관 표</span><span class="fv">estate.apt_complex + map.school · bus_stop_info · convenience_store · pharmacy · hospital · government_office</span></div>
+      <div class="frow"><span class="fk">본 값</span><span class="fv">서울대곡초등학교 306m · 단국대부중 714m · 은마아파트 정류장 226m · 본디올대치한의원 24m</span></div>
     </div>
-    <p class="plainline">
-      개수만으로는 <b>"초등학교를 품은 아파트"</b> 인지 알 수 없습니다.
-    </p>
   </div>
 </section>
 
 <section class="band">
   <div class="wrap">
-    <p class="eyebrow">셋</p>
-    <h2>조심한 것</h2>
+    <p class="eyebrow"><span class="no">3</span>구현한 내용</p>
+    <ul class="checks">
+      <li class="done">종류마다 가장 가까운 한 곳의 이름과 거리를 돌려줍니다.</li>
+      <li class="done">초 · 중 · 고를 나눠 줍니다. 초등학교를 품은 아파트인지 보입니다.</li>
+      <li class="done">도보 시간은 분당 80m 로 환산합니다. 식은 서버 한 곳에만 둡니다.</li>
+      <li class="done">좌표 칸을 함수로 감싸지 않게 고쳤습니다. 1.7초가 0.1초가 됐습니다.</li>
+      <li class="done">공개 API 에도 열었습니다. 전체 24개가 됐습니다.</li>
+    </ul>
+  </div>
+</section>
+
+<section class="band alt">
+  <div class="wrap">
+    <p class="eyebrow"><span class="no">4</span>건드리지 않은 것</p>
     <div class="flow">
-      <div class="frow"><span class="fk">반경</span><span class="fv">가장 가까운 한 곳에는 <b>걸지 않는다</b> — 외곽 단지는 줄이 통째로 빈다</span></div>
-      <div class="frow"><span class="fk">거리</span><span class="fv"><b>직선거리</b>임을 칸 아래 적는다 · 도보 분은 서버 한 곳에서만 계산</span></div>
-      <div class="frow"><span class="fk">속도 함정</span><span class="fv">좌표 칸을 함수로 감싸면 <b>인덱스를 못 쓴다</b> — 1.7초 → <b>0.1초</b></span></div>
-      <div class="frow"><span class="fk">좌표 없음</span><span class="fv">줄이 0개면 칸 자체를 띄우지 않는다(개수만 남기면 있는 것처럼 보인다)</span></div>
+      <div class="frow"><span class="fk">새 수집</span><span class="fv">없습니다. 이미 모아 둔 자료를 읽기만 했습니다.</span></div>
+      <div class="frow"><span class="fk">반경</span><span class="fv">공개 API 에서는 열지 않았습니다. 넓히면 세는 양이 함께 늡니다.</span></div>
+      <div class="frow"><span class="fk">가장 가까운 한 곳</span><span class="fv">반경을 걸지 않습니다. 걸면 외곽 단지는 줄이 통째로 빕니다.</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap">
+    <p class="eyebrow"><span class="no">5</span>예외 처리</p>
+    <div class="flow">
+      <div class="frow"><span class="fk">좌표가 없는 단지</span><span class="fv">줄이 0개이고 칸 자체를 띄우지 않습니다.</span></div>
+      <div class="frow"><span class="fk">학교 표가 없으면</span><span class="fv">학교 세 줄만 빠집니다. 나머지는 그대로입니다.</span></div>
+      <div class="frow"><span class="fk">거리 표기</span><span class="fv">직선거리임을 칸 아래 적습니다.</span></div>
+      <div class="frow"><span class="fk">개수만 남기면</span><span class="fv">있는 것처럼 보여서 칸을 통째로 숨깁니다.</span></div>
     </div>
   </div>
 </section>
 
 <section class="band alt">
   <div class="wrap">
-    <p class="eyebrow">넷</p>
-    <h2>공개 API 에도 함께 열었습니다</h2>
-    <p>
-      로그인 없이 쓸 수 있고 응답이 아홉 줄이라 가볍습니다(공개 API 가 <b>24개</b>가 됐습니다).
-      <b>반경은 열지 않았습니다</b> — 넓히면 세는 양이 함께 늘어 밖에서 흔들 수 있습니다.
-    </p>
+    <p class="eyebrow"><span class="no">6</span>확인한 것</p>
+    <ul class="checks">
+      <li class="done">응답 0.1초. 다시 보면 0.03초.</li>
+      <li class="done">은마아파트에서 네 종류 모두 이름과 거리가 나옵니다.</li>
+      <li class="done">화면 폭 360~1500 가로 넘침 0.</li>
+      <li class="done">콘솔 오류 0건.</li>
+    </ul>
   </div>
 </section>
 </div>
@@ -15297,54 +15552,83 @@ response = requests.get("https://api.sj-lab.co.kr/open-api/v1/convenience-store"
       <span>2026-12-09</span>
       <span>되돌림</span>
     </div>
-    <h1>지하철 레이어를 만들다 멈추고 되돌렸습니다</h1>
-    <p class="plainline">배경지도에 역 이름이 이미 그려져 있어 같은 것을 또 그릴 이유가 없었습니다</p>
+    <h1>지하철 레이어 작업 취소</h1>
+    <p class="plainline">배경지도에 역 이름이 이미 그려져 있어 같은 것을 또 그릴 이유가 없었습니다.</p>
     <dl class="facts">
-      <div><dt>멈춘 이유</dt><dd class="ok">배경지도에 이미 있음(강남역 · 선릉역 …)</dd></div>
-      <div><dt>되돌린 것</dt><dd class="ok">서버 · 화면 · 문서 모두 원래대로</dd></div>
-      <div><dt>보관</dt><dd>만들어 둔 1,093역 스크립트는 <code>trash/2026-12-09/</code> 에</dd></div>
-      <div><dt>알아낸 것</dt><dd class="warn">지하철 API 는 있지만 <b>좌표가 없습니다</b></dd></div>
+      <div><dt>멈춘 이유</dt><dd class="ok">배경지도에 이미 있음</dd></div>
+      <div><dt>되돌린 것</dt><dd class="ok">서버 · 화면 · 문서 모두</dd></div>
+      <div><dt>보관</dt><dd><code>trash/2026-12-09/</code></dd></div>
+      <div><dt>알아낸 것</dt><dd class="warn">지하철 API 에 좌표가 없음</dd></div>
     </dl>
   </div>
 </header>
 
 <section class="band">
   <div class="wrap">
-    <p class="eyebrow">하나</p>
-    <h2>거의 끝냈는데 배경지도에 이미 있었습니다</h2>
-    <p>
-      전국 지하철역 1,093개를 받아 지도에 올리고 단지 "주변 환경" 에도 붙이는 작업을
-      거의 마쳤습니다. 그런데 <b>배경지도가 이미 역 이름을 그리고 있었습니다.</b>
-      같은 것을 한 번 더 그리면 화면만 복잡해져 <b>만든 것을 모두 되돌렸습니다.</b>
-    </p>
+    <p class="eyebrow"><span class="no">1</span>뭐 했는지</p>
+    <p>전국 지하철역 1,093개를 받아 지도에 올리고 단지 주변 환경에도 붙이는 작업을 거의 마쳤습니다. 그런데 배경지도가 이미 역 이름을 그리고 있었습니다. 같은 것을 한 번 더 그리면 화면만 복잡해져 만든 것을 모두 되돌렸습니다.</p>
+    <p>국토교통부 TAGO 지하철정보에 정보가 없느냐는 물음에 다시 확인했습니다. 있습니다. 다만 응답에 위도와 경도가 없어 지도에 쓸 수 없습니다. 처음에 그런 API 가 없다고 적은 것은 잘못이라 바로잡았습니다.</p>
+    <pre class="prompt">지하철 정보 주는 api가 없다고?</pre>
+  </div>
+</section>
+
+<section class="band alt">
+  <div class="wrap">
+    <p class="eyebrow"><span class="no">2</span>본 파일 / 바뀐 파일</p>
+    <ul class="files">
+      <li><span class="repo">sj-lab</span>db/README.md · trash/2026-12-09/ 로 옮김(만들어 둔 스크립트)</li>
+      <li><span class="repo">되돌림</span>sj-lab-scheduler · sj-lab-estate · sj-lab-estate-web 변경분 전부</li>
+    </ul>
     <div class="flow">
-      <div class="frow"><span class="fk">서버 · 화면</span><span class="fv">지하철 레이어 · 단추 · 준비 확인 <b>모두 원래대로</b></span></div>
-      <div class="frow"><span class="fk">문서</span><span class="fv">구조 문서도 원래대로(학교 스크립트 상태 정정만 남김)</span></div>
-      <div class="frow"><span class="fk">보관</span><span class="fv">지우지 않고 <code>trash/2026-12-09/</code> 로 옮김 — 필요하면 그대로 되살릴 수 있음</span></div>
+      <div class="frow"><span class="fk">훑어본 것</span><span class="fv">포털에서 지하철역으로 나오는 오픈 API 46개</span></div>
+      <div class="frow"><span class="fk">TAGO</span><span class="fv">역명 · 노선 · 출구별 버스 · 시간표 네 기능 모두 좌표 없음</span></div>
+      <div class="frow"><span class="fk">대전교통공사</span><span class="fv">좌표는 있으나 대전만 나옴</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap">
+    <p class="eyebrow"><span class="no">3</span>구현한 내용</p>
+    <ul class="checks">
+      <li class="done">지하철 레이어와 버튼, 준비 확인을 모두 원래대로 돌렸습니다.</li>
+      <li class="done">구조 문서도 원래대로 돌렸습니다.</li>
+      <li class="done">만들어 둔 스크립트는 지우지 않고 trash/2026-12-09/ 로 옮겼습니다.</li>
+      <li class="done">포털의 지하철 API 46개를 훑어 좌표를 주는 곳이 있는지 확인했습니다.</li>
+      <li class="todo">지도에 지하철을 올리는 일은 하지 않습니다. 배경지도에 이미 있습니다.</li>
+    </ul>
+  </div>
+</section>
+
+<section class="band alt">
+  <div class="wrap">
+    <p class="eyebrow"><span class="no">4</span>건드리지 않은 것</p>
+    <div class="flow">
+      <div class="frow"><span class="fk">학교 레이어</span><span class="fv">그대로입니다. 어제 만든 것은 되돌리지 않았습니다.</span></div>
+      <div class="frow"><span class="fk">만든 스크립트</span><span class="fv">지우지 않았습니다. 필요하면 그대로 되살립니다.</span></div>
+      <div class="frow"><span class="fk">문서 정정</span><span class="fv">학교 스크립트 상태를 바로잡은 것만 남겼습니다.</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap">
+    <p class="eyebrow"><span class="no">5</span>예외 처리</p>
+    <div class="flow">
+      <div class="frow"><span class="fk">해당 없음</span><span class="fv">되돌리는 작업이라 새로 돌아가는 기능이 없습니다.</span></div>
     </div>
   </div>
 </section>
 
 <section class="band alt">
   <div class="wrap">
-    <p class="eyebrow">둘</p>
-    <h2>지하철 API 는 있는데 좌표가 없습니다</h2>
-    <p>
-      "국토교통부(TAGO) 지하철정보에는 정보가 없나" 는 물음에 다시 확인했습니다.
-      <b>있습니다</b> — 다만 <b>지도에 쓸 수 없습니다.</b> 응답에 위도·경도가 없기 때문입니다.
-      처음에 "그런 API 가 없다" 고 적은 것은 <b>잘못이라 바로잡았습니다.</b>
-      포털에서 "지하철역" 으로 나오는 <b>오픈 API 46개를 모두 훑었습니다.</b>
-    </p>
-    <div class="flow">
-      <div class="frow"><span class="fk">TAGO</span><span class="fv">역명 · 노선 · 출구별 버스 · 시간표 — 기능 4개 <b>전부 좌표 없음</b></span></div>
-      <div class="frow"><span class="fk">서울 · 광주 · 국가철도공단</span><span class="fv">좌표 없음, 그리고 <b>그 지역만</b></span></div>
-      <div class="frow"><span class="fk">대전교통공사</span><span class="fv">위도·경도 <b>있음</b> — 다만 대전만</span></div>
-      <div class="frow"><span class="fk">전국 + 좌표</span><span class="fv">표준데이터 <b>엑셀 파일</b>뿐(연 1회 갱신)</span></div>
-    </div>
-    <p class="plainline">
-      TAGO 에만 있는 것도 있습니다 — <b>첫차·막차 시간표와 출구별 버스 환승</b>. 나중에 역을
-      눌렀을 때 그런 것을 띄우려면 그때 활용신청을 하면 됩니다.
-    </p>
+    <p class="eyebrow"><span class="no">6</span>확인한 것</p>
+    <ul class="checks">
+      <li class="done">서버와 화면이 되돌리기 전 상태로 돌아갔습니다.</li>
+      <li class="done">배경지도에 역 이름이 이미 그려지는 것을 눈으로 확인했습니다.</li>
+      <li class="done">TAGO 네 기능 모두 응답에 좌표가 없는 것을 확인했습니다.</li>
+      <li class="done">전국 + 좌표를 함께 주는 것은 엑셀 파일뿐이고 1년에 한 번 갱신됩니다.</li>
+    </ul>
   </div>
 </section>
 </div>
@@ -15358,71 +15642,90 @@ response = requests.get("https://api.sj-lab.co.kr/open-api/v1/convenience-store"
       <span>2026-12-10</span>
       <span>공원 레이어</span>
     </div>
-    <h1>지도에 공원을 더했습니다</h1>
-    <p class="plainline">학군 다음으로 보는 조건인 "숲세권" 이 지도에 하나도 없었습니다</p>
+    <h1>공원 레이어 추가</h1>
+    <p class="plainline">학군 다음으로 보는 조건인 숲세권이 지도에 하나도 없었습니다.</p>
     <dl class="facts">
-      <div><dt>지도</dt><dd class="ok">주변시설에 <b>공원</b> 단추가 생깁니다</dd></div>
-      <div><dt>단지</dt><dd class="ok">가장 가까운 공원의 <b>이름과 거리</b>가 한 줄 늘었습니다</dd></div>
-      <div><dt>좌표</dt><dd class="ok">자료에 위도·경도가 <b>들어 있습니다</b></dd></div>
-      <div><dt>남은 일</dt><dd class="warn">표 만들기 + 포털 <b>활용신청</b>(사람이 하는 일)</dd></div>
+      <div><dt>지도</dt><dd class="ok">주변시설에 공원 버튼 추가</dd></div>
+      <div><dt>단지</dt><dd class="ok">가장 가까운 공원의 이름과 거리</dd></div>
+      <div><dt>좌표</dt><dd class="ok">자료에 위도·경도가 들어 있음</dd></div>
+      <div><dt>남은 일</dt><dd class="warn">표 만들기 + 포털 활용신청</dd></div>
     </dl>
   </div>
 </header>
 
 <section class="band">
   <div class="wrap">
-    <p class="eyebrow">하나</p>
-    <h2>어제 막혔던 좌표가 이 자료에는 있습니다</h2>
-    <p>
-      어제 지하철을 접은 이유는 <b>전국 자료에 좌표가 없어서</b>였습니다. 공원은 다릅니다 —
-      공공데이터포털 <b>전국도시공원정보표준데이터</b>가 위도·경도를 함께 주므로 주소를
-      좌표로 바꾸는 일이 없습니다. 어제 만든 <b>학교 레이어와 같은 모양</b>이라 붙이는 길도
-      이미 나 있었습니다.
-    </p>
-    <div class="flow">
-      <div class="frow"><span class="fk">표</span><span class="fv">공원명 · 구분 · <b>면적</b> · 놀이시설 · 운동시설 · 주소 · 관리기관 · 좌표</span></div>
-      <div class="frow"><span class="fk">수집</span><span class="fv">매일 04:40 에 전국 공원을 받아 담습니다</span></div>
-      <div class="frow"><span class="fk">지도</span><span class="fv">점을 누르면 <b>면적과 놀이시설</b>까지 보입니다</span></div>
-      <div class="frow"><span class="fk">단지</span><span class="fv">"주변 환경" 에 <b>가장 가까운 공원</b> 한 줄 추가</span></div>
-    </div>
+    <p class="eyebrow"><span class="no">1</span>뭐 했는지</p>
+    <p>어제 지하철을 접은 이유는 전국 자료에 좌표가 없어서였습니다. 공원은 다릅니다. 공공데이터포털 전국도시공원정보표준데이터가 위도와 경도를 함께 줍니다. 어제 만든 학교 레이어와 같은 모양이라 붙이는 길도 이미 나 있었습니다.</p>
+    <p>지자체가 올린 자료를 모은 것이라 칸이 비거나 유난히 긴 것이 섞여 있습니다. 그대로 내보내면 화면에 틀린 값이 뜨거나 정보 창이 화면을 덮습니다.</p>
+    <pre class="prompt">이어서 진행해줘</pre>
   </div>
 </section>
 
 <section class="band alt">
   <div class="wrap">
-    <p class="eyebrow">둘</p>
-    <h2>틀린 정보가 화면에 뜨지 않게 미리 막았습니다</h2>
-    <p>
-      지자체가 올린 자료를 모은 것이라 <b>칸이 비거나 유난히 긴 것</b>이 섞여 있습니다.
-      그대로 내보내면 화면에 <b>틀린 값</b>이 뜨거나 정보 창이 화면을 덮습니다.
-    </p>
+    <p class="eyebrow"><span class="no">2</span>본 파일 / 바뀐 파일</p>
+    <ul class="files">
+      <li><span class="repo">sj-lab</span>db/map/map_park.sql(새 파일) · db/README.md · docs/system-architecture.md</li>
+      <li><span class="repo">sj-lab-scheduler</span>ParkInfoDto.java(새 파일) · ApisDataSchedulerController.java · ApisDataService(+Impl).java · ApisDataMapper.java · ApisDataApi.xml · CLAUDE.md · README.md</li>
+      <li><span class="repo">sj-lab-estate</span>EstateMapper.java · EstateMapper.xml · EstateService.java · CLAUDE.md</li>
+      <li><span class="repo">sj-lab-estate-web</span>FacilityLayers.js · park.png(새 파일) · CLAUDE.md</li>
+    </ul>
     <div class="flow">
-      <div class="frow"><span class="fk">면적 0</span><span class="fv">안 적은 자료라 <b>비워 둡니다</b> — "0㎡" 는 틀린 정보입니다</span></div>
-      <div class="frow"><span class="fk">시설 글</span><span class="fv">수백 자가 오는 곳이 있어 <b>60자에서 자릅니다</b></span></div>
-      <div class="frow"><span class="fk">항목 이름</span><span class="fv">명세는 <code>PARK_NM</code>, 실제 응답은 <code>parkNm</code> — <b>두 가지를 함께</b> 적어 둬서 살았습니다</span></div>
-      <div class="frow"><span class="fk">번호 없음</span><span class="fv">관리번호가 빈 자료는 <b>대신 열쇠를 만들어</b> 담습니다(버리면 그만큼 빠집니다)</span></div>
-      <div class="frow"><span class="fk">서로 안 끌어내림</span><span class="fv">표가 없으면 <b>공원 단추만</b> 안 보이고 학교 · 편의점은 그대로</span></div>
+      <div class="frow"><span class="fk">새 API</span><span class="fv">GET /scheduler/apis/park/list</span></div>
+      <div class="frow"><span class="fk">연관 표</span><span class="fv">map.park (새 표)</span></div>
+      <div class="frow"><span class="fk">원천</span><span class="fv">공공데이터포털 전국도시공원정보표준데이터</span></div>
     </div>
   </div>
 </section>
 
 <section class="band">
   <div class="wrap">
-    <p class="eyebrow">셋</p>
-    <h2>쓰려면 두 가지가 먼저입니다</h2>
-    <p>
-      둘 다 <b>사람이 직접 하는 일</b>입니다. 지금은 표가 없는 상태인데도
-      <b>오류 없이</b> 돌아가는 것까지 확인했습니다 — 공원만 조용히 빠집니다.
-    </p>
+    <p class="eyebrow"><span class="no">3</span>구현한 내용</p>
+    <ul class="checks">
+      <li class="done">공원 표와 수집을 만들었습니다. 매일 04:40 에 받습니다.</li>
+      <li class="done">지도 주변시설에 공원 버튼을 넣었습니다. 점을 누르면 면적과 놀이시설이 보입니다.</li>
+      <li class="done">단지 주변 환경에 가장 가까운 공원 한 줄이 늘었습니다.</li>
+      <li class="done">면적을 사람이 읽는 꼴로 서버가 만들어 보냅니다.</li>
+      <li class="done">공원 표만 따로 확인합니다. 학교와 묶지 않았습니다.</li>
+      <li class="todo">표 만들기와 포털 활용신청은 사람이 해야 합니다. 지금은 두 키 모두 403 입니다.</li>
+    </ul>
+  </div>
+</section>
+
+<section class="band alt">
+  <div class="wrap">
+    <p class="eyebrow"><span class="no">4</span>건드리지 않은 것</p>
     <div class="flow">
-      <div class="frow"><span class="fk">1</span><span class="fv">표 만들기 — <code>db/map/map_park.sql</code> (DB 담당자)</span></div>
-      <div class="frow"><span class="fk">2</span><span class="fv">공공데이터포털 <b>활용신청</b> — 지금은 두 키 모두 403</span></div>
-      <div class="frow"><span class="fk">그다음</span><span class="fv">수집을 <b>한 번</b> 부르면 점이 생깁니다</span></div>
+      <div class="frow"><span class="fk">학교 레이어</span><span class="fv">확인 방법을 따로 뒀습니다. 한쪽이 없어도 다른 쪽이 꺼지지 않습니다.</span></div>
+      <div class="frow"><span class="fk">나머지 6종</span><span class="fv">그대로입니다.</span></div>
+      <div class="frow"><span class="fk">화면 쪽 주변 환경</span><span class="fv">줄 이름을 서버가 주므로 고치지 않았습니다.</span></div>
     </div>
-    <p class="plainline">
-      확인한 것: 서버 쪽 · 화면 쪽 <b>빌드 성공</b>, 검증용 서버로 실제 응답 확인,
-      화면에 넣을 글(면적 <code>10,842㎡</code>)은 실제 DB에서 <b>조회만으로</b> 돌려 봤습니다.
-    </p>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap">
+    <p class="eyebrow"><span class="no">5</span>예외 처리</p>
+    <div class="flow">
+      <div class="frow"><span class="fk">면적이 0이면</span><span class="fv">비워 보냅니다. 0㎡ 로 보이면 틀린 정보가 됩니다.</span></div>
+      <div class="frow"><span class="fk">시설 글이 길면</span><span class="fv">60자에서 자릅니다. 수백 자가 오는 곳이 있습니다.</span></div>
+      <div class="frow"><span class="fk">항목 이름이 다르면</span><span class="fv">두 가지를 함께 후보로 둡니다. 명세는 PARK_NM 인데 실제는 parkNm 입니다.</span></div>
+      <div class="frow"><span class="fk">관리번호가 비면</span><span class="fv">대신 키를 만들어 담습니다. 버리면 그만큼 빠집니다.</span></div>
+      <div class="frow"><span class="fk">표가 없으면</span><span class="fv">공원 버튼만 안 보이고 학교와 편의점은 그대로입니다.</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="band alt">
+  <div class="wrap">
+    <p class="eyebrow"><span class="no">6</span>확인한 것</p>
+    <ul class="checks">
+      <li class="done">서버 쪽과 화면 쪽 빌드가 모두 성공했습니다.</li>
+      <li class="done">검증용 서버로 실제 응답을 확인했습니다.</li>
+      <li class="done">화면에 넣을 글을 실제 DB 에서 조회만으로 돌려 봤습니다.</li>
+      <li class="done">표가 없는 상태에서도 오류 없이 돌고 공원만 조용히 빠집니다.</li>
+    </ul>
   </div>
 </section>
 </div>
@@ -15436,72 +15739,87 @@ response = requests.get("https://api.sj-lab.co.kr/open-api/v1/convenience-store"
       <span>2026-12-10</span>
       <span>공원 수집</span>
     </div>
-    <h1>공원 1만 7천 곳이 지도에 올라왔습니다</h1>
-    <p class="plainline">받아 보고 나서야 공원 751곳이 소리 없이 빠지고 있던 것을 찾았습니다</p>
+    <h1>공원 17,696곳 첫 수집</h1>
+    <p class="plainline">받아 보고 나서야 공원 751곳이 조용히 빠지고 있던 것을 찾았습니다.</p>
     <dl class="facts">
-      <div><dt>담긴 공원</dt><dd class="ok"><b>17,696곳</b> · 좌표 100%</dd></div>
-      <div><dt>되살린 것</dt><dd class="ok">열쇠가 겹쳐 버려지던 <b>751곳</b></dd></div>
-      <div><dt>단지</dt><dd class="ok">은마아파트 — 한티근린공원 <b>380m</b></dd></div>
-      <div><dt>지도</dt><dd class="ok">서울 도심 한 화면에 <b>170개</b></dd></div>
+      <div><dt>담긴 공원</dt><dd class="ok">17,696곳 · 좌표 100%</dd></div>
+      <div><dt>되살린 것</dt><dd class="ok">키가 겹쳐 버려지던 751곳</dd></div>
+      <div><dt>단지</dt><dd class="ok">은마아파트 · 한티근린공원 380m</dd></div>
+      <div><dt>지도</dt><dd class="ok">서울 도심 한 화면에 170개</dd></div>
     </dl>
   </div>
 </header>
 
 <section class="band">
   <div class="wrap">
-    <p class="eyebrow">하나</p>
-    <h2>"눌렀는데 안 나온다" 는 표가 비어 있어서였습니다</h2>
-    <p>
-      화면 잘못이 아니었습니다. 표는 만들어 주셨는데 <b>수집이 아직 안 돌았고</b>,
-      수집이 안 된 이유는 <b>활용신청 전</b>이었습니다(키 2개 모두 403).
-      신청해 주신 뒤 다시 보니 <b>예비 키가 열렸습니다.</b>
-    </p>
+    <p class="eyebrow"><span class="no">1</span>뭐 했는지</p>
+    <p>공원이 안 나오던 것은 화면 잘못이 아니었습니다. 표는 만들어 주셨는데 수집이 아직 안 돌았고, 수집이 안 된 이유는 활용신청 전이었습니다. 신청해 주신 뒤 예비 키가 열려 전국 18,558곳을 받아 왔습니다.</p>
+    <p>공원을 가리는 키로 관리번호를 썼는데 이 번호가 전국에서 유일하지 않았습니다. 29200-00038 한 번호가 광주 수랑어린이공원과 광산구 우리들 두 곳에 함께 붙어 있어 뒤에 온 공원이 버려지고 있었습니다. 키에 좌표를 더해 다시 받았습니다.</p>
+    <pre class="prompt">공원이 지도에 안보여</pre>
+    <pre class="prompt">활용신청 했어</pre>
+  </div>
+</section>
+
+<section class="band alt">
+  <div class="wrap">
+    <p class="eyebrow"><span class="no">2</span>본 파일 / 바뀐 파일</p>
+    <ul class="files">
+      <li><span class="repo">sj-lab</span>db/map/map_park_rekey.sql(새 파일, 실행 완료) · db/map/map_park.sql · docs/system-architecture.md · history/history_v4.82.md</li>
+      <li><span class="repo">sj-lab-scheduler</span>ApisDataServiceImpl.java · CLAUDE.md</li>
+    </ul>
     <div class="flow">
-      <div class="frow"><span class="fk">표</span><span class="fv">있음 — 그래서 단추는 보였습니다</span></div>
-      <div class="frow"><span class="fk">안의 자료</span><span class="fv"><b>0건</b> — 그래서 점이 없었습니다</span></div>
-      <div class="frow"><span class="fk">신청 뒤</span><span class="fv">전국 <b>18,558곳</b>을 받아 왔습니다</span></div>
+      <div class="frow"><span class="fk">부른 API</span><span class="fv">GET /scheduler/apis/park/list</span></div>
+      <div class="frow"><span class="fk">연관 표</span><span class="fv">map.park</span></div>
+      <div class="frow"><span class="fk">받은 수 · 담긴 수</span><span class="fv">18,558곳 → 처음 17,027곳 → 고친 뒤 17,696곳</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap">
+    <p class="eyebrow"><span class="no">3</span>구현한 내용</p>
+    <ul class="checks">
+      <li class="done">전국 공원 18,558곳을 받았습니다.</li>
+      <li class="done">키가 겹쳐 버려지던 751곳을 되살렸습니다. 서로 다른 공원이었습니다.</li>
+      <li class="done">키를 관리번호 + 좌표로 바꿨습니다. 좌표는 약 11m 단위로 반올림합니다.</li>
+      <li class="done">문서를 사실에 맞게 고쳤습니다. 코드는 고칠 것이 없었습니다.</li>
+    </ul>
+  </div>
+</section>
+
+<section class="band alt">
+  <div class="wrap">
+    <p class="eyebrow"><span class="no">4</span>건드리지 않은 것</p>
+    <div class="flow">
+      <div class="frow"><span class="fk">항목 이름</span><span class="fv">두 가지를 함께 적어 둬서 그대로 동작했습니다. 고치지 않았습니다.</span></div>
+      <div class="frow"><span class="fk">키에 이름</span><span class="fv">넣지 않았습니다. 같은 공원이 달리 적힌 경우가 150건 있습니다.</span></div>
+      <div class="frow"><span class="fk">수집기</span><span class="fv">검증용 포트로만 띄웠다가 바로 내렸습니다.</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap">
+    <p class="eyebrow"><span class="no">5</span>예외 처리</p>
+    <div class="flow">
+      <div class="frow"><span class="fk">같은 번호가 겹치면</span><span class="fv">좌표가 달라 서로 다른 자리에 남습니다.</span></div>
+      <div class="frow"><span class="fk">원천이 좌표를 조금 고치면</span><span class="fv">약 11m 단위로 반올림해 같은 공원으로 남습니다.</span></div>
+      <div class="frow"><span class="fk">관리번호가 비면</span><span class="fv">대신 키를 만들어 담습니다.</span></div>
+      <div class="frow"><span class="fk">명세와 이름이 다르면</span><span class="fv">두 가지를 함께 후보로 둡니다. 실제는 parkNm 이었습니다.</span></div>
     </div>
   </div>
 </section>
 
 <section class="band alt">
   <div class="wrap">
-    <p class="eyebrow">둘</p>
-    <h2>공원 751곳이 소리 없이 빠지고 있었습니다</h2>
-    <p>
-      공원을 가리는 열쇠로 <b>관리번호</b>를 썼는데, 이 번호가 <b>전국에서 유일하지
-      않았습니다.</b> <code>29200-00038</code> 한 번호가 광주 수랑어린이공원과 광산구
-      "우리들" <b>두 곳에 함께</b> 붙어 있어, 뒤에 온 공원이 버려지고 있었습니다.
-    </p>
-    <div class="flow">
-      <div class="frow"><span class="fk">받은 공원</span><span class="fv">18,558곳</span></div>
-      <div class="frow"><span class="fk">처음 담긴 것</span><span class="fv">17,027곳 — <b>1,531곳이 빠짐</b></span></div>
-      <div class="frow"><span class="fk">그중</span><span class="fv"><b>751곳은 서로 다른 공원</b>(나머지는 같은 공원의 중복 등록)</span></div>
-      <div class="frow"><span class="fk">고친 열쇠</span><span class="fv">관리번호 <b>+ 좌표</b> — 다시 받아 <b>17,696곳</b></span></div>
-    </div>
-    <p class="plainline">
-      좌표는 <b>약 11m 단위로 반올림</b>해 붙입니다(원천이 좌표를 조금 고쳐도 같은 공원으로
-      남게). <b>이름은 넣지 않았습니다</b> — "무지개" 와 "무지개공원" 처럼 같은 공원이 달리
-      적힌 경우가 150건 있어, 넣으면 같은 자리에 점이 둘 생깁니다.
-    </p>
-  </div>
-</section>
-
-<section class="band">
-  <div class="wrap">
-    <p class="eyebrow">셋</p>
-    <h2>명세에 적힌 이름이 실제와 달랐습니다</h2>
-    <p>
-      포털 명세표에는 <code>PARK_NM</code> 이라고 적혀 있는데 <b>실제로 받아 보니
-      <code>parkNm</code></b> 이었습니다. 한 가지만 적어 뒀다면 <b>모든 칸이 조용히 빈
-      채로</b> 쌓였을 텐데, 두 가지를 함께 적어 둬서 그대로 동작했습니다 —
-      <b>코드는 고칠 것이 없었고 문서만</b> 사실에 맞게 고쳤습니다.
-    </p>
-    <div class="flow">
-      <div class="frow"><span class="fk">확인</span><span class="fv">표 <b>17,696곳</b> · 좌표 100% · 면적 있는 곳 17,683 · 구분 16가지</span></div>
-      <div class="frow"><span class="fk">되살아남</span><span class="fv">사라지던 두 공원이 <b>서로 다른 자리에 모두</b> 남음</span></div>
-      <div class="frow"><span class="fk">수집기</span><span class="fv">검증용 포트로만 띄웠다가 <b>바로 내렸습니다</b></span></div>
-    </div>
+    <p class="eyebrow"><span class="no">6</span>확인한 것</p>
+    <ul class="checks">
+      <li class="done">표 17,696곳 · 좌표 100%.</li>
+      <li class="done">면적 있는 곳 17,683곳 · 구분 16가지.</li>
+      <li class="done">사라지던 두 공원이 서로 다른 자리에 모두 남았습니다.</li>
+      <li class="done">은마아파트 주변 환경에 한티근린공원 380m 가 나옵니다.</li>
+      <li class="done">서울 도심 한 화면에 170개가 보입니다.</li>
+    </ul>
   </div>
 </section>
 </div>
@@ -15515,12 +15833,12 @@ response = requests.get("https://api.sj-lab.co.kr/open-api/v1/convenience-store"
       <span>2026-12-10</span>
       <span>묶음 · 되돌림</span>
     </div>
-    <h1>주변시설을 묶었고, 교통 정보는 만들었다가 되돌렸습니다</h1>
-    <p class="plainline">여덟 가지가 한 줄로 늘어서 찾기 어려웠습니다. 교통에 넣었던 두 가지는 다시 걷어냈습니다</p>
+    <h1>주변시설 묶음 추가 · 교통 정보 되돌림</h1>
+    <p class="plainline">여덟 가지가 한 줄로 늘어서 찾기 어려웠습니다. 교통에 넣었던 두 가지는 다시 걷어냈습니다.</p>
     <dl class="facts">
-      <div><dt>남은 것</dt><dd class="ok">교통 · 의료 · 교육 · 생활 · 녹지 <b>다섯 묶음</b></dd></div>
+      <div><dt>남은 것</dt><dd class="ok">교통 · 의료 · 교육 · 생활 · 녹지</dd></div>
       <div><dt>되돌린 것</dt><dd>돌발상황 · 전광판</dd></div>
-      <div><dt>운영 영향</dt><dd class="ok"><b>없음</b> — 표를 만들기 전이었습니다</dd></div>
+      <div><dt>운영 영향</dt><dd class="ok">없음 (표를 만들기 전이라)</dd></div>
       <div><dt>확인</dt><dd class="ok">1500 · 768 · 390 넘침 0</dd></div>
     </dl>
   </div>
@@ -15528,61 +15846,73 @@ response = requests.get("https://api.sj-lab.co.kr/open-api/v1/convenience-store"
 
 <section class="band">
   <div class="wrap">
-    <p class="eyebrow">남은 것</p>
-    <h2>묶음 이름을 누르면 통째로 켜집니다</h2>
-    <p>
-      종류가 여덟 가지가 되자 한 줄로 늘어선 목록에서 찾기 어려워졌습니다. 집을 고르는
-      사람은 <b>"교통이 어떤가" · "학군이 어떤가"</b> 처럼 묶음 단위로 보기 때문입니다.
-    </p>
-    <div class="flow">
-      <div class="frow"><span class="fk">교통</span><span class="fv">버스정류장 · CCTV</span></div>
-      <div class="frow"><span class="fk">의료</span><span class="fv">병원 · 약국</span></div>
-      <div class="frow"><span class="fk">교육</span><span class="fv">학교</span></div>
-      <div class="frow"><span class="fk">생활·편의</span><span class="fv">편의점 · 관공서</span></div>
-      <div class="frow"><span class="fk">녹지</span><span class="fv">공원</span></div>
-    </div>
-    <p class="plainline">
-      묶음을 안 단 종류는 <b>"그 밖"</b> 으로 모입니다 — 나중에 종류를 넣다가 묶음을
-      빠뜨려도 단추가 사라지지 않게 해 둔 대비입니다. 처음에 잡은 목록 높이는
-      <b>한 줄이 모자라 공원이 잘려서</b> 재어 보고 늘렸습니다.
-    </p>
+    <p class="eyebrow"><span class="no">1</span>뭐 했는지</p>
+    <p>종류가 여덟 가지가 되자 한 줄로 늘어선 목록에서 찾기 어려워졌습니다. 집을 고르는 사람은 교통이 어떤가, 학군이 어떤가처럼 묶음 단위로 보기 때문입니다. 교통 · 의료 · 교육 · 생활·편의 · 녹지로 묶고 묶음 이름을 누르면 통째로 켜지게 했습니다.</p>
+    <p>교통 묶음에 실시간 도로 상황을 넣었다가 모두 되돌렸습니다. 사고와 공사, 통제, 빗길 398건과 전광판 문구 3,126건이었습니다. 표를 만들기 전이라 운영에는 아무것도 올라가지 않았습니다.</p>
+    <pre class="prompt">주변시설 카테고리로 묶어줘</pre>
+    <pre class="prompt">교통정보는 다시 빼줘</pre>
   </div>
 </section>
 
 <section class="band alt">
   <div class="wrap">
-    <p class="eyebrow">되돌린 것</p>
-    <h2>돌발상황과 전광판은 다시 걷어냈습니다</h2>
-    <p>
-      교통 묶음에 <b>실시간 도로 상황</b>(사고·공사·통제·빗길 398건, 전광판 문구 3,126건)을
-      넣었다가 <b>모두 되돌렸습니다.</b> 표를 만들기 전이라 <b>운영에는 아무것도 올라가지
-      않았습니다.</b>
-    </p>
+    <p class="eyebrow"><span class="no">2</span>본 파일 / 바뀐 파일</p>
+    <ul class="files">
+      <li><span class="repo">sj-lab-estate-web</span>FacilityLayers.js · CLAUDE.md</li>
+      <li><span class="repo">sj-lab</span>trash/2026-12-10/ 로 옮김(돌발상황 · 전광판 만들어 둔 것)</li>
+    </ul>
     <div class="flow">
-      <div class="frow"><span class="fk">sj-lab-estate</span><span class="fv">원래대로</span></div>
-      <div class="frow"><span class="fk">sj-lab-scheduler</span><span class="fv">원래대로</span></div>
-      <div class="frow"><span class="fk">화면</span><span class="fv">교통 두 줄만 제거 — <b>묶음은 그대로</b></span></div>
-      <div class="frow"><span class="fk">만든 파일</span><span class="fv">지우지 않고 <code>trash/2026-12-10/</code> 에 보관</span></div>
+      <div class="frow"><span class="fk">연관 API</span><span class="fv">GET /estate/status 의 facilityKinds (서버는 종류 목록만 줍니다)</span></div>
+      <div class="frow"><span class="fk">묶음</span><span class="fv">교통 버스정류장·CCTV / 의료 병원·약국 / 교육 학교 / 생활·편의 편의점·관공서 / 녹지 공원</span></div>
     </div>
   </div>
 </section>
 
 <section class="band">
   <div class="wrap">
-    <p class="eyebrow">남겨 둘 사실</p>
-    <h2>도로가 막히는 정도는 아직 지도에 그릴 수 없습니다</h2>
-    <p>
-      되돌렸지만 알아낸 것은 적어 둡니다. 나중에 교통을 다시 보려면 또 부딪힙니다.
-    </p>
+    <p class="eyebrow"><span class="no">3</span>구현한 내용</p>
+    <ul class="checks">
+      <li class="done">주변시설을 다섯 묶음으로 나눴습니다.</li>
+      <li class="done">묶음 이름을 누르면 그 묶음을 통째로 켜고 끕니다.</li>
+      <li class="done">묶음을 안 단 종류는 그 밖으로 모읍니다. 버튼이 사라지지 않습니다.</li>
+      <li class="done">목록 높이를 재어 늘렸습니다. 처음에는 한 줄이 모자라 공원이 잘렸습니다.</li>
+      <li class="done">돌발상황과 전광판을 서버 · 화면 모두 되돌렸습니다.</li>
+      <li class="done">만든 파일은 지우지 않고 trash/2026-12-10/ 에 보관했습니다.</li>
+    </ul>
+  </div>
+</section>
+
+<section class="band alt">
+  <div class="wrap">
+    <p class="eyebrow"><span class="no">4</span>건드리지 않은 것</p>
     <div class="flow">
-      <div class="frow"><span class="fk">속도 정보</span><span class="fv">받아지는데 <b>좌표가 없습니다</b> — 도로 번호만 옵니다</span></div>
-      <div class="frow"><span class="fk">도로 모양</span><span class="fv">로그인해야 받는 <b>자료실 파일</b>에만 있습니다</span></div>
-      <div class="frow"><span class="fk">사고 · 전광판</span><span class="fv">좌표가 <b>함께</b> 옵니다</span></div>
-      <div class="frow"><span class="fk">키</span><span class="fv">CCTV 를 받는 키로 <b>그대로 됩니다</b> — 따로 신청할 것이 없습니다</span></div>
+      <div class="frow"><span class="fk">묶음 자체</span><span class="fv">교통 묶음은 그대로입니다. 그 안의 두 줄만 뺐습니다.</span></div>
+      <div class="frow"><span class="fk">서버 쪽</span><span class="fv">종류 목록만 주는 방식은 전과 같습니다. 묶음은 화면이 정합니다.</span></div>
+      <div class="frow"><span class="fk">만든 파일</span><span class="fv">지우지 않았습니다. 다시 하려면 그대로 꺼내 씁니다.</span></div>
     </div>
-    <p class="plainline">
-      지하철역 때와 <b>똑같은 사정</b>입니다 — 자료는 있는데 지도 위 어디인지가 없습니다.
-    </p>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap">
+    <p class="eyebrow"><span class="no">5</span>예외 처리</p>
+    <div class="flow">
+      <div class="frow"><span class="fk">묶음을 안 단 종류</span><span class="fv">그 밖으로 모입니다. 빠뜨려도 버튼이 사라지지 않습니다.</span></div>
+      <div class="frow"><span class="fk">종류가 늘면</span><span class="fv">서버가 주는 목록만 보고 그리므로 화면을 고치지 않아도 됩니다.</span></div>
+      <div class="frow"><span class="fk">표를 만들기 전</span><span class="fv">운영에는 아무것도 올라가지 않습니다. 되돌려도 영향이 없습니다.</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="band alt">
+  <div class="wrap">
+    <p class="eyebrow"><span class="no">6</span>확인한 것</p>
+    <ul class="checks">
+      <li class="done">화면 폭 1500 · 768 · 390 가로 넘침 0.</li>
+      <li class="done">묶음 이름을 누르면 그 묶음이 통째로 켜지고 꺼집니다.</li>
+      <li class="done">목록에서 공원이 잘리지 않습니다.</li>
+      <li class="done">교통 묶음에서 두 줄만 빠지고 나머지는 그대로입니다.</li>
+    </ul>
   </div>
 </section>
 </div>
@@ -15596,11 +15926,11 @@ response = requests.get("https://api.sj-lab.co.kr/open-api/v1/convenience-store"
       <span>2026-12-10</span>
       <span>생활 레이어</span>
     </div>
-    <h1>어린이집 · 도서관 · 전통시장을 지도에 올립니다</h1>
-    <p class="plainline">추천한 것 가운데 <b>실제로 되는 것</b>만 골랐습니다 — 하나씩 열어 좌표가 오는지 확인했습니다</p>
+    <h1>어린이집 · 도서관 · 전통시장 레이어 추가</h1>
+    <p class="plainline">추천한 것 가운데 실제로 되는 것만 골랐습니다. 하나씩 열어 좌표가 오는지 확인했습니다.</p>
     <dl class="facts">
       <div><dt>더한 것</dt><dd class="ok">어린이집 · 도서관 · 전통시장</dd></div>
-      <div><dt>어린이집</dt><dd class="ok"><b>정원 · 현재 인원 · 남은 자리</b>까지</dd></div>
+      <div><dt>어린이집</dt><dd class="ok">정원 · 현재 인원 · 남은 자리</dd></div>
       <div><dt>사람이 할 일</dt><dd>표 만들기 3 · 포털 신청 3</dd></div>
       <div><dt>확인</dt><dd class="ok">1500 · 768 · 390 넘침 0</dd></div>
     </dl>
@@ -15609,79 +15939,78 @@ response = requests.get("https://api.sj-lab.co.kr/open-api/v1/convenience-store"
 
 <section class="band">
   <div class="wrap">
-    <p class="eyebrow">고른 이유</p>
-    <h2>집을 고를 때 실제로 보는 것들입니다</h2>
-    <div class="flow">
-      <div class="frow"><span class="fk">어린이집</span><span class="fv">학교는 넣었는데 <b>초등학교 들어가기 전 아이</b>를 키우는 집에는 이쪽이 먼저입니다</span></div>
-      <div class="frow"><span class="fk">도서관</span><span class="fv">걸어서 갈 수 있는지 — 학군 다음으로 자주 보는 조건입니다</span></div>
-      <div class="frow"><span class="fk">전통시장</span><span class="fv">장을 보는 곳. 생활 묶음에 편의점·관공서뿐이었습니다</span></div>
-    </div>
-    <p class="plainline">
-      묶음은 <b>어린이집·도서관 → 교육</b>, <b>전통시장 → 생활·편의</b> 입니다. 묶음 이름을
-      누르면 셋이 한 번에 켜집니다.
-    </p>
+    <p class="eyebrow"><span class="no">1</span>뭐 했는지</p>
+    <p>집을 고를 때 실제로 보는 것 가운데 전국 자료에 좌표가 함께 오는 셋을 골랐습니다. 어린이집은 초등학교 들어가기 전 아이를 키우는 집에 먼저이고, 도서관은 걸어서 갈 수 있는지를 봅니다. 전통시장은 장을 보는 곳인데 생활 묶음에 편의점과 관공서뿐이었습니다.</p>
+    <p>어린이집 자료에는 정원과 현재 인원이 함께 옵니다. 그래서 점을 누르면 남은 자리까지 보입니다. 대기가 긴 동네인지가 집을 고르는 데 실제로 쓰입니다.</p>
+    <pre class="prompt">지도에 추가할만한 데이터 더 추천해줘</pre>
   </div>
 </section>
 
 <section class="band alt">
   <div class="wrap">
-    <p class="eyebrow">어린이집</p>
-    <h2>가까운 곳보다 "자리가 있는가" 가 중요합니다</h2>
-    <p>
-      이 자료에는 <b>정원과 현재 인원</b>이 함께 옵니다. 그래서 점을 누르면
-      <b>남은 자리</b>까지 보입니다 — 대기가 긴 동네인지가 집을 고르는 데 실제로 쓰입니다.
-    </p>
+    <p class="eyebrow"><span class="no">2</span>본 파일 / 바뀐 파일</p>
+    <ul class="files">
+      <li><span class="repo">sj-lab</span>db/map/map_daycare.sql · map_library.sql · map_market.sql(새 파일) · db/README.md · docs/system-architecture.md</li>
+      <li><span class="repo">sj-lab-scheduler</span>DaycareInfoDto.java · LibraryInfoDto.java · MarketInfoDto.java(새 파일) · ApisDataSchedulerController.java · ApisDataService(+Impl).java · ApisDataMapper.java · ApisDataApi.xml · CLAUDE.md</li>
+      <li><span class="repo">sj-lab-estate</span>EstateService.java · EstateMapper.java · EstateMapper.xml · CLAUDE.md</li>
+      <li><span class="repo">sj-lab-estate-web</span>FacilityLayers.js · daycare.png · library.png · market.png(새 파일) · CLAUDE.md</li>
+    </ul>
     <div class="flow">
-      <div class="frow"><span class="fk">안 적힌 곳</span><span class="fv"><b>빈 칸으로 둡니다</b> — 0 으로 채우면 "정원 0명" 이라는 틀린 정보가 됩니다</span></div>
-      <div class="frow"><span class="fk">문 닫은 곳</span><span class="fv">표에는 남겨 두고 <b>보여 줄 때만</b> 거릅니다(다시 열 수 있습니다)</span></div>
+      <div class="frow"><span class="fk">새 API</span><span class="fv">GET /scheduler/apis/daycare/list · /apis/library/list · /apis/market/list</span></div>
+      <div class="frow"><span class="fk">연관 표</span><span class="fv">map.daycare · map.library · map.market (새 표 3개)</span></div>
+      <div class="frow"><span class="fk">묶음</span><span class="fv">어린이집 · 도서관은 교육, 전통시장은 생활·편의</span></div>
     </div>
   </div>
 </section>
 
 <section class="band">
   <div class="wrap">
-    <p class="eyebrow">미리 막아 둔 것</p>
-    <h2>어린이집은 항목 이름을 포털이 알려 주지 않습니다</h2>
-    <p>
-      신청하기 전에는 한 건도 불러 볼 수 없고, 한글 이름만 적혀 있습니다. 공원 때
-      <b>명세와 실제 이름이 달라</b> 하마터면 모든 칸이 빌 뻔했으므로 이번에는 두 가지를 걸어 뒀습니다.
-    </p>
+    <p class="eyebrow"><span class="no">3</span>구현한 내용</p>
+    <ul class="checks">
+      <li class="done">표 3개와 수집 3개를 만들었습니다. 어린이집 03:10 · 도서관 05:10 · 전통시장 05:40.</li>
+      <li class="done">주변시설에 버튼과 아이콘 3개를 넣었습니다.</li>
+      <li class="done">어린이집은 정원과 현재 인원, 남은 자리를 보여 줍니다.</li>
+      <li class="done">종류마다 따로 확인합니다. 하나가 없어도 다른 쪽이 꺼지지 않습니다.</li>
+      <li class="done">키는 이름과 좌표로 만듭니다. 세 원천 모두 고유번호를 주지 않습니다.</li>
+      <li class="todo">표 만들기 3개와 포털 활용신청 3건은 사람이 해야 합니다.</li>
+    </ul>
+  </div>
+</section>
+
+<section class="band alt">
+  <div class="wrap">
+    <p class="eyebrow"><span class="no">4</span>건드리지 않은 것</p>
     <div class="flow">
-      <div class="frow"><span class="fk">이름 후보</span><span class="fv"><b>세 가지 꼴</b>을 함께 둡니다</span></div>
-      <div class="frow"><span class="fk">그래도 못 읽으면</span><span class="fv"><b>실제 이름을 오류로 찍습니다</b> — 로그만 보면 바로 고칩니다</span></div>
-      <div class="frow"><span class="fk">도서관</span><span class="fv">명세에 <b>오타</b>가 있어(COLSE) 두 꼴을 함께 둡니다</span></div>
+      <div class="frow"><span class="fk">학원 · 교습소</span><span class="fv">넣지 못했습니다. 전국 자료가 파일이고 좌표가 없습니다.</span></div>
+      <div class="frow"><span class="fk">대형마트 · 백화점</span><span class="fv">전국 통합 자료가 없습니다. 지자체마다 따로 올립니다.</span></div>
+      <div class="frow"><span class="fk">개별공시지가</span><span class="fv">좌표가 없습니다. 땅 모양 자료가 따로 필요합니다.</span></div>
+      <div class="frow"><span class="fk">기존 8종</span><span class="fv">확인 방법도 동작도 그대로입니다.</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap">
+    <p class="eyebrow"><span class="no">5</span>예외 처리</p>
+    <div class="flow">
+      <div class="frow"><span class="fk">정원을 안 적었으면</span><span class="fv">빈 칸으로 둡니다. 0으로 채우면 정원 0명이라는 틀린 정보가 됩니다.</span></div>
+      <div class="frow"><span class="fk">문 닫은 곳</span><span class="fv">표에는 남겨 두고 보여 줄 때만 거릅니다.</span></div>
+      <div class="frow"><span class="fk">항목 이름을 모르면</span><span class="fv">세 가지 꼴을 함께 둡니다. 한 건도 못 읽으면 실제 이름을 오류로 찍습니다.</span></div>
+      <div class="frow"><span class="fk">도서관 명세 오타</span><span class="fv">COLSE 와 CLOSE 두 가지를 함께 둡니다.</span></div>
+      <div class="frow"><span class="fk">표가 없으면</span><span class="fv">그 셋만 안 보이고 나머지는 그대로 돕니다.</span></div>
     </div>
   </div>
 </section>
 
 <section class="band alt">
   <div class="wrap">
-    <p class="eyebrow">안 되는 것</p>
-    <h2>학원과 대형마트는 아직 넣지 못합니다</h2>
-    <div class="flow">
-      <div class="frow"><span class="fk">학원 · 교습소</span><span class="fv">전국 자료가 <b>파일</b>이고 <b>좌표가 없습니다</b></span></div>
-      <div class="frow"><span class="fk">대형마트 · 백화점</span><span class="fv"><b>전국 통합 자료가 없습니다</b>(지자체마다 따로)</span></div>
-      <div class="frow"><span class="fk">개별공시지가</span><span class="fv">좌표가 없습니다 — 땅 모양 자료가 따로 필요합니다</span></div>
-    </div>
-    <p class="plainline">
-      그래서 장을 보는 곳으로는 <b>전통시장</b>을 썼습니다 — 한 기관이 전국을 한 자료로 냅니다.
-    </p>
-  </div>
-</section>
-
-<section class="band">
-  <div class="wrap">
-    <p class="eyebrow">다음</p>
-    <h2>표를 만들고 포털에 신청하면 켜집니다</h2>
-    <div class="flow">
-      <div class="frow"><span class="fk">1</span><span class="fv">표 만들기 3개(담당자)</span></div>
-      <div class="frow"><span class="fk">2</span><span class="fv">공공데이터포털 <b>활용신청 3건</b> — 자료마다 따로 걸립니다</span></div>
-      <div class="frow"><span class="fk">3</span><span class="fv">첫 수집 한 번씩 — <b>어린이집 로그</b>의 항목 이름을 꼭 확인</span></div>
-    </div>
-    <p class="plainline">
-      표를 만들면 <b>재기동 없이 60초 안에</b> 단추가 생깁니다. 그때까지는 <b>그 셋만</b>
-      안 보이고 나머지는 그대로 돕니다(확인했습니다).
-    </p>
+    <p class="eyebrow"><span class="no">6</span>확인한 것</p>
+    <ul class="checks">
+      <li class="done">화면 폭 1500 · 768 · 390 가로 넘침 0.</li>
+      <li class="done">표가 없는 상태에서 그 셋만 빠지고 나머지는 정상입니다.</li>
+      <li class="done">표를 만들면 재기동 없이 60초 안에 버튼이 생깁니다.</li>
+      <li class="todo">실제 수집은 활용신청 뒤에 확인합니다.</li>
+    </ul>
   </div>
 </section>
 </div>
@@ -15695,79 +16024,88 @@ response = requests.get("https://api.sj-lab.co.kr/open-api/v1/convenience-store"
       <span>2026-12-14</span>
       <span>신청 · 막힌 길</span>
     </div>
-    <h1>표 세 개가 만들어졌고, 어린이집은 길이 막혀 있습니다</h1>
-    <p class="plainline">활용신청 단추의 자리를 찾았고, 어린이집은 <b>포털로는 받을 수 없다</b>는 것을 확인했습니다</p>
+    <h1>표 3개 생성 · 어린이집 수집 막힘</h1>
+    <p class="plainline">활용신청 버튼의 자리를 찾았고, 어린이집은 포털로 받을 수 없다는 것을 확인했습니다.</p>
     <dl class="facts">
-      <div><dt>표 만들기</dt><dd class="ok">3개 <b>완료</b></dd></div>
+      <div><dt>표 만들기</dt><dd class="ok">3개 완료</dd></div>
       <div><dt>도서관 · 전통시장</dt><dd>활용신청 대기</dd></div>
-      <div><dt>어린이집</dt><dd class="pending">제공처 인증키가 필요합니다</dd></div>
-      <div><dt>학교 · 공원</dt><dd class="ok">지금도 정상(12,004 · 18,558곳)</dd></div>
+      <div><dt>어린이집</dt><dd class="pending">제공처 인증키 필요</dd></div>
+      <div><dt>학교 · 공원</dt><dd class="ok">정상 (12,004 · 18,558곳)</dd></div>
     </dl>
   </div>
 </header>
 
 <section class="band">
   <div class="wrap">
-    <p class="eyebrow">찾았습니다</p>
-    <h2>활용신청 단추는 페이지 아래쪽으로 옮겨졌습니다</h2>
-    <p>
-      포털이 새 디자인으로 바뀌면서 <b>맨 위 단추줄에는 "관심목록에 추가 · 바로가기" 만</b> 남았습니다.
-      파란 <b>활용신청</b> 단추는 페이지를 내려 <b>"오픈 API 정보"</b> 칸,
-      <b>요청주소 줄 오른쪽 끝</b>에 있습니다. <b>로그인해야 보입니다</b> —
-      로그아웃 상태로 받아 본 페이지에는 "활용신청 수" 라는 통계만 있었습니다.
-    </p>
-    <div class="flow">
-      <div class="frow"><span class="fk">도서관</span><span class="fv">data.go.kr/data/<b>15013109</b>/openapi.do</span></div>
-      <div class="frow"><span class="fk">전통시장</span><span class="fv">data.go.kr/data/<b>15012894</b>/openapi.do</span></div>
-    </div>
-    <p class="plainline">두 페이지 모두 단추가 그 자리에 있는 것을 <b>화면 코드에서 직접 확인</b>했습니다.</p>
+    <p class="eyebrow"><span class="no">1</span>뭐 했는지</p>
+    <p>포털이 새 디자인으로 바뀌면서 맨 위 버튼줄에는 관심목록에 추가와 바로가기만 남았습니다. 파란 활용신청 버튼은 페이지를 내려 오픈 API 정보 칸, 요청주소 줄 오른쪽 끝에 있습니다. 로그인해야 보입니다.</p>
+    <p>지난주에는 어린이집도 학교나 공원과 같은 방식일 것으로 보고 진행했는데 그 판단이 틀렸습니다. 어린이집 자료는 LINK 형식이라 포털이 API 를 직접 주지 않고 제공기관 사이트로 넘깁니다. 그래서 활용신청 버튼 자체가 없습니다.</p>
+    <pre class="prompt">활용신청 어디서 하는거야</pre>
+    <pre class="prompt">어린이집은 왜 안되는거야</pre>
   </div>
 </section>
 
 <section class="band alt">
   <div class="wrap">
-    <p class="eyebrow">정정합니다</p>
-    <h2>어린이집은 공공데이터포털로 받을 수 없습니다</h2>
-    <p>
-      지난주에는 "학교·공원과 같은 방식일 것" 으로 보고 진행했는데 <b>그 판단이 틀렸습니다.</b>
-      어린이집 자료는 <b>"LINK" 형식</b>이라 포털이 API 를 직접 주지 않고
-      <b>제공기관 사이트로 넘깁니다</b> — 그래서 활용신청 단추 자체가 없습니다.
-      대안으로 찾아본 자료도 <b>같은 LINK</b> 였습니다.
-    </p>
+    <p class="eyebrow"><span class="no">2</span>본 파일 / 바뀐 파일</p>
+    <ul class="files">
+      <li><span class="repo">sj-lab</span>db/README.md · docs/system-architecture.md · history/history_v4.86.md · history/web/*</li>
+      <li><span class="repo">sj-lab-scheduler</span>CLAUDE.md</li>
+    </ul>
     <div class="flow">
-      <div class="frow"><span class="fk">지금</span><span class="fv">포털 주소는 <b>키 두 개 모두 막힘</b>(403)</span></div>
-      <div class="frow"><span class="fk">길</span><span class="fv"><b>어린이집정보공개포털 인증키</b> — 그 사이트 API 는 <b>살아 있는 것을 확인</b>했습니다</span></div>
-      <div class="frow"><span class="fk">그다음</span><span class="fv">수집 코드를 그 API 에 맞춰 고치기(응답이 XML 이고 <b>지역을 하나씩</b> 돌며 받습니다)</span></div>
+      <div class="frow"><span class="fk">도서관</span><span class="fv">data.go.kr/data/15013109/openapi.do</span></div>
+      <div class="frow"><span class="fk">전통시장</span><span class="fv">data.go.kr/data/15012894/openapi.do</span></div>
+      <div class="frow"><span class="fk">어린이집</span><span class="fv">어린이집정보공개포털 API (제공처 인증키 필요)</span></div>
+      <div class="frow"><span class="fk">연관 표</span><span class="fv">map.daycare · map.library · map.market (3개 모두 생성 완료)</span></div>
     </div>
   </div>
 </section>
 
 <section class="band">
   <div class="wrap">
-    <p class="eyebrow">지금 상태</p>
-    <h2>표는 다 만들어졌고 자료만 기다립니다</h2>
-    <div class="flow">
-      <div class="frow"><span class="fk">어린이집</span><span class="fv">표 <b>완료</b> · 자료 <b>막힘</b>(제공처 키 필요)</span></div>
-      <div class="frow"><span class="fk">도서관</span><span class="fv">표 <b>완료</b> · 자료 활용신청 대기</span></div>
-      <div class="frow"><span class="fk">전통시장</span><span class="fv">표 <b>완료</b> · 자료 활용신청 대기</span></div>
-    </div>
-    <p class="plainline">
-      표 세 개는 <b>스크립트와 정확히 같게</b> 만들어졌습니다(칸 구성 · 열쇠 · 좌표 색인 · 조회 권한 확인).
-      자료만 들어오면 <b>재기동 없이</b> 지도에 점이 찍힙니다. 같은 방식인 <b>학교·공원은 지금도
-      정상</b>이라, 막힌 것은 신청 여부이지 만들어 둔 코드가 아닙니다.
-    </p>
+    <p class="eyebrow"><span class="no">3</span>구현한 내용</p>
+    <ul class="checks">
+      <li class="done">활용신청 버튼의 자리를 찾아 글로 남겼습니다. 로그인해야 보입니다.</li>
+      <li class="done">표 3개가 스크립트와 정확히 같게 만들어진 것을 확인했습니다.</li>
+      <li class="done">어린이집이 LINK 형식이라는 것을 확인하고 문서를 정정했습니다.</li>
+      <li class="done">어린이집정보공개포털 API 가 살아 있는 것을 확인했습니다.</li>
+      <li class="todo">도서관과 전통시장 활용신청 2건은 사람이 해야 합니다.</li>
+      <li class="todo">어린이집 인증키를 받은 뒤 수집 코드를 그 API 에 맞춰 고쳐야 합니다.</li>
+    </ul>
   </div>
 </section>
 
 <section class="band alt">
   <div class="wrap">
-    <p class="eyebrow">사람이 할 일</p>
-    <h2>신청 두 건과 인증키 하나입니다</h2>
+    <p class="eyebrow"><span class="no">4</span>건드리지 않은 것</p>
     <div class="flow">
-      <div class="frow"><span class="fk">1</span><span class="fv">도서관 · 전통시장 <b>활용신청 2건</b> — "오픈 API 정보" 칸까지 내려서</span></div>
-      <div class="frow"><span class="fk">2</span><span class="fv">어린이집 — "바로가기" 로 넘어가 <b>어린이집정보공개포털 인증키</b> 받기</span></div>
-      <div class="frow"><span class="fk">3</span><span class="fv">첫 수집 한 번씩 — <code>/scheduler/apis/library/list</code> · <code>/apis/market/list</code></span></div>
+      <div class="frow"><span class="fk">수집 코드</span><span class="fv">고치지 않았습니다. 막힌 것은 신청 여부이지 만들어 둔 코드가 아닙니다.</span></div>
+      <div class="frow"><span class="fk">학교 · 공원</span><span class="fv">그대로 정상입니다. 같은 방식으로 돌고 있습니다.</span></div>
+      <div class="frow"><span class="fk">표 3개</span><span class="fv">다시 만들지 않았습니다. 이미 맞게 들어가 있습니다.</span></div>
     </div>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap">
+    <p class="eyebrow"><span class="no">5</span>예외 처리</p>
+    <div class="flow">
+      <div class="frow"><span class="fk">활용신청 전</span><span class="fv">포털 주소가 키 두 개 모두 403 입니다. 수집은 0건으로 끝납니다.</span></div>
+      <div class="frow"><span class="fk">표는 있고 자료가 없으면</span><span class="fv">버튼은 생기지만 점이 없습니다. 다음 작업에서 고쳤습니다.</span></div>
+      <div class="frow"><span class="fk">어린이집 API 가 다르면</span><span class="fv">응답이 XML 이고 지역을 하나씩 돌며 받습니다. 표준데이터 틀을 그대로 쓸 수 없습니다.</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="band alt">
+  <div class="wrap">
+    <p class="eyebrow"><span class="no">6</span>확인한 것</p>
+    <ul class="checks">
+      <li class="done">두 페이지 모두 활용신청 버튼이 그 자리에 있는 것을 화면 코드에서 확인했습니다.</li>
+      <li class="done">표 3개의 칸 구성과 키, 좌표 색인, 조회 권한을 확인했습니다.</li>
+      <li class="done">어린이집정보공개포털 API 가 인증키 오류로 답하는 것을 확인했습니다. 살아 있습니다.</li>
+      <li class="done">학교 12,004곳 · 공원 18,558곳 정상.</li>
+    </ul>
   </div>
 </section>
 </div>
@@ -15781,83 +16119,88 @@ response = requests.get("https://api.sj-lab.co.kr/open-api/v1/convenience-store"
       <span>2026-12-14</span>
       <span>첫 수집</span>
     </div>
-    <h1>도서관과 전통시장이 지도에 올라왔습니다</h1>
-    <p class="plainline">활용신청이 끝나 첫 수집을 돌렸습니다 — <b>코드는 고친 곳이 없습니다</b></p>
+    <h1>도서관 · 전통시장 첫 수집</h1>
+    <p class="plainline">활용신청이 끝나 첫 수집을 돌렸습니다. 코드는 고친 곳이 없습니다.</p>
     <dl class="facts">
-      <div><dt>도서관</dt><dd class="ok"><b>3,458곳</b></dd></div>
-      <div><dt>전통시장</dt><dd class="ok"><b>1,382곳</b></dd></div>
+      <div><dt>도서관</dt><dd class="ok">3,458곳</dd></div>
+      <div><dt>전통시장</dt><dd class="ok">1,382곳</dd></div>
       <div><dt>자동 수집</dt><dd class="ok">매일 05:10 · 05:40</dd></div>
-      <div><dt>어린이집</dt><dd class="pending">아직 — 제공처 인증키 대기</dd></div>
+      <div><dt>어린이집</dt><dd class="pending">제공처 인증키 대기</dd></div>
     </dl>
   </div>
 </header>
 
 <section class="band">
   <div class="wrap">
-    <p class="eyebrow">받아서 넣었습니다</p>
-    <h2>받은 수와 올린 수가 다른 것은 정상입니다</h2>
-    <div class="flow">
-      <div class="frow"><span class="fk">도서관</span><span class="fv">포털이 준 3,627곳 → 지도에 <b>3,458곳</b></span></div>
-      <div class="frow"><span class="fk">전통시장</span><span class="fv">포털이 준 1,403곳 → 지도에 <b>1,382곳</b></span></div>
-    </div>
-    <p class="plainline">
-      <b>위도·경도가 비어 있는 곳</b>(도서관 107 · 전통시장 21)은 지도에 찍을 수가 없어 빠집니다.
-      도서관은 이름과 좌표가 똑같이 겹치는 62곳이 더 합쳐졌습니다.
-    </p>
+    <p class="eyebrow"><span class="no">1</span>뭐 했는지</p>
+    <p>활용신청이 끝나 도서관과 전통시장 첫 수집을 돌렸습니다. 도서관 3,458곳, 전통시장 1,382곳이 들어왔습니다. 코드는 고친 곳이 없습니다.</p>
+    <p>공원 때 명세는 대문자인데 실제는 카멜이어서 하마터면 모든 칸이 빌 뻔했습니다. 그래서 이번에는 후보 이름을 여러 꼴로 늘어놓고 한 건도 못 읽으면 실제 이름을 오류로 찍게 해 두었습니다. 첫 응답은 명세 그대로였고 도서관 명세의 오타인 COLSE 까지 실제로 그대로 왔습니다.</p>
+    <pre class="prompt">도서관, 전통시장 활용신청 했어 수집 돌려줘</pre>
   </div>
 </section>
 
 <section class="band alt">
   <div class="wrap">
-    <p class="eyebrow">미리 막아 둔 것</p>
-    <h2>걱정했던 일은 일어나지 않았습니다</h2>
-    <p>
-      공원 때 <b>"명세는 대문자인데 실제는 카멜"</b> 이어서 하마터면 모든 칸이 빌 뻔했기 때문에,
-      이번에는 후보 이름을 여러 꼴로 늘어놓고 <b>한 건도 못 읽으면 실제 이름을 오류로 찍게</b> 해
-      두었습니다. 첫 응답은 <b>명세 그대로</b>였고, 도서관 명세의 오타(<code>COLSE</code>)까지
-      실제로 그대로 왔습니다. <b>빈 칸은 하나도 없었습니다.</b>
-    </p>
-  </div>
-</section>
-
-<section class="band">
-  <div class="wrap">
-    <p class="eyebrow">자동 수집</p>
-    <h2>날마다 저절로 받아 옵니다</h2>
+    <p class="eyebrow"><span class="no">2</span>본 파일 / 바뀐 파일</p>
+    <ul class="files">
+      <li><span class="repo">sj-lab</span>db/README.md · docs/system-architecture.md · history/history_v4.87.md · history/web/*</li>
+      <li><span class="repo">sj-lab-scheduler</span>CLAUDE.md</li>
+      <li><span class="repo">sj-lab-estate</span>CLAUDE.md</li>
+    </ul>
     <div class="flow">
-      <div class="frow"><span class="fk">어린이집</span><span class="fv">매일 03:10</span></div>
-      <div class="frow"><span class="fk">학교</span><span class="fv">매일 03:40</span></div>
-      <div class="frow"><span class="fk">공원</span><span class="fv">매일 04:40</span></div>
-      <div class="frow"><span class="fk">도서관</span><span class="fv"><b>매일 05:10</b></span></div>
-      <div class="frow"><span class="fk">전통시장</span><span class="fv"><b>매일 05:40</b></span></div>
-    </div>
-    <p class="plainline">30분씩 떨어뜨려 다른 수집과 겹치지 않습니다.</p>
-  </div>
-</section>
-
-<section class="band alt">
-  <div class="wrap">
-    <p class="eyebrow">확인</p>
-    <h2>화면에서 실제로 보입니다</h2>
-    <div class="flow">
-      <div class="frow"><span class="fk">종류</span><span class="fv">쓸 수 있는 종류가 <b>11가지 전부</b>로 늘었습니다</span></div>
-      <div class="frow"><span class="fk">지도</span><span class="fv">서울 도심 한 화면에 <b>도서관 39곳 · 전통시장 41곳</b></span></div>
-      <div class="frow"><span class="fk">점을 누르면</span><span class="fv">장서 수 · 좌석 수 · 개관 시간 / 점포 수 · 취급 품목 · 주차장</span></div>
-      <div class="frow"><span class="fk">주변 환경</span><span class="fv">강남 경남아파트 기준 <b>도서관 184m(3분) · 전통시장 571m(8분)</b></span></div>
+      <div class="frow"><span class="fk">부른 API</span><span class="fv">GET /scheduler/apis/library/list · /apis/market/list</span></div>
+      <div class="frow"><span class="fk">연관 표</span><span class="fv">map.library · map.market</span></div>
+      <div class="frow"><span class="fk">받은 수 · 담긴 수</span><span class="fv">도서관 3,627 → 3,458곳 · 전통시장 1,403 → 1,382곳</span></div>
     </div>
   </div>
 </section>
 
 <section class="band">
   <div class="wrap">
-    <p class="eyebrow">남은 하나</p>
-    <h2>어린이집은 아직 받을 수 없습니다</h2>
-    <p>
-      <b>공공데이터포털로는 받을 수 없습니다</b>(제공기관으로 넘기는 "LINK" 형식).
-      어린이집정보공개포털 인증키를 받으시면 그 API 에 맞춰 수집 코드를 고치겠습니다.
-      그때까지는 <b>단추는 생기지만 켜도 점이 없습니다</b> — 표는 있고 안이 비어서입니다.
-      단지 상세의 "주변 환경" 에서는 그 줄이 <b>아예 빠지므로</b> 빈 줄로 보이지는 않습니다.
-    </p>
+    <p class="eyebrow"><span class="no">3</span>구현한 내용</p>
+    <ul class="checks">
+      <li class="done">도서관 3,458곳을 받아 담았습니다.</li>
+      <li class="done">전통시장 1,382곳을 받아 담았습니다.</li>
+      <li class="done">쓸 수 있는 종류가 11가지 전부로 늘었습니다.</li>
+      <li class="done">단지 주변 환경에 두 줄이 늘었습니다. 화면은 고치지 않았습니다.</li>
+      <li class="todo">어린이집은 아직입니다. 어린이집정보공개포털 인증키가 필요합니다.</li>
+    </ul>
+  </div>
+</section>
+
+<section class="band alt">
+  <div class="wrap">
+    <p class="eyebrow"><span class="no">4</span>건드리지 않은 것</p>
+    <div class="flow">
+      <div class="frow"><span class="fk">수집 코드</span><span class="fv">고친 곳이 없습니다. 만들어 둔 그대로 돌았습니다.</span></div>
+      <div class="frow"><span class="fk">화면 쪽</span><span class="fv">고치지 않았습니다. 주변 환경의 줄 이름을 서버가 줍니다.</span></div>
+      <div class="frow"><span class="fk">좌표가 없는 행</span><span class="fv">버리지 않고 표에 남겨 둡니다. 지도에만 안 찍습니다.</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap">
+    <p class="eyebrow"><span class="no">5</span>예외 처리</p>
+    <div class="flow">
+      <div class="frow"><span class="fk">좌표가 비면</span><span class="fv">지도에 찍을 수 없어 빠집니다. 도서관 107곳 · 전통시장 21곳입니다.</span></div>
+      <div class="frow"><span class="fk">이름과 좌표가 겹치면</span><span class="fv">한 곳으로 합칩니다. 도서관 62곳이 합쳐졌습니다.</span></div>
+      <div class="frow"><span class="fk">항목 이름이 다르면</span><span class="fv">두 꼴을 함께 후보로 둡니다. 이번에는 모두 명세 그대로였습니다.</span></div>
+      <div class="frow"><span class="fk">어린이집</span><span class="fv">단추는 생기지만 켜도 점이 없습니다. 다음 작업에서 고쳤습니다.</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="band alt">
+  <div class="wrap">
+    <p class="eyebrow"><span class="no">6</span>확인한 것</p>
+    <ul class="checks">
+      <li class="done">쓸 수 있는 종류가 11가지 전부로 늘었습니다.</li>
+      <li class="done">서울 도심 한 화면에 도서관 39곳과 전통시장 41곳이 보입니다.</li>
+      <li class="done">점을 누르면 장서 수와 좌석 수, 개관 시간이 뜹니다.</li>
+      <li class="done">강남 경남아파트 기준 도서관 184m · 전통시장 571m.</li>
+      <li class="done">어느 칸도 비지 않았습니다. 오타 COLSE 까지 명세 그대로였습니다.</li>
+    </ul>
   </div>
 </section>
 </div>
@@ -15871,64 +16214,190 @@ response = requests.get("https://api.sj-lab.co.kr/open-api/v1/convenience-store"
       <span>2026-12-14</span>
       <span>빈 레이어</span>
     </div>
-    <h1>자료가 없는 레이어는 단추도 만들지 않습니다</h1>
-    <p class="plainline">어린이집을 켜도 아무것도 안 나오던 것 — <b>자료가 0건인데 단추가 생긴 탓</b>이었습니다</p>
+    <h1>어린이집 버튼 숨김 (자료 0건)</h1>
+    <p class="plainline">어린이집 레이어를 켜도 지도에 표출되지 않던 것을 고쳤습니다. 자료가 0건인데 버튼이 생긴 탓이었습니다.</p>
     <dl class="facts">
-      <div><dt>증상</dt><dd class="bad">켜도 점이 하나도 없음</dd></div>
-      <div><dt>원인</dt><dd>표가 <b>있는지</b>만 보고 판단</dd></div>
-      <div><dt>고침</dt><dd class="ok">비어 있으면 <b>종류에서 뺀다</b></dd></div>
-      <div><dt>되돌아오기</dt><dd class="ok">수집 한 번 → <b>60초 안에</b></dd></div>
+      <div><dt>증상</dt><dd class="bad">레이어가 표출되지 않음</dd></div>
+      <div><dt>원인</dt><dd>자료가 0건인데 버튼이 생김</dd></div>
+      <div><dt>고침</dt><dd class="ok">자료 없는 종류는 목록에서 뺌</dd></div>
+      <div><dt>되돌아오기</dt><dd class="ok">수집 한 번 · 60초 안에</dd></div>
     </dl>
   </div>
 </header>
 
 <section class="band">
   <div class="wrap">
-    <p class="eyebrow">무엇이 문제였나</p>
-    <h2>쓰는 사람에게는 "표가 없는 것" 과 똑같은 일입니다</h2>
-    <p>
-      어린이집은 아직 받을 수 없어 표가 <b>0건</b>인데, 서버가 <b>"표가 있는가" 만 보고</b>
-      쓸 수 있는 종류에 넣어 주었습니다. 그래서 단추는 생기는데 켜도 아무 일이 없어
-      <b>"고장 난 건가"</b> 로 읽혔습니다. 판단을 같이 하도록 고쳤습니다.
-    </p>
+    <p class="eyebrow"><span class="no">1</span>뭐 했는지</p>
+    <p>어린이집은 아직 자료를 받을 수 없어 표가 비어 있습니다. 그런데 서버는 표가 있는지만 보고 쓸 수 있는 종류에 넣었습니다. 그래서 버튼은 생기는데 켜도 지도에 표출되지 않아 고장으로 보였습니다. 이제 자료가 들어 있는지까지 함께 봅니다.</p>
+    <pre class="prompt">어린이집 레이어를 켰을떄 지도에 표출이 안돼</pre>
   </div>
 </section>
 
 <section class="band alt">
   <div class="wrap">
-    <p class="eyebrow">고친 것</p>
-    <h2>표가 있어도 안이 비어 있으면 뺍니다</h2>
+    <p class="eyebrow"><span class="no">2</span>본 파일 / 바뀐 파일</p>
+    <ul class="files">
+      <li><span class="repo">sj-lab-estate</span>EstateMapper.xml · EstateMapper.java · EstateService.java · CLAUDE.md</li>
+      <li><span class="repo">sj-lab</span>CLAUDE.md · docs/system-architecture.md · history/history_v4.88.md · history/web/*</li>
+    </ul>
     <div class="flow">
-      <div class="frow"><span class="fk">지금</span><span class="fv">쓸 수 있는 종류 <b>11가지 → 10가지</b>(어린이집 빠짐)</span></div>
-      <div class="frow"><span class="fk">되돌아오기</span><span class="fv">수집이 한 번 돌면 <b>60초 안에 저절로</b> — 서버를 다시 띄울 필요가 없습니다</span></div>
-      <div class="frow"><span class="fk">속도</span><span class="fv">한 행만 들여다보므로 표가 아무리 커도 느려지지 않습니다</span></div>
-      <div class="frow"><span class="fk">안전</span><span class="fv">표 이름을 질의에 <b>글자로 끼워 넣지 않았습니다</b> — 갈래만 고르고 이름은 질의 안에 박아 둡니다</span></div>
+      <div class="frow"><span class="fk">연관 API</span><span class="fv">GET /estate/status 의 facilityKinds · GET /estate/{type}/map/facilities</span></div>
+      <div class="frow"><span class="fk">연관 표</span><span class="fv">map.daycare (0건) · map.library · map.market · map.school · map.park</span></div>
     </div>
   </div>
 </section>
 
 <section class="band">
   <div class="wrap">
-    <p class="eyebrow">확인</p>
-    <h2>한 종류 때문에 나머지가 죽지 않습니다</h2>
+    <p class="eyebrow"><span class="no">3</span>구현한 내용</p>
+    <ul class="checks">
+      <li class="done">표에 행이 있는지 보는 질의를 더했습니다(existsKindRow).</li>
+      <li class="done">표가 있는지 보던 판단에 행이 있는지를 함께 걸었습니다.</li>
+      <li class="done">쓸 수 있는 종류 목록에서 어린이집이 빠졌습니다. 11가지에서 10가지입니다.</li>
+      <li class="done">표 이름을 질의에 글자로 끼워 넣지 않았습니다. 종류만 고르고 이름은 질의 안에 둡니다.</li>
+      <li class="done">판단 결과를 60초 담아 둡니다. 수집이 한 번 돌면 다시 띄우지 않아도 버튼이 생깁니다.</li>
+      <li class="todo">어린이집 자료 수집은 못 했습니다. 어린이집정보공개포털 인증키가 필요합니다.</li>
+    </ul>
+  </div>
+</section>
+
+<section class="band alt">
+  <div class="wrap">
+    <p class="eyebrow"><span class="no">4</span>건드리지 않은 것</p>
     <div class="flow">
-      <div class="frow"><span class="fk">종류 목록</span><span class="fv">어린이집 빠짐 — 게이트웨이를 거쳐도 같음</span></div>
-      <div class="frow"><span class="fk">억지로 켜면</span><span class="fv">조용히 빠지고 <b>도서관 39곳은 그대로</b> 내려옴</span></div>
-      <div class="frow"><span class="fk">주변 환경</span><span class="fv">종전에도 그 줄이 아예 빠져 빈 줄은 없었음</span></div>
-      <div class="frow"><span class="fk">화면 쪽</span><span class="fv"><b>고칠 것 없음</b> — 서버가 주는 목록만 보고 그립니다</span></div>
+      <div class="frow"><span class="fk">화면 쪽</span><span class="fv">고치지 않았습니다. 서버가 주는 종류 목록만 보고 버튼을 그립니다.</span></div>
+      <div class="frow"><span class="fk">다른 종류</span><span class="fv">학교 · 공원 · 도서관 · 전통시장의 판단은 그대로입니다.</span></div>
+      <div class="frow"><span class="fk">표</span><span class="fv">map.daycare 를 지우지 않았습니다. 자료가 들어오면 그대로 씁니다.</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap">
+    <p class="eyebrow"><span class="no">5</span>예외 처리</p>
+    <div class="flow">
+      <div class="frow"><span class="fk">자료가 없을 때</span><span class="fv">오류가 아니라 그 종류만 조용히 빠집니다. 버튼을 그리지 않습니다.</span></div>
+      <div class="frow"><span class="fk">표가 없을 때</span><span class="fv">전과 같습니다. 그 종류만 빠지고 나머지는 그대로 나옵니다.</span></div>
+      <div class="frow"><span class="fk">억지로 켜면</span><span class="fv">그 종류만 빠지고 나머지는 내려옵니다. 도서관 39곳이 그대로 왔습니다.</span></div>
+      <div class="frow"><span class="fk">질의가 실패하면</span><span class="fv">그 종류를 쓸 수 없는 것으로 보고 넘어갑니다. 조회가 통째로 죽지 않습니다.</span></div>
+      <div class="frow"><span class="fk">단지 상세</span><span class="fv">주변 환경에서 그 줄이 아예 빠집니다. 빈 줄로 보이지 않습니다.</span></div>
     </div>
   </div>
 </section>
 
 <section class="band alt">
   <div class="wrap">
-    <p class="eyebrow">남은 것</p>
-    <h2>어린이집 자료는 아직 받을 수 없습니다</h2>
-    <p>
-      공공데이터포털이 <b>제공기관으로 넘기는 "LINK" 형식</b>이라 그렇습니다(v4.86 참고).
-      <b>어린이집정보공개포털 인증키</b>를 받으시면 그 API 에 맞춰 수집을 고치겠습니다 —
-      자료가 들어오면 단추는 <b>저절로 돌아옵니다.</b>
-    </p>
+    <p class="eyebrow"><span class="no">6</span>확인한 것</p>
+    <ul class="checks">
+      <li class="done">빌드 통과. 컴파일 오류 0건.</li>
+      <li class="done">쓸 수 있는 종류 10가지. 게이트웨이를 거쳐도 같습니다.</li>
+      <li class="done">어린이집 · 도서관을 함께 켜 달라고 보내면 도서관 39곳만 내려옵니다.</li>
+      <li class="done">학교 62곳 · 공원 77곳 · 전통시장 41곳 그대로입니다.</li>
+      <li class="done">화면 폭 1500 · 768 · 390 가로 넘침 0 · 콘솔 오류 0건.</li>
+    </ul>
+  </div>
+</section>
+</div>
+
+<div class="vpane" data-ver="4.89" id="pane-v4.89" hidden>
+<header class="masthead">
+  <div class="wrap">
+    <div class="stamp">
+      <span class="ver">v4.89</span>
+      <span>2026-12-14</span>
+      <span>작업로그 양식</span>
+    </div>
+    <h1>작업로그 양식 통일 · 말투 정리</h1>
+    <p class="plainline">작업로그가 AI 가 쓴 글처럼 읽힌다는 지적을 받았습니다. 쓰는 틀을 문서 하나로 못 박고 최신 20개를 그 틀로 다시 썼습니다.</p>
+    <dl class="facts">
+      <div><dt>새 문서</dt><dd class="ok">docs/work-log-format.md</dd></div>
+      <div><dt>바꾼 항목</dt><dd class="ok">20개 (v4.69 ~ v4.88)</dd></div>
+      <div><dt>칸</dt><dd class="ok">여섯 칸 고정</dd></div>
+      <div><dt>남은 것</dt><dd class="warn">176개 · 지난 md 파일</dd></div>
+    </dl>
+  </div>
+</header>
+
+<section class="band">
+  <div class="wrap">
+    <p class="eyebrow"><span class="no">1</span>뭐 했는지</p>
+    <p>보내 주신 요청 템플릿을 문서로 만들고, 작업로그도 같은 여섯 칸을 쓰게 했습니다. 뭐 했는지 · 본 파일과 바뀐 파일 · 구현한 내용 · 건드리지 않은 것 · 예외 처리 · 확인한 것입니다.</p>
+    <p>말투도 함께 고쳤습니다. 제목은 무엇 + 추가 · 수정 · 삭제 꼴로 줄이고 본문은 '~습니다' 로 끝맺습니다. 굵은 글씨와 줄표는 쓰지 않습니다.</p>
+    <p>중간에 한 번 크게 되돌렸습니다. 정보량을 문장 3~4개로 줄였다가 이전 정보 개수가 맞다는 말씀을 듣고 원래대로 돌렸습니다. 구조는 그대로 두고 글만 바꿨습니다.</p>
+    <pre class="prompt">sj-lab 작업로그를 변경하려고하는데 1. 너무 ai적인 말투 2. 끝맺음없는 말투 3. 너무 복잡함 모든 내역에 대해서 심플하게 변경해줘</pre>
+    <pre class="prompt">아니야 이전 방식의 정보개수가 맞는거같아 전체적으로 말투와 어투만 방금 바꾼 방식으로 바꿔줘</pre>
+    <pre class="prompt">단추 -> 버튼 이런식으로 일상적인 단어로 선택해줘</pre>
+    <pre class="prompt">켜도 점이 하나도 없음 -> 레이어가 표출되지않음 / '쓰는 사람에게는 표가 없는 것과 똑같은 일' 무슨뜻인지 모르겠어 읽어지지가않아</pre>
+    <pre class="prompt">구현한내용에 x 표시는 뭐야? 혹시 수행한내용이라면 v 표시해줘</pre>
+  </div>
+</section>
+
+<section class="band alt">
+  <div class="wrap">
+    <p class="eyebrow"><span class="no">2</span>본 파일 / 바뀐 파일</p>
+    <ul class="files">
+      <li><span class="repo">sj-lab</span>docs/work-log-format.md(새 파일) · CLAUDE.md · history/history_v4.89.md(새 파일) · history/web/artifact.html · history/web/index.html</li>
+    </ul>
+    <div class="flow">
+      <div class="frow"><span class="fk">연관 API</span><span class="fv">없음. 문서와 정적 페이지만 바뀌었습니다</span></div>
+      <div class="frow"><span class="fk">발행 주소</span><span class="fv">claude.ai/artifact/HhEYu2UmxSko5h8uef7hB9</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap">
+    <p class="eyebrow"><span class="no">3</span>구현한 내용</p>
+    <ul class="checks">
+      <li class="done">작업 요청과 작업로그 양식을 docs/work-log-format.md 로 만들었습니다.</li>
+      <li class="done">최신 20개를 그 양식의 여섯 칸으로 다시 썼습니다.</li>
+      <li class="done">제목을 무엇 + 추가 · 수정 · 삭제 꼴로 줄였습니다.</li>
+      <li class="done">본문을 '~습니다' 로 끝맺고 굵은 글씨와 줄표를 없앴습니다.</li>
+      <li class="done">억지로 옮긴 낱말을 되돌렸습니다. 단추는 버튼, 머리말은 헤더입니다.</li>
+      <li class="done">낱말을 바꾸며 어긋난 조사 11가지를 바로잡았습니다.</li>
+      <li class="done">빗대어 적어 안 읽히던 문장을 본 대로 고쳤습니다.</li>
+      <li class="done">각 항목 끝에 바뀐 파일 목록을 넣었습니다.</li>
+      <li class="done">수행 표시를 ✓, 못 한 것을 ☐ 로 바꿨습니다.</li>
+      <li class="todo">나머지 176개(v1.0 ~ v4.68)는 아직입니다.</li>
+      <li class="todo">지난 history/history_v*.md 파일들도 아직 여섯 칸이 아닙니다.</li>
+    </ul>
+  </div>
+</section>
+
+<section class="band alt">
+  <div class="wrap">
+    <p class="eyebrow"><span class="no">4</span>건드리지 않은 것</p>
+    <div class="flow">
+      <div class="frow"><span class="fk">정보량</span><span class="fv">줄이지 않았습니다. 한때 문장 3~4개로 줄였다가 되돌렸습니다.</span></div>
+      <div class="frow"><span class="fk">숫자와 사실</span><span class="fv">그대로입니다. 자리만 옮기고 말투만 바꿨습니다.</span></div>
+      <div class="frow"><span class="fk">명령 · 코드 · 프롬프트 원문</span><span class="fv">바꾸지 않았습니다. 파일 이름도 그대로입니다.</span></div>
+      <div class="frow"><span class="fk">페이지 구조</span><span class="fv">탭과 칩, 접기는 그대로입니다. 칸 CSS만 더했습니다.</span></div>
+      <div class="frow"><span class="fk">화면에 뜨는 말</span><span class="fv">레이어 · API · 게이트웨이는 바꾸지 않았습니다.</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap">
+    <p class="eyebrow"><span class="no">5</span>예외 처리</p>
+    <div class="flow">
+      <div class="frow"><span class="fk">해당 없음</span><span class="fv">문서와 정적 페이지라 실패할 자리가 없습니다.</span></div>
+      <div class="frow"><span class="fk">양식의 빈 칸</span><span class="fv">비워 두지 않고 '없음' 이라고 적습니다. 안 쓴 것인지 없는 것인지 알 수 없습니다.</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="band alt">
+  <div class="wrap">
+    <p class="eyebrow"><span class="no">6</span>확인한 것</p>
+    <ul class="checks">
+      <li class="done">20개 모두 여섯 칸이 1 ~ 6 순서로 있습니다.</li>
+      <li class="done">칩 제목과 본문 제목이 모두 같습니다.</li>
+      <li class="done">굵은 글씨 0개 · 줄표 0개.</li>
+      <li class="done">화면 폭 1500 · 768 · 390 가로 넘침 0.</li>
+      <li class="done">콘솔 오류 0건.</li>
+      <li class="done">칸 196 · 칩 196 · 카드 196 으로 개수가 맞습니다.</li>
+    </ul>
   </div>
 </section>
 </div>
