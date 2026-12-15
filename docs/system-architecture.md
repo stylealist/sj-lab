@@ -117,14 +117,14 @@
 | `POST`·`DELETE /estate/member/favorites/{aptSeq}`, `POST .../seen` | 같음 | `member.estate_favorite` | 담기 · 빼기 · "새 거래" 지우기 |
 | `GET /estate/member/favorites/targets` | 같음 | `member.estate_favorite`(`target_*`) + `apt_trade`·`apt_rent` | 목표가를 정해 둔 단지만 — 지도 🔔 표시 |
 | `PUT`·`DELETE /estate/member/favorites/{aptSeq}/target` | 같음 | `member.estate_favorite` | 목표가 정하기 · 끄기 |
-| `GET /estate/member/kakao/status` · `/authorize-url` | `KakaoController`(sj-lab-estate) | `member.estate_kakao` | 카카오톡 알림 연결 상태 · 동의 화면 주소 |
+| `GET /estate/member/kakao/status` · `/authorize-url` | `KakaoController`(sj-lab-estate) | `member.estate_kakao` | 카카오톡 알림 연결 상태 · 동의 화면 주소. `visit_notify_ready` 는 임장 날 알림 칸이 있는지만 알려 준다 |
 | `PUT`·`DELETE /estate/member/kakao/link`, `PUT /enabled`, `POST /test` | 같음 | `member.estate_kakao` + 카카오 API | 연결 · 해제 · 켜고 끄기 · 시험 발송 |
 | `PUT /estate/member/kakao/new-deal` | 같음 | `member.estate_kakao.notify_new_deal` | **새 거래도 받을지**(2026-12-08, 기본 꺼짐) |
 | `GET`·`DELETE /estate/member/recent`, `POST /estate/member/recent/{aptSeq}` | 같음 | `member.estate_recent` | 최근 본 단지 |
 | `GET /estate/member/notes`, `GET`·`PUT`·`DELETE /estate/member/notes/{aptSeq}` | 같음 | `member.estate_note` | 단지 메모 |
 | `GET /estate/member/reviews`, `GET`·`PUT`·`DELETE /estate/member/reviews/{aptSeq}` | 같음 | `member.estate_review` | 임장 체크리스트(`VisitReview.js`·`ComplexCompare.js`) |
 | `POST`·`GET /estate/member/reviews/{aptSeq}/files`, `GET`·`DELETE .../files/{fileId}` | 같음 | `member.estate_review_file`(바이너리) | 임장 사진·동영상(`VisitReview.js`) |
-| `GET /estate/member/plans?status=&from=` · `POST /estate/member/plans/{aptSeq}` | 같음 | `member.estate_visit_plan` | 임장 계획 — 가 볼 단지·날짜(`VisitPlans.js`) |
+| `GET /estate/member/plans?status=&from=` · `POST /estate/member/plans/{aptSeq}` | 같음 | `member.estate_visit_plan` | 임장 계획 — 가 볼 단지·날짜. 저장 본문에 `notify_kakao` 가 있으면 임장 날 카카오톡 알림(`VisitPlans.js`) |
 | `PUT /estate/member/plans/{planId}/status` · `DELETE /estate/member/plans/{planId}` | 같음 | 같음 | 다녀옴 · 취소 · 되돌림 · 지우기 |
 
 **게이트웨이 접속 확인(`GET /check`, 2026-12-03 신설)**: 게이트웨이가 **라우팅을 타지 않고 직접**
@@ -526,6 +526,15 @@
     지난 일정은 빼고 앞으로 올 것만 보여 준다.
   - 메모·임장과 같은 규칙으로 **관심 단지에도 함께 담고**, **회원 데이터라 공개 API 에는
     열지 않는다**.
+  - **임장 날 카카오톡 알림**(2026-12-15). 계획을 저장할 때 켠 것만, 가 볼 날 그 시각에
+    나와의 채팅으로 한 번 보낸다. 시각이 없으면 그날 한 번이다. 지난 날은 보내지 않는다.
+    칸은 `notify_kakao`·`kakao_notified_at`(`db/estate/estate_member_visit_plan_kakao.sql`,
+    **2026-12-15 실행 완료**). 둘 다 있어야 `GET /estate/member/kakao/status` 의 `visit_notify_ready` 가
+    true 가 되고, 그 전에는 계획 창이 그 줄을 숨긴다. 기본값은 꺼짐이라 예전에 저장한 계획은
+    쪽지를 보내지 않는다. 시각을 바꾸거나 알림을 다시 켜면 보낸 기록을 비워 새 시각에 다시
+    보낸다. 메모만 고치면 다시 보내지 않는다. 같은 날 여러 곳이면 한 통으로 묶고, 보내기
+    전에 기록한 뒤 실패하면 전부 되돌린다. 새 거래 스위치와는 따로이고, 카카오 연결의
+    `enabled` 만 따른다.
 - **임장 기록을 한 장짜리 보고서로 뽑는다**(2026-12-04, 색 맞춤 2026-12-08, 화면 쪽 기능).
   **새 API 는 없다** — 화면이 새 창에 보고서 HTML 을 그리고 브라우저 인쇄의 "PDF 로 저장" 을
   쓴다(`sj-lab-estate-web/src/components/visitReport.js`). 사진은 출입증이 있어야 받을 수 있어
