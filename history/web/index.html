@@ -149,6 +149,70 @@
 
     <div class="card">
       <div class="ver-head">
+        <span class="tag">v4.98</span>
+        <span class="ver-title">첫 화면 단지 줌 수정<span class="ver-note">단지 줌</span></span>
+        <span class="date">2026-12-15</span>
+      </div>
+      <ul>
+        <li>부동산 지도에 처음 들어올 때 가끔 아파트 단지가 안 나오는 줌으로 열리던 것을 고쳤습니다.</li>
+        <li>처음 화면은 14에서 시작합니다. 단지는 13부터 나옵니다.</li>
+        <li>들어온 뒤 1.2초 동안은 휠을 받지 않고, 단지가 안 나오는 줌이면 14로 되돌립니다.</li>
+        <li>다시 열었을 때 단지 목록에 은마, 개포주공1단지가 보였습니다. 360 · 390 · 430 · 768 · 1500 에서 가로 넘침이 없습니다.</li>
+      </ul>
+      <p class="files"><b>sj-lab-estate-web</b> EstateMap.js · CLAUDE.md · <b>sj-lab</b> history/history_v4.98.md(새 파일)</p>
+      <p><a href="../history_v4.98.md">history_v4.98.md 원문 보기</a></p>
+    </div>
+
+    <div class="card">
+      <div class="ver-head">
+        <span class="tag">v4.97</span>
+        <span class="ver-title">임장 계획 상태 버튼 흔들림 수정<span class="ver-note">상태 버튼</span></span>
+        <span class="date">2026-12-15</span>
+      </div>
+      <ul>
+        <li>내 임장 노트, 임장 계획에서 되돌림, 다녀옴, 취소를 누를 때 화면이 위아래로 움직이던 것을 고쳤습니다.</li>
+        <li>그 일정만 바로 바꿉니다. 불러오는 중은 생기지 않고, 갈 예정 숫자만 탭에 맞춥니다.</li>
+        <li>잠실엘스는 취소, 다녀옴을 눌렀다가 되돌림으로 갈 예정에 돌려 두었습니다.</li>
+        <li>360 · 390 · 430 · 768 · 1500 에서 가로 넘침이 없습니다.</li>
+      </ul>
+      <p class="files"><b>sj-lab-estate-web</b> VisitPlans.js · MyPage.js · MyEstate.js · <b>sj-lab</b> history/history_v4.97.md(새 파일)</p>
+      <p><a href="../history_v4.97.md">history_v4.97.md 원문 보기</a></p>
+    </div>
+
+    <div class="card">
+      <div class="ver-head">
+        <span class="tag">v4.96</span>
+        <span class="ver-title">임장 계획 알림 켜기 흔들림 수정<span class="ver-note">흔들림</span></span>
+        <span class="date">2026-12-15</span>
+      </div>
+      <ul>
+        <li>내 임장 노트, 임장 계획에서 카카오톡 알림을 켜고 끌 때 일정 목록이 위아래로 움직이던 것을 고쳤습니다.</li>
+        <li>알림만 바꿀 때는 그 줄의 켜짐, 꺼짐만 바로 바뀝니다. 불러오는 중은 생기지 않습니다.</li>
+        <li>잠실엘스 줄의 위쪽은 570, 높이는 72로 그대로입니다. 껐다가 다시 켰습니다.</li>
+        <li>360 · 390 · 430 · 768 · 1500 에서 가로 넘침이 없습니다. 알림 줄 높이는 27 입니다.</li>
+      </ul>
+      <p class="files"><b>sj-lab-estate-web</b> VisitPlans.js · <b>sj-lab</b> history/history_v4.96.md(새 파일)</p>
+      <p><a href="../history_v4.96.md">history_v4.96.md 원문 보기</a></p>
+    </div>
+
+    <div class="card">
+      <div class="ver-head">
+        <span class="tag">v4.95</span>
+        <span class="ver-title">내 임장 노트 카카오톡 알림 표시 추가<span class="ver-note">알림 켜기</span></span>
+        <span class="date">2026-12-15</span>
+      </div>
+      <ul>
+        <li>내 임장 노트의 갈 예정 일정마다 카카오톡 알림 켜짐, 꺼짐이 나옵니다.</li>
+        <li>누르면 그 일정만 바뀝니다. 다시 켜면 보낸 기록을 비웁니다.</li>
+        <li>연결 전에 켜면 카카오 동의 화면으로 갑니다. 지난 일정에는 없습니다.</li>
+        <li>잠실엘스는 켰다가 다시 껐습니다. 360 · 390 · 430 · 768 · 1500 에서 가로 넘침이 없습니다.</li>
+      </ul>
+      <p class="files"><b>sj-lab-estate-web</b> VisitPlans.js · api.js · <b>sj-lab-estate</b> MemberController.java · MemberService.java · <b>sj-lab</b> docs/system-architecture.md · history/history_v4.95.md(새 파일)</p>
+      <p><a href="../history_v4.95.md">history_v4.95.md 원문 보기</a></p>
+    </div>
+
+    <div class="card">
+      <div class="ver-head">
         <span class="tag">v4.94</span>
         <span class="ver-title">임장 날 카카오톡 알림 추가<span class="ver-note">임장 알림</span></span>
         <span class="date">2026-12-15</span>
