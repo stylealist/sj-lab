@@ -740,7 +740,7 @@
       <button type="button" class="vchip" role="tab" data-ver="4.81" aria-controls="pane-v4.81" title="지하철 레이어 작업 취소"><span class="pv">v4.81</span><span class="pt">되돌림</span></button>
       <button type="button" class="vchip" role="tab" data-ver="4.82" aria-controls="pane-v4.82" title="공원 레이어 추가"><span class="pv">v4.82</span><span class="pt">공원 레이어</span></button>
       <button type="button" class="vchip" role="tab" data-ver="4.83" aria-controls="pane-v4.83" title="공원 17,696곳 첫 수집"><span class="pv">v4.83</span><span class="pt">공원 수집</span></button>
-      <button type="button" class="vchip" role="tab" data-ver="4.84" aria-controls="pane-v4.84" title="주변시설 묶음 추가 · 교통 정보 되돌림"><span class="pv">v4.84</span><span class="pt">묶음 · 되돌림</span></button><button type="button" class="vchip" role="tab" data-ver="4.85" aria-controls="pane-v4.85" title="어린이집 · 도서관 · 전통시장 레이어 추가"><span class="pv">v4.85</span><span class="pt">생활 레이어</span></button><button type="button" class="vchip" role="tab" data-ver="4.86" aria-controls="pane-v4.86" title="표 3개 생성 · 어린이집 수집 막힘"><span class="pv">v4.86</span><span class="pt">신청 · 막힌 길</span></button><button type="button" class="vchip" role="tab" data-ver="4.87" aria-controls="pane-v4.87" title="도서관 · 전통시장 첫 수집"><span class="pv">v4.87</span><span class="pt">첫 수집</span></button><button type="button" class="vchip" role="tab" data-ver="4.88" aria-controls="pane-v4.88" title="어린이집 버튼 숨김 (자료 0건)"><span class="pv">v4.88</span><span class="pt">빈 레이어</span></button><button type="button" class="vchip" role="tab" data-ver="4.89" aria-controls="pane-v4.89" title="작업로그 양식 통일 · 말투 정리"><span class="pv">v4.89</span><span class="pt">작업로그 양식</span></button><button type="button" class="vchip" role="tab" data-ver="4.90" aria-controls="pane-v4.90" title="부동산 사이트 컨셉을 임장 노트로 변경"><span class="pv">v4.90<span class="dot" title="최신" aria-label="최신"></span></span><span class="pt">임장 노트</span></button>
+      <button type="button" class="vchip" role="tab" data-ver="4.84" aria-controls="pane-v4.84" title="주변시설 묶음 추가 · 교통 정보 되돌림"><span class="pv">v4.84</span><span class="pt">묶음 · 되돌림</span></button><button type="button" class="vchip" role="tab" data-ver="4.85" aria-controls="pane-v4.85" title="어린이집 · 도서관 · 전통시장 레이어 추가"><span class="pv">v4.85</span><span class="pt">생활 레이어</span></button><button type="button" class="vchip" role="tab" data-ver="4.86" aria-controls="pane-v4.86" title="표 3개 생성 · 어린이집 수집 막힘"><span class="pv">v4.86</span><span class="pt">신청 · 막힌 길</span></button><button type="button" class="vchip" role="tab" data-ver="4.87" aria-controls="pane-v4.87" title="도서관 · 전통시장 첫 수집"><span class="pv">v4.87</span><span class="pt">첫 수집</span></button><button type="button" class="vchip" role="tab" data-ver="4.88" aria-controls="pane-v4.88" title="어린이집 버튼 숨김 (자료 0건)"><span class="pv">v4.88</span><span class="pt">빈 레이어</span></button><button type="button" class="vchip" role="tab" data-ver="4.89" aria-controls="pane-v4.89" title="작업로그 양식 통일 · 말투 정리"><span class="pv">v4.89</span><span class="pt">작업로그 양식</span></button><button type="button" class="vchip" role="tab" data-ver="4.90" aria-controls="pane-v4.90" title="부동산 사이트 컨셉을 임장 노트로 변경"><span class="pv">v4.90</span><span class="pt">임장 노트</span></button><button type="button" class="vchip" role="tab" data-ver="4.91" aria-controls="pane-v4.91" title="임장 계획 추가"><span class="pv">v4.91</span><span class="pt">임장 계획</span></button><button type="button" class="vchip" role="tab" data-ver="4.92" aria-controls="pane-v4.92" title="임장 계획 창 수정"><span class="pv">v4.92</span><span class="pt">달력</span></button><button type="button" class="vchip" role="tab" data-ver="4.93" aria-controls="pane-v4.93" title="임장 체크리스트 달력 수정"><span class="pv">v4.93<span class="dot" title="최신" aria-label="최신"></span></span><span class="pt">체크리스트</span></button>
     </div>
     </div>
   </div>
@@ -16518,6 +16518,320 @@ response = requests.get("https://api.sj-lab.co.kr/open-api/v1/convenience-store"
 </section>
 </div>
 
+<div class="vpane" data-ver="4.91" id="pane-v4.91" hidden>
+<header class="masthead">
+  <div class="wrap">
+    <div class="stamp">
+      <span class="ver">v4.91</span>
+      <span>2026-12-15</span>
+      <span>임장 계획</span>
+    </div>
+    <h1>임장 계획 추가</h1>
+    <p class="plainline">가 볼 단지와 날짜를 미리 적어 둘 수 있게 했습니다. 지금까지는 다녀온 뒤에만 적을 수 있었습니다.</p>
+    <dl class="facts">
+      <div><dt>새 표</dt><dd class="ok">estate_visit_plan</dd></div>
+      <div><dt>새 API</dt><dd class="ok">4개</dd></div>
+      <div><dt>들어가는 자리</dt><dd class="ok">3곳</dd></div>
+      <div><dt>표 만들기</dt><dd class="ok">2026-12-15 실행 완료</dd></div>
+    </dl>
+  </div>
+</header>
+
+<section class="band">
+  <div class="wrap">
+    <p class="eyebrow"><span class="no">1</span>뭐 했는지</p>
+    <p>임장 노트 2단계입니다. 후보를 고르고 담아 두는 것까지는 되는데, 이번 주말에 어디를 볼지 적을 자리가 없었습니다. 기록은 다녀온 뒤에 쓰는 것이라 노트가 거기서 끊겼습니다.</p>
+    <p>가 볼 단지와 날짜를 적어 두는 임장 계획을 넣었습니다. 날짜는 꼭 적고 시간과 메모는 원하면 적습니다. 상태는 갈 예정, 다녀옴, 취소 세 가지입니다.</p>
+    <p>들어가는 자리가 셋입니다. 단지 상세 헤더의 달력 버튼, 내 임장 노트의 임장 계획 탭, 지도 왼쪽 패널의 일정 탭입니다. 마지막 것이 폰으로 현장에 들고 나가는 화면이라 지난 일정은 빼고 앞으로 올 것만 보여 줍니다.</p>
+    <pre class="prompt">2단계 진행해줘</pre>
+    <pre class="prompt">C:\developer\workspace\sj-lab\db\estate\estate_member_visit_plan.sql 파일 실행했어</pre>
+  </div>
+</section>
+
+<section class="band alt">
+  <div class="wrap">
+    <p class="eyebrow"><span class="no">2</span>본 파일 / 바뀐 파일</p>
+    <ul class="files">
+      <li><span class="repo">sj-lab</span>db/estate/estate_member_visit_plan.sql(새 파일) · db/README.md · docs/system-architecture.md · history/history_v4.91.md(새 파일) · history/web/artifact.html · history/web/index.html</li>
+      <li><span class="repo">sj-lab-estate</span>MemberService.java · MemberController.java · CLAUDE.md</li>
+      <li><span class="repo">sj-lab-estate-web</span>src/components/VisitPlans.js(새 파일) · MyPage.js · MyEstate.js · ComplexDetail.js · src/api.js · src/App.js · CLAUDE.md</li>
+    </ul>
+    <div class="flow">
+      <div class="frow"><span class="fk">새 표</span><span class="fv">member.estate_visit_plan (2026-12-15 실행 완료)</span></div>
+      <div class="frow"><span class="fk">새 API</span><span class="fv">GET POST /estate/member/plans · PUT /plans/{번호}/status · DELETE /plans/{번호}</span></div>
+      <div class="frow"><span class="fk">임장 노트</span><span class="fv">localhost:4200 · sj-lab.co.kr/estate/</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap">
+    <p class="eyebrow"><span class="no">3</span>구현한 내용</p>
+    <ul class="checks">
+      <li class="done">가 볼 단지와 날짜를 적어 두는 표를 만들었습니다. 날짜는 필수이고 시간과 메모는 선택입니다.</li>
+      <li class="done">상태를 갈 예정, 다녀옴, 취소 세 가지로 뒀습니다.</li>
+      <li class="done">계획을 읽고 쓰고 상태를 바꾸고 지우는 API 네 개를 열었습니다.</li>
+      <li class="done">단지 상세 헤더에 달력 버튼을 넣었습니다. 관심 · 목표가 · 메모 · 임장 기록과 같은 줄입니다.</li>
+      <li class="done">정해 둔 일정이 있으면 달력 버튼 모서리에 점을 찍습니다.</li>
+      <li class="done">내 임장 노트에 임장 계획 탭을 넣었습니다. 임장 기록 탭 앞입니다.</li>
+      <li class="done">지도 왼쪽 패널의 내 단지에 일정 탭을 넣었습니다. 맨 앞입니다.</li>
+      <li class="done">날짜를 오늘 · 내일 · 모레로 적습니다. 그다음은 12.20(토) 처럼 적습니다.</li>
+      <li class="done">갈 예정과 지난 일정을 나눠 보여 줍니다. 지난 일정은 흐리게 둡니다.</li>
+      <li class="done">계획을 적으면 그 단지를 관심에도 함께 담습니다. 메모 · 임장 기록과 같은 규칙입니다.</li>
+      <li class="done">표 생성 스크립트를 남겼고 담당자가 실행했습니다.</li>
+      <li class="todo">점수 항목의 중요도 정하기와 보고서 링크 나눠 보기는 3단계입니다.</li>
+      <li class="todo">폰 임장 모드와 사진 재전송은 4단계입니다.</li>
+    </ul>
+  </div>
+</section>
+
+<section class="band alt">
+  <div class="wrap">
+    <p class="eyebrow"><span class="no">4</span>건드리지 않은 것</p>
+    <div class="flow">
+      <div class="frow"><span class="fk">실거래 조회</span><span class="fv">그대로 읽기 전용입니다. 계획은 회원 전용 연결로만 씁니다.</span></div>
+      <div class="frow"><span class="fk">공개 API</span><span class="fv">열지 않았습니다. 개인 기록이라 관심 단지 · 메모와 같은 판단입니다.</span></div>
+      <div class="frow"><span class="fk">관심 단지 표</span><span class="fv">칸을 더하지 않고 표를 따로 만들었습니다. 같은 단지를 여러 날 볼 수 있습니다.</span></div>
+      <div class="frow"><span class="fk">임장 기록 표</span><span class="fv">건드리지 않았습니다. 가기 전에 적는 것과 다녀와서 적는 것을 나눠 둡니다.</span></div>
+      <div class="frow"><span class="fk">배포 설정</span><span class="fv">새 서비스가 아니라 차트 · 젠킨스 잡 · 아르고시디 등록이 필요 없습니다.</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap">
+    <p class="eyebrow"><span class="no">5</span>예외 처리</p>
+    <div class="flow">
+      <div class="frow"><span class="fk">표가 없을 때</span><span class="fv">오류가 아니라 그 기능만 꺼집니다. 계획 탭과 달력 버튼이 사라지고 나머지는 그대로 돕니다.</span></div>
+      <div class="frow"><span class="fk">같은 날 다시 적기</span><span class="fv">덮어씁니다. 날짜를 다시 고르는 것은 그날 간다는 뜻을 고치는 일입니다.</span></div>
+      <div class="frow"><span class="fk">갈 예정 상한</span><span class="fv">200개이고 다녀온 계획은 세지 않습니다. 쌓였다고 새 계획을 막으면 안 됩니다.</span></div>
+      <div class="frow"><span class="fk">날짜가 지남</span><span class="fv">다녀온 것으로 치지 않습니다. 비가 와서 못 간 날과 구분되지 않습니다.</span></div>
+      <div class="frow"><span class="fk">시간 형식</span><span class="fv">14:30 형식만 받습니다. 화면과 DB 양쪽에서 막습니다.</span></div>
+      <div class="frow"><span class="fk">오늘 날짜</span><span class="fv">이 컴퓨터 시간으로 셉니다. 세계 표준시로 세면 어제가 됩니다.</span></div>
+      <div class="frow"><span class="fk">남의 계획 번호</span><span class="fv">계정까지 조건에 넣습니다. 번호만 보면 남의 계획을 건드릴 수 있습니다.</span></div>
+      <div class="frow"><span class="fk">좁은 패널</span><span class="fv">메모 줄을 접습니다. 줄이 길어져 단지 이름이 밀립니다.</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="band alt">
+  <div class="wrap">
+    <p class="eyebrow"><span class="no">6</span>확인한 것</p>
+    <ul class="checks">
+      <li class="done">서버가 빌드되고 화면도 빌드가 지나갔습니다. 새 경고는 없습니다.</li>
+      <li class="done">표를 만들기 전에는 계획 기능만 꺼져 있고 다른 기능은 그대로였습니다.</li>
+      <li class="done">담당자가 스크립트를 실행한 뒤 재기동 없이 켜졌습니다.</li>
+      <li class="done">표의 칸 10개 · 제약 4개 · 인덱스 3개가 들어갔고 쓰기 권한도 있습니다.</li>
+      <li class="done">체험 계정으로 계획을 적고 같은 날로 다시 적어 덮어쓰이는 것을 봤습니다.</li>
+      <li class="done">목록에 단지 이름과 좌표가 붙어 옵니다. 계획 표에는 이름을 두지 않았습니다.</li>
+      <li class="done">다녀옴으로 바꾸면 갈 예정 목록에서 빠집니다.</li>
+      <li class="done">날짜 없이 보내기 · 시간 형식 틀리기 · 없는 번호가 모두 이유를 담은 오류로 돌아옵니다.</li>
+      <li class="done">확인하며 만든 계획 두 건은 지웠습니다. 표에 남은 행은 0건입니다.</li>
+      <li class="done">세 화면을 캡처해 눈으로 봤습니다. 지도 패널 일정 탭 · 계획 탭 · 달력 창입니다.</li>
+      <li class="done">화면 폭 360 · 390 · 430 · 768 · 1500 다섯 군데에서 가로 넘침 0.</li>
+      <li class="done">콘솔 오류 0건.</li>
+    </ul>
+  </div>
+</section>
+</div>
+
+
+<div class="vpane" data-ver="4.92" id="pane-v4.92" hidden>
+<header class="masthead">
+  <div class="wrap">
+    <div class="stamp">
+      <span class="ver">v4.92</span>
+      <span>2026-12-15</span>
+      <span>달력</span>
+    </div>
+    <h1>임장 계획 창 수정</h1>
+    <p class="plainline">창 이름을 임장 계획하기로 바꾸고, 브라우저 기본 달력 대신 화면 색에 맞춘 달력을 넣었습니다.</p>
+    <dl class="facts">
+      <div><dt>이름</dt><dd class="ok">임장 계획하기</dd></div>
+      <div><dt>달력</dt><dd class="ok">직접 그림</dd></div>
+      <div><dt>가로 넘침</dt><dd class="ok">다섯 폭 모두 0</dd></div>
+      <div><dt>저장</dt><dd>하지 않음</dd></div>
+    </dl>
+  </div>
+</header>
+
+<section class="band">
+  <div class="wrap">
+    <p class="eyebrow"><span class="no">1</span>뭐 했는지</p>
+    <p>임장 계획 창이 납작하고, 날짜 창이 브라우저 기본 달력이라 화면 색과 달랐습니다. 창 이름도 가 볼 날 정하기라 임장 계획과 이어지지 않았습니다.</p>
+    <p>이름을 임장 계획하기로 바꿨습니다. 달력을 화면 색에 맞춰 직접 그렸고, 그 달력이 창 안에 늘 펼쳐져 높이가 생겼습니다.</p>
+    <p>이 작업은 코드를 넣다 사용 한도로 멈춘 뒤 이어서 끝냈습니다. 빠른 선택으로 다른 달을 골라도 달력이 그 달로 따라가게 고쳤고, 다섯 폭에서 넘치지 않는지 봤습니다.</p>
+    <pre class="prompt">1. 가볼날 정하기가 아니라 임장계획하기 2. [Image #6] 팝업의 height 가 너무 작고 ui가 이쁘지가않아 3. [Image #7] 시스템에 있는 달력 ui가 기본 ui인데 시스템 ui와 색에 맞도록 ui 개편해줘</pre>
+    <pre class="prompt">이어서 진행해줄수있어?</pre>
+  </div>
+</section>
+
+<section class="band alt">
+  <div class="wrap">
+    <p class="eyebrow"><span class="no">2</span>본 파일 / 바뀐 파일</p>
+    <ul class="files">
+      <li><span class="repo">sj-lab-estate-web</span>src/components/DateCalendar.js(새 파일) · src/components/VisitPlans.js · src/App.js · src/components/ComplexDetail.js · CLAUDE.md</li>
+      <li><span class="repo">sj-lab</span>history/history_v4.92.md(새 파일) · history/web/artifact.html · history/web/index.html</li>
+    </ul>
+    <div class="flow">
+      <div class="frow"><span class="fk">연관 표</span><span class="fv">없음. 창만 바꿨습니다.</span></div>
+      <div class="frow"><span class="fk">연관 API</span><span class="fv">없음.</span></div>
+      <div class="frow"><span class="fk">임장 노트</span><span class="fv">localhost:4200 · sj-lab.co.kr/estate/</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap">
+    <p class="eyebrow"><span class="no">3</span>구현한 내용</p>
+    <ul class="checks">
+      <li class="done">가 볼 날 정하기를 임장 계획하기로 바꿨습니다. 창 제목, 버튼 설명, 빈 목록 안내까지입니다.</li>
+      <li class="done">달력을 직접 그렸습니다. 고른 날은 파란 칠이고, 오늘은 테두리만 둡니다.</li>
+      <li class="done">일요일은 빨강, 토요일은 파랑입니다. 옆 달 날짜는 흐리게 둡니다.</li>
+      <li class="done">칸을 6주로 고정했습니다. 달을 넘길 때 아래 버튼이 움직이지 않습니다.</li>
+      <li class="done">오늘, 내일, 이번 주말을 한 번에 고릅니다. 고르면 달력이 그 달로 따라갑니다.</li>
+      <li class="done">시간은 30분 단위로 고릅니다. 브라우저 시간 창을 쓰지 않습니다.</li>
+      <li class="done">창 안쪽 여백과 모서리를 키웠습니다.</li>
+      <li class="todo">임장 기록의 다녀온 날 달력은 그대로 뒀습니다. 한 줄 칸이라 같은 달력을 붙이려면 띄우는 방식을 따로 잡아야 합니다.</li>
+      <li class="todo">저장하고 올리지는 않았습니다.</li>
+    </ul>
+  </div>
+</section>
+
+<section class="band alt">
+  <div class="wrap">
+    <p class="eyebrow"><span class="no">4</span>건드리지 않은 것</p>
+    <div class="flow">
+      <div class="frow"><span class="fk">표와 API</span><span class="fv">그대로입니다. 이번 작업은 창만 바꿉니다.</span></div>
+      <div class="frow"><span class="fk">다녀온 날</span><span class="fv">임장 기록의 날짜 칸은 브라우저 달력 그대로입니다.</span></div>
+      <div class="frow"><span class="fk">공개 API</span><span class="fv">열지 않았습니다. 개인 기록이라 이전과 같은 판단입니다.</span></div>
+      <div class="frow"><span class="fk">저장</span><span class="fv">저장하고 올리지는 않았습니다.</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap">
+    <p class="eyebrow"><span class="no">5</span>예외 처리</p>
+    <div class="flow">
+      <div class="frow"><span class="fk">오늘 날짜</span><span class="fv">이 컴퓨터 시간으로 셉니다. 세계 표준시로 세면 한국 시간으로 어제가 됩니다. 계산은 달력 파일 한 곳에만 둡니다.</span></div>
+      <div class="frow"><span class="fk">달 넘기기</span><span class="fv">화살표로 달만 넘기는 동안에는 고른 날을 따라가지 않습니다. 날짜를 바꿀 때만 그 달로 이동합니다.</span></div>
+      <div class="frow"><span class="fk">시간 목록</span><span class="fv">하얗게 뜨지 않게 어두운 색 설정을 줍니다.</span></div>
+      <div class="frow"><span class="fk">좁은 화면</span><span class="fv">창이 화면보다 길면 창 안에서 스크롤합니다.</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="band alt">
+  <div class="wrap">
+    <p class="eyebrow"><span class="no">6</span>확인한 것</p>
+    <ul class="checks">
+      <li class="done">계획 창이 로컬에서 다시 그려졌습니다. 스크립트 오류 창은 뜨지 않았습니다.</li>
+      <li class="done">이번 주말을 누르면 2026-12-19가 선택되고 12월이 유지됩니다.</li>
+      <li class="done">다음 달로 넘긴 뒤 1월 10일을 누르면 1월이 유지되고 그 날이 파랗게 칠해집니다.</li>
+      <li class="done">화면 폭 360 · 390 · 430 · 768 · 1500 다섯 군데에서 가로 넘침 0. 창 크기는 360에서 328×631, 390에서 358×631, 430에서 398×603, 768에서 420×603, 1500에서 420×603입니다.</li>
+      <li class="done">서버를 다시 띄운 뒤 체험 계정으로 들어갔습니다. 부동산 데이터 조회가 됩니다.</li>
+      <li class="done">회원 상태가 준비됨이고 계획 기능도 켜져 있습니다. 계획 목록 조회는 비어 있는 200입니다.</li>
+      <li class="done">은마 단지에서 임장 계획하기 창이 열립니다. 오늘은 2026-12-15로 선택되어 있습니다.</li>
+      <li class="done">주변시설 조회는 200입니다. 실패한 요청은 없고 스크립트 오류 창도 없습니다.</li>
+      <li class="todo">일정 저장은 누르지 않았습니다. 확인용 행을 만들지 않으려고 창만 열고 닫았습니다.</li>
+    </ul>
+  </div>
+</section>
+</div>
+
+<div class="vpane" data-ver="4.93" id="pane-v4.93" hidden>
+<header class="masthead">
+  <div class="wrap">
+    <div class="stamp">
+      <span class="ver">v4.93</span>
+      <span>2026-12-15</span>
+      <span>체크리스트</span>
+    </div>
+    <h1>임장 체크리스트 달력 수정</h1>
+    <p class="plainline">다녀온 날도 브라우저 달력 대신 화면 색에 맞춘 달력으로 바꿨습니다.</p>
+    <dl class="facts">
+      <div><dt>자리</dt><dd class="ok">임장 체크리스트</dd></div>
+      <div><dt>달력</dt><dd class="ok">같은 달력</dd></div>
+      <div><dt>가로 넘침</dt><dd class="ok">다섯 폭 모두 0</dd></div>
+      <div><dt>저장</dt><dd class="ok">누르지 않음</dd></div>
+    </dl>
+  </div>
+</header>
+
+<section class="band">
+  <div class="wrap">
+    <p class="eyebrow"><span class="no">1</span>뭐 했는지</p>
+    <p>임장 계획 창의 달력만 바뀌고, 임장 체크리스트의 다녀온 날은 브라우저 기본 달력이 그대로였습니다. 날짜 칸을 누르면 같은 색의 달력이 그 아래에 펼쳐지게 바꿨습니다.</p>
+    <pre class="prompt">임장 체크리스트에서 나오는 팝업 달력은 ui가 변경되지않았어</pre>
+  </div>
+</section>
+
+<section class="band alt">
+  <div class="wrap">
+    <p class="eyebrow"><span class="no">2</span>본 파일 / 바뀐 파일</p>
+    <ul class="files">
+      <li><span class="repo">sj-lab-estate-web</span>src/components/VisitReview.js · CLAUDE.md</li>
+      <li><span class="repo">sj-lab</span>history/history_v4.93.md(새 파일) · history/web/artifact.html · history/web/index.html</li>
+    </ul>
+    <div class="flow">
+      <div class="frow"><span class="fk">연관 표</span><span class="fv">없음. 창만 바꿨습니다.</span></div>
+      <div class="frow"><span class="fk">연관 API</span><span class="fv">없음.</span></div>
+      <div class="frow"><span class="fk">임장 노트</span><span class="fv">localhost:4200 · sj-lab.co.kr/estate/</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap">
+    <p class="eyebrow"><span class="no">3</span>구현한 내용</p>
+    <ul class="checks">
+      <li class="done">다녀온 날에 브라우저 날짜 칸 대신 임장 계획과 같은 달력을 붙였습니다.</li>
+      <li class="done">별 줄은 한 줄로 두고, 날짜 칸을 누르면 달력이 그 아래에 펼쳐집니다. 날을 고르면 접힙니다.</li>
+      <li class="done">고른 날은 2026-11-20(금)처럼 보여 줍니다. 오늘은 테두리만 두고 고른 날은 파란 칠입니다.</li>
+      <li class="done">날짜 지우기로 비울 수 있습니다. 다녀온 날은 필수가 아닙니다.</li>
+      <li class="done">폰에서는 달력을 이름 옆이 아니라 줄 아래에 둬 토요일 칸이 잘리지 않습니다.</li>
+    </ul>
+  </div>
+</section>
+
+<section class="band alt">
+  <div class="wrap">
+    <p class="eyebrow"><span class="no">4</span>건드리지 않은 것</p>
+    <div class="flow">
+      <div class="frow"><span class="fk">나머지 칸</span><span class="fv">점수, 한 줄평, 사진, 동영상은 그대로입니다.</span></div>
+      <div class="frow"><span class="fk">저장</span><span class="fv">저장 버튼은 누르지 않았습니다. 은마의 다녀온 날은 서버에 2026-11-20으로 남아 있습니다.</span></div>
+      <div class="frow"><span class="fk">임장 계획</span><span class="fv">계획 창의 달력은 그대로입니다. 같은 달력 파일을 씁니다.</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap">
+    <p class="eyebrow"><span class="no">5</span>예외 처리</p>
+    <div class="flow">
+      <div class="frow"><span class="fk">날짜 없음</span><span class="fv">칸에 날짜 선택이라고 적습니다.</span></div>
+      <div class="frow"><span class="fk">바깥 클릭</span><span class="fv">칸 밖을 누르면 달력만 접힙니다. 체크리스트 창은 닫히지 않습니다.</span></div>
+      <div class="frow"><span class="fk">저장 전</span><span class="fv">날을 고르거나 지워도 저장 버튼을 누르기 전에는 서버에 적히지 않습니다.</span></div>
+      <div class="frow"><span class="fk">오늘 날짜</span><span class="fv">이 컴퓨터 시간으로 셉니다. 계산은 달력 파일 한 곳에만 둡니다.</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="band alt">
+  <div class="wrap">
+    <p class="eyebrow"><span class="no">6</span>확인한 것</p>
+    <ul class="checks">
+      <li class="done">체험 계정으로 은마 임장 체크리스트를 열었습니다. 브라우저 날짜 칸은 없습니다.</li>
+      <li class="done">2026-11-20(금)이 파랗게 칠해져 있고 달력은 11월입니다.</li>
+      <li class="done">21일을 누르면 칸이 2026-11-21(토)로 바뀌고 달력은 접힙니다.</li>
+      <li class="done">저장하지 않았습니다. 서버의 다녀온 날은 2026-11-20입니다.</li>
+      <li class="done">화면 폭 360 · 390 · 430 · 768 · 1500 에서 가로 넘침 0. 달력 폭은 360에서 291, 390에서 321, 430 · 768 · 1500에서 340입니다.</li>
+      <li class="done">스크립트 오류 창은 뜨지 않았습니다.</li>
+    </ul>
+  </div>
+</section>
+</div>
 <footer>
   <div class="wrap">
     <p class="k">접속 URL</p>
@@ -16529,7 +16843,7 @@ response = requests.get("https://api.sj-lab.co.kr/open-api/v1/convenience-store"
       <li><em>운영 로그인 페이지</em><span class="url">https://api.sj-lab.co.kr/auth/login.html</span></li>
       <li><em>sj-lab-authserver</em><span class="url">https://github.com/stylealist/sj-lab-authserver</span></li>
       <li><em>API 센터</em><span class="url">https://sj-lab.co.kr/openapi/</span></li>
-      <li><em>기록 원본</em><span class="url">sj-lab/history/history_v1.0.md ~ v1.35.md, v2.0.md ~ v4.88.md</span></li>
+      <li><em>기록 원본</em><span class="url">sj-lab/history/history_v1.0.md ~ v1.35.md, v2.0.md ~ v4.93.md</span></li>
     </ul>
     <p class="colophon">
       총괄 허브 <code>C:\developer\workspace\sj-lab</code> 기준 · 저장과 push는 사용자가 요청할 때만 수행합니다 ·

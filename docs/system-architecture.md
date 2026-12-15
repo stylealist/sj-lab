@@ -124,6 +124,8 @@
 | `GET /estate/member/notes`, `GET`·`PUT`·`DELETE /estate/member/notes/{aptSeq}` | 같음 | `member.estate_note` | 단지 메모 |
 | `GET /estate/member/reviews`, `GET`·`PUT`·`DELETE /estate/member/reviews/{aptSeq}` | 같음 | `member.estate_review` | 임장 체크리스트(`VisitReview.js`·`ComplexCompare.js`) |
 | `POST`·`GET /estate/member/reviews/{aptSeq}/files`, `GET`·`DELETE .../files/{fileId}` | 같음 | `member.estate_review_file`(바이너리) | 임장 사진·동영상(`VisitReview.js`) |
+| `GET /estate/member/plans?status=&from=` · `POST /estate/member/plans/{aptSeq}` | 같음 | `member.estate_visit_plan` | 임장 계획 — 가 볼 단지·날짜(`VisitPlans.js`) |
+| `PUT /estate/member/plans/{planId}/status` · `DELETE /estate/member/plans/{planId}` | 같음 | 같음 | 다녀옴 · 취소 · 되돌림 · 지우기 |
 
 **게이트웨이 접속 확인(`GET /check`, 2026-12-03 신설)**: 게이트웨이가 **라우팅을 타지 않고 직접**
 답한다. 종전에는 `/map/check`(mapservice-rest)로만 확인할 수 있어 응답이 없을 때 **게이트웨이가
@@ -508,6 +510,22 @@
   `address_road`·`matched_by`(`name`/`address`)가 더해지고, 화면은 **주소로 걸린 줄에만**
   주소를 보여 준다. 건물번호는 원천이 `00310` 처럼 0 으로 채워 주므로 **앞의 0 을 떼고** 비교한다.
   단지 상세에도 `sgg_cd`·`sgg_nm` 이 더해졌다(이름은 캐시에 있을 때만, 없으면 `null`).
+- **가 볼 날을 미리 적어 둔다**(2026-12-15, `/estate/member/plans`). 지금까지는 **다녀온
+  뒤**에만 적을 수 있어(임장 기록) "이번 주말에 이 세 곳을 본다" 를 적을 자리가 없었다 —
+  후보를 고르고 나면 노트가 거기서 끊겼다.
+  - **표가 또 하나다**(`member.estate_visit_plan`, 스크립트 `db/estate/estate_member_visit_plan.sql`,
+    **2026-12-15 실행 완료**). 목표가처럼 관심 단지에 컬럼을 더하지 않은 까닭은 **같은 단지를 여러 날**
+    볼 수 있고(낮에 한 번 · 밤에 한 번) 지난 계획도 남겨야 "언제 다녀왔나" 를 알 수 있어서다.
+  - **상태를 날짜로 넘겨짚지 않는다**(`PLANNED`/`DONE`/`CANCELED`). "지났으니 다녀온 것" 으로
+    치면 **비가 와서 못 간 날**과 구분되지 않는다.
+  - **같은 단지·같은 날이면 덮어쓴다.** 날짜를 다시 고르는 것은 그날 간다는 뜻을 고치는
+    일이지 계획을 하나 더 만드는 일이 아니다. 상한(200)은 **갈 예정만** 센다 — 다녀온
+    계획이 쌓였다고 새 계획을 막으면 오래 쓴 사람일수록 기능을 못 쓰게 된다.
+  - 화면은 세 곳이다: 단지 상세 머리말의 📅 · 내 임장 노트의 "임장 계획" 탭 · 지도 왼쪽
+    패널 "내 단지" 의 **"일정" 탭(맨 앞)**. 마지막 것이 **폰에서 현장에 들고 나가는 화면**이라
+    지난 일정은 빼고 앞으로 올 것만 보여 준다.
+  - 메모·임장과 같은 규칙으로 **관심 단지에도 함께 담고**, **회원 데이터라 공개 API 에는
+    열지 않는다**.
 - **임장 기록을 한 장짜리 보고서로 뽑는다**(2026-12-04, 색 맞춤 2026-12-08, 화면 쪽 기능).
   **새 API 는 없다** — 화면이 새 창에 보고서 HTML 을 그리고 브라우저 인쇄의 "PDF 로 저장" 을
   쓴다(`sj-lab-estate-web/src/components/visitReport.js`). 사진은 출입증이 있어야 받을 수 있어
