@@ -149,6 +149,44 @@
 
     <div class="card">
       <div class="ver-head">
+        <span class="tag">v4.108</span>
+        <span class="ver-title">임장 동선 걷기 · 차 길찾기 추가<span class="ver-note">길찾기</span></span>
+        <span class="date">2026-12-16</span>
+      </div>
+      <ul>
+        <li>임장 동선 카드에 걷기 · 차 · 직선 버튼이 생겼습니다.</li>
+        <li>TMAP 길찾기로 구간마다 실제 거리와 걸리는 시간을 적고, 차는 택시 예상 요금도 적습니다.</li>
+        <li>지도에는 실제 길을 실선, 직선을 점선으로 그립니다.</li>
+        <li>키는 서버 환경변수로만 받고 로그인한 사람만 부를 수 있습니다.</li>
+        <li>같은 구간은 10분 동안 다시 묻지 않고 한 사람 하루 200구간까지입니다.</li>
+        <li>키가 없거나 길을 못 찾으면 직선거리로 돌아갑니다.</li>
+        <li>로컬에서 실제 TMAP 키로 걷기 · 차 길찾기를 확인했고, 운영에는 아직 키를 넣지 않았습니다.</li>
+      </ul>
+      <p class="files"><b>sj-lab-estate</b> TmapClient.java(새 파일) · RouteService.java(새 파일) · RouteController.java(새 파일) · application.yml · <b>sj-lab-estate-web</b> useRoadRoute.js(새 파일) · api.js · visitRoute.js · RouteCard.js · EstateMap.js · App.js · <b>sj-lab-k8s-manifests</b> sj-lab-estate/values.yaml · deployment.yaml · <b>sj-lab</b> docs/k8s-runbook.md · docs/k8s-secrets.md · history/history_v4.108.md(새 파일)</p>
+      <p><a href="../history_v4.108.md">history_v4.108.md 원문 보기</a></p>
+    </div>
+
+    <div class="card">
+      <div class="ver-head">
+        <span class="tag">v4.107</span>
+        <span class="ver-title">같은 날 임장 동선 보기 추가<span class="ver-note">동선</span></span>
+        <span class="date">2026-12-16</span>
+      </div>
+      <ul>
+        <li>같은 날 두 곳 이상 가 볼 때 일정 목록에 동선 보기 버튼이 생깁니다.</li>
+        <li>누르면 지도에 번호 핀과 점선이 그려지고 아래 카드에 순서와 거리가 적힙니다.</li>
+        <li>시각을 적은 곳은 시각 순서, 나머지는 가까운 곳부터 잇습니다.</li>
+        <li>거리는 직선거리이고 카드에 그렇게 적습니다.</li>
+        <li>좌표가 없는 단지는 카드에 따로 적습니다.</li>
+        <li>내 임장 노트에서 누르면 지도 화면으로 넘어갑니다.</li>
+        <li>서버와 API는 바꾸지 않았습니다.</li>
+      </ul>
+      <p class="files"><b>sj-lab-estate-web</b> visitRoute.js(새 파일) · RouteCard.js(새 파일) · VisitPlans.js · EstateMap.js · App.js · MyEstate.js · MyPage.js · <b>sj-lab</b> docs/system-architecture.md · history/history_v4.107.md(새 파일)</p>
+      <p><a href="../history_v4.107.md">history_v4.107.md 원문 보기</a></p>
+    </div>
+
+    <div class="card">
+      <div class="ver-head">
         <span class="tag">v4.106</span>
         <span class="ver-title">임장 체크리스트 이름표 추가 · 이전 가격 보기 추가<span class="ver-note">이름표 · 이전 가격</span></span>
         <span class="date">2026-12-16</span>

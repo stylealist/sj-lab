@@ -211,6 +211,79 @@ kubectl rollout restart deploy/sj-lab-estate -n sj-lab
 Secret 이 없으면 **오류가 아니라 그 기능만** 꺼지고 화면이 연결 단추를 숨깁니다. 목표가 화면
 배지·관심 담기·지도는 그대로 돕니다.
 
+## 4-2. TMAP 길찾기 키 (2026-12-16)
+
+임장 동선에서 단지 사이 **실제 길(걷기 · 차)** 을 그리는 기능입니다. 키가 없으면 화면이
+지금처럼 **직선거리**로 보여 주고 파드는 정상이므로, 급하지 않으면 아무 때나 해도 됩니다.
+
+키는 **SK open API(openapi.sk.com)** 에서 사용자가 직접 받습니다 — 가입 → 프로젝트 만들기 →
+**TMAP 의 "보행자 경로안내" · "자동차 경로안내" 를 프로젝트에 추가** → App Key 복사.
+
+### 지금 꺼져 있는지 확인 (로그인 불필요)
+
+```powershell
+curl.exe https://api.sj-lab.co.kr/estate/member/route/status
+# "ready":false → 키 없음(지금 상태)
+# "ready":true  → 켜짐
+```
+
+### ① Secret 만들기
+
+값이 셸 히스토리에 남지 않게 `read -s` 로 입력받습니다. **키 값을 명령에 직접 적지 마세요.**
+
+```bash
+read -rsp 'TMAP App Key: ' TMAP; echo
+
+kubectl create secret generic tmap-credentials -n sj-lab   --from-literal=appKey="$TMAP"   --dry-run=client -o yaml | kubectl apply -f -
+
+unset TMAP
+```
+
+### ② 파드 다시 띄우기
+
+**Secret 은 기동할 때 읽힙니다.** 만들기만 하면 반영되지 않습니다.
+(차트에 `TMAP_APP_KEY` 가 들어간 버전이 배포된 뒤여야 합니다 — ArgoCD 가 동기화를 마쳤는지 먼저 볼 것.)
+
+```powershell
+kubectl rollout restart deploy/sj-lab-estate -n sj-lab
+kubectl rollout status  deploy/sj-lab-estate -n sj-lab --timeout=180s
+```
+
+### ③ 켜졌는지 확인
+
+```powershell
+# 값이 아니라 "이름이 들어갔는지" 만 본다
+kubectl exec -n sj-lab deploy/sj-lab-estate -- printenv | findstr /i "TMAP_"
+
+curl.exe https://api.sj-lab.co.kr/estate/member/route/status
+# {"ready":true,...} 가 나오면 끝
+```
+
+화면에서는 **내 단지 → 일정 → 동선 보기** 를 누르면 카드에 **걷기 · 차 · 직선** 버튼이 생깁니다.
+
+### 키가 맞는지 미리 검사하기 (서버를 거치지 않고)
+
+```powershell
+$k = Read-Host 'TMAP App Key' -AsSecureString
+$plain = [Runtime.InteropServices.Marshal]::PtrToStringAuto([Runtime.InteropServices.Marshal]::SecureStringToBSTR($k))
+curl.exe -s -X POST "https://apis.openapi.sk.com/tmap/routes/pedestrian?version=1&format=json" `
+  -H "appKey: $plain" -H "Content-Type: application/json" `
+  -d '{\"startX\":\"127.05066\",\"startY\":\"37.49375\",\"endX\":\"127.06551\",\"endY\":\"37.49744\",\"startName\":\"start\",\"endName\":\"end\",\"reqCoordType\":\"WGS84GEO\",\"resCoordType\":\"WGS84GEO\"}' | Select-String totalDistance
+Remove-Variable plain, k
+```
+
+`totalDistance` 가 보이면 키가 맞습니다(도곡렉슬 → 은마 걷기). 401 · 403 이면 키가 틀렸거나
+그 상품을 프로젝트에 추가하지 않은 것입니다.
+
+### 끄고 싶을 때
+
+```powershell
+kubectl delete secret tmap-credentials -n sj-lab
+kubectl rollout restart deploy/sj-lab-estate -n sj-lab
+```
+
+Secret 이 없으면 **오류가 아니라 그 기능만** 꺼지고 화면이 직선거리로 돌아갑니다.
+
 ## 5. ArgoCD
 
 `sj-lab-k8s-manifests` 에 push 하면 ArgoCD 가 차트를 반영합니다.

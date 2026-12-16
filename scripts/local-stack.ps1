@@ -161,6 +161,13 @@ function loadEstateDbCredentials {
     if (-not $env:KAKAO_SITE_URL) { $env:KAKAO_SITE_URL = 'http://localhost:4200/' }
     Write-Host '  카카오 알림 켜짐 (목표가 도달 시 나에게 보내기)'
   }
+
+  # 임장 동선의 실제 길(걷기 · 차)을 TMAP 에 묻는 기능(2026-12-16). 키가 없으면 그 기능만
+  # 꺼지고 화면이 직선거리로 보여 준다. 키 값은 화면에 찍지 않는다.
+  loadLocalSecrets @('TMAP_APP_KEY')
+  if ($env:TMAP_APP_KEY) {
+    Write-Host '  TMAP 길찾기 켜짐 (임장 동선 걷기 · 차)'
+  }
 }
 
 function loadOpenapiDbCredentials {
