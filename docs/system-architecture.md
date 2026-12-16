@@ -122,7 +122,7 @@
 | `PUT /estate/member/kakao/new-deal` | 같음 | `member.estate_kakao.notify_new_deal` | **새 거래도 받을지**(2026-12-08, 기본 꺼짐) |
 | `GET`·`DELETE /estate/member/recent`, `POST /estate/member/recent/{aptSeq}` | 같음 | `member.estate_recent` | 최근 본 단지 |
 | `GET /estate/member/notes`, `GET`·`PUT`·`DELETE /estate/member/notes/{aptSeq}` | 같음 | `member.estate_note` | 단지 메모 |
-| `GET /estate/member/reviews`, `GET`·`PUT`·`DELETE /estate/member/reviews/{aptSeq}` | 같음 | `member.estate_review` | 임장 체크리스트 + **호가·중개사**(`VisitReview.js`·`ComplexCompare.js`) |
+| `GET /estate/member/reviews`, `GET`·`PUT`·`DELETE /estate/member/reviews/{aptSeq}` | 같음 | `member.estate_review` + `estate.apt_trade`(호가 비교) | 임장 체크리스트 + **호가·중개사** + **호가와 최근 실거래 비교**(`asking_ref_*`·`asking_gap_pct`)(`VisitReview.js`·`ComplexCompare.js`·`askingRef.js`) |
 | `POST`·`GET /estate/member/reviews/{aptSeq}/files`, `GET`·`DELETE .../files/{fileId}` | 같음 | `member.estate_review_file`(바이너리) | 임장 사진·동영상(`VisitReview.js`) |
 | `GET /estate/member/plans?status=&from=` · `POST /estate/member/plans/{aptSeq}` | 같음 | `member.estate_visit_plan` | 임장 계획 — 가 볼 단지·날짜. 저장 본문에 `notify_kakao` 가 있으면 임장 날 카카오톡 알림, **고칠 때는 `from_plan_id`**(날짜를 옮기면 옛 날짜 계획을 지운다)(`VisitPlans.js`) |
 | `PUT /estate/member/plans/{planId}/status` · `DELETE /estate/member/plans/{planId}` | 같음 | 같음 | 다녀옴 · 취소 · 되돌림 · 지우기 |
@@ -489,6 +489,13 @@
       - **빈 행 금지 CHECK 를 함께 고친다** — 점수 없이 호가만 적는 일이 흔한데, 빼먹으면
         저장하자마자 행이 지워진다(주차 칸에서 겪은 자리와 같다). 0 과 빈 값은 "지움" 이고,
         위는 1조로 막는다(자릿수를 잘못 친 값을 걸러 낸다).
+      - **호가를 최근 실거래와 견줘 함께 돌려준다**(2026-12-16). 같은 단지 · 같은 분양 평형 ·
+        최근 12개월 중 **가장 최근 3건의 평균**과 견주고 **해제된 거래(`cdeal_type='O'`)는
+        뺀다.** 새 칸 · 새 API 는 없다 — 기록 응답에 `asking_ref_count`·`asking_ref_avg`·
+        `asking_ref_from`·`asking_ref_to`·`asking_ref_months`·`asking_gap_pct` 가 붙는다.
+        차이(%)는 **DB 가 낸다**(화면 네 곳이 같은 식을 따로 쓰지 않게). 평형이 없거나 그
+        평형 거래가 없으면 건수 0 이고 화면이 이유를 적는다. 호가가 없는 기록은 거래 표를
+        읽지 않는다(One-Time Filter), 읽어도 `(sgg_cd, apt_seq)` 인덱스로 10ms 대다.
     - **주차 점수·사진 한 줄 설명은 나중에 더한 칸이다**(2026-12-02,
       `db/estate/estate_member_review_extra.sql`, **2026-12-08 실행 확인**). 점수 표·첨부 표와 **또 따로**
       확인해(`review_extra_ready`) 없으면 그 둘만 꺼진다 — 나머지는 그대로 쓴다.

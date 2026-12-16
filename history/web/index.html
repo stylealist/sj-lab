@@ -149,6 +149,44 @@
 
     <div class="card">
       <div class="ver-head">
+        <span class="tag">v4.106</span>
+        <span class="ver-title">임장 체크리스트 이름표 추가 · 이전 가격 보기 추가<span class="ver-note">이름표 · 이전 가격</span></span>
+        <span class="date">2026-12-16</span>
+      </div>
+      <ul>
+        <li>기록 창의 칸마다 이름표를 위에 붙였습니다. 값을 적어도 무슨 칸인지 보입니다.</li>
+        <li>점수, 방문, 호가 · 중개사, 사진 · 동영상 네 묶음으로 나눴습니다.</li>
+        <li>호가 칸에는 만원, 평형 칸에는 평이 칸 안에 붙어 있습니다.</li>
+        <li>호가 옆 이전 가격 보기 버튼으로 그 단지의 매매 · 전월세 거래 내역을 창으로 봅니다.</li>
+        <li>이전 가격 창은 적고 있는 호가의 평형으로 먼저 열리고, Esc는 그 창만 닫습니다.</li>
+        <li>왼쪽 패널과 이전 가격 창이 같은 거래 내역 표를 씁니다.</li>
+        <li>서버와 API는 바꾸지 않았습니다.</li>
+      </ul>
+      <p class="files"><b>sj-lab-estate-web</b> VisitReview.js · DealList.js(새 파일) · PriceHistory.js(새 파일) · ComplexDetail.js · <b>sj-lab</b> history/history_v4.106.md(새 파일)</p>
+      <p><a href="../history_v4.106.md">history_v4.106.md 원문 보기</a></p>
+    </div>
+
+    <div class="card">
+      <div class="ver-head">
+        <span class="tag">v4.105</span>
+        <span class="ver-title">호가와 실거래가 비교 추가<span class="ver-note">호가 비교</span></span>
+        <span class="date">2026-12-16</span>
+      </div>
+      <ul>
+        <li>임장 기록의 호가를 같은 평형의 최근 실거래와 견줘 보여 줍니다.</li>
+        <li>최근 12개월 중 가장 최근 3건의 평균과 견주고 해제된 거래는 뺍니다.</li>
+        <li>높으면 주황, 낮으면 청록이고 견준 기간과 평형을 함께 적습니다.</li>
+        <li>임장 기록 카드, 단지 비교 창, 보고서, 기록 창에 같은 글이 나옵니다.</li>
+        <li>평형을 안 적었거나 그 평형 거래가 없으면 이유를 적습니다.</li>
+        <li>체험 계정 시험에서 최근 3건 평균 34억 3,333만, 차이 -3.9%가 손 계산과 같았습니다.</li>
+        <li>새 API와 새 칸은 없습니다.</li>
+      </ul>
+      <p class="files"><b>sj-lab-estate</b> MemberService.java · <b>sj-lab-estate-web</b> askingRef.js(새 파일) · MyPage.js · ComplexCompare.js · VisitReview.js · visitReport.js · <b>sj-lab</b> docs/system-architecture.md · history/history_v4.105.md(새 파일)</p>
+      <p><a href="../history_v4.105.md">history_v4.105.md 원문 보기</a></p>
+    </div>
+
+    <div class="card">
+      <div class="ver-head">
         <span class="tag">v4.104</span>
         <span class="ver-title">임장 계획 버튼 아이콘 추가 · 첫 화면 핀 안 뜨는 문제 수정<span class="ver-note">버튼 · 핀</span></span>
         <span class="date">2026-12-16</span>
