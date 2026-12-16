@@ -14,7 +14,7 @@
 |---|---|---|---|
 | **플랫폼 대문** | **통합 랜딩 허브 (sj-lab-hub)** | [https://sj-lab.co.kr](https://sj-lab.co.kr) | 플랫폼 전체 런치패드, 기능별 서비스 카드 및 첫 진입 SSO 게이트웨이 |
 | **GIS 서비스** | **시설물 관리 지도 (sj-lab-mapservice)** | [https://sj-lab.co.kr/map/](https://sj-lab.co.kr/map/) | [플래그십] 2,500건 시설물 공간 시각화, 내업(사무실 조치) 관리, 실시간 CCTV 재생 |
-| **부동산 분석** | **임장 노트 (sj-lab-estate-web)** | [https://sj-lab.co.kr/estate/](https://sj-lab.co.kr/estate/) | [플래그십] 가 본 집을 기록하고 비교하는 곳 — 임장 체크리스트(점수·사진·동영상)·나란히 비교·보고서 한 장·임장 계획과 같은 날 동선(걷기·차 길찾기는 TMAP 키 등록 후, 그 전에는 직선거리), 판단 재료로 국토교통부 실거래 2,100만 건과 주변 환경(학교·공원 등 11종), 목표가·임장 날 카카오톡 알림 |
+| **부동산 분석** | **임장 노트 (sj-lab-estate-web)** | [https://sj-lab.co.kr/estate/](https://sj-lab.co.kr/estate/) | [플래그십] 가 본 집을 기록하고 비교하는 곳 — 임장 체크리스트(점수·사진·동영상)·나란히 비교·보고서 한 장·임장 계획과 같은 날 동선·길찾기(내 위치·역·주소·지도 오른쪽 클릭으로 출발·도착, 걷기·차는 TMAP), 판단 재료로 국토교통부 실거래 2,100만 건과 주변 환경(학교·공원 등 11종), 목표가·임장 날 카카오톡 알림 |
 | **OpenAPI** | **API 활용 페이지 (sj-lab-openapi-web)** | [https://sj-lab.co.kr/openapi/](https://sj-lab.co.kr/openapi/) | 공개 API 목록(카탈로그) 조회, 내 API 키 확인, 브라우저에서 바로 실행해 보기 및 샘플 코드 복사 |
 | **인증** | **중앙 인증 서버 (sj-lab-authserver)** | [https://api.sj-lab.co.kr/auth/login.html](https://api.sj-lab.co.kr/auth/login.html) | 플랫폼 통합 SSO, QFieldCloud 위임 로그인, 데모 계정 지원 |
 | **API** | **API 게이트웨이 (연결 테스트)** | [https://api.sj-lab.co.kr/map/check](https://api.sj-lab.co.kr/map/check) | **클릭 시 API 연결 성공 메시지 반환 (`HTTP 200`)**<br>※ 기본 루트(`/`)는 라우트가 없어 404가 발생하므로 테스트 URL로 연결 검증 |

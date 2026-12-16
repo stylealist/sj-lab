@@ -128,7 +128,9 @@
 | `PUT /estate/member/plans/{planId}/status` · `DELETE /estate/member/plans/{planId}` | 같음 | 같음 | 다녀옴 · 취소 · 되돌림 · 지우기 |
 | `PUT /estate/member/plans/{planId}/notify` | 같음 | `member.estate_visit_plan.notify_kakao` | 임장 날 카카오톡 알림 켜기·끄기. 갈 예정만. 다시 켜면 보낸 기록을 비운다 |
 | `GET /estate/member/route/status` | `RouteController`(sj-lab-estate) | 없음(TMAP 키 유무) | 동선 카드에 걷기 · 차 버튼을 그릴지 — **로그인 불필요** |
-| `POST /estate/member/route` (`{mode, stops:[{lon,lat}]}`) | 같음 | 없음 — **TMAP(SK open API) 중계**, 10분 메모리 보관 | 임장 동선의 구간별 실제 길 · 거리 · 시간(`useRoadRoute.js`·`RouteCard.js`·`EstateMap.js`) |
+| `POST /estate/member/route` (`{mode, stops:[{lon,lat}]}`) | 같음 | 없음 — **TMAP(SK open API) 중계**, 10분 메모리 보관 | 임장 동선 · 단지까지 길찾기의 구간별 실제 길 · 거리 · 시간(`useRoadRoute.js`·`RouteCard.js`·`EstateMap.js`) |
+| `GET /estate/member/route/places?q=&lon=&lat=` | 같음 | 없음 — **TMAP 장소 검색 중계** | 길찾기의 출발 · 도착 찾기(`DirectionsPicker.js`) |
+| `GET /estate/member/route/address?lon=&lat=` | 같음 | 없음 — **TMAP 리버스 지오코딩 중계** | 지도 오른쪽 클릭 · 길게 누르기로 고른 점의 이름(`EstateMap.js`) |
 
 **게이트웨이 접속 확인(`GET /check`, 2026-12-03 신설)**: 게이트웨이가 **라우팅을 타지 않고 직접**
 답한다. 종전에는 `/map/check`(mapservice-rest)로만 확인할 수 있어 응답이 없을 때 **게이트웨이가
@@ -573,6 +575,18 @@
       오가도 다시 묻지 않는다.
     - **구간 하나가 실패해도 나머지는 그린다.** 그 구간만 점선 직선으로 잇고 카드에
       "길을 찾지 못했습니다" 를 적는다. 길찾기 전체가 실패하면 직선거리로 돌아간다.
+    - **단지까지 길찾기도 같은 길로 그린다**(2026-12-16 사용자 요청: "길찾기 기능을 넣어줄
+      수 있어?"). 단지 상세 머리말의 🧭 를 누르면 출발지 창이 뜨고(**지금 내 위치** · 역 ·
+      주소 · 건물 이름 찾기 · 최근 출발지 다섯 곳), 고르면 **출발지 → 단지 두 곳짜리 동선**으로
+      만들어 위 카드 · 지도 선 · 걷기/차 전환을 그대로 쓴다. 출발지 찾기는
+      `GET /estate/member/route/places`(TMAP 장소 검색 중계, 로그인 필요)이고, 도착점은
+      단지 상세 응답에 새로 담긴 **`lon`·`lat`** 이다(좌표가 없는 단지는 🧭 를 그리지 않는다).
+    - **지도에서 오른쪽 클릭(폰은 길게 누르기)으로 출발 · 도착을 정한다**(같은 날 사용자 요청).
+      메뉴가 그 자리의 이름(`GET /estate/member/route/address`, TMAP 리버스 지오코딩)을 보여 주고
+      "여기서 출발 · 여기로 도착" 을 고른다. 단지 핀 위면 그 단지가 된다. 길찾기 카드
+      (`DirectionsCard.js`)는 두 끝을 각각 바꾸고 ⇅ 로 서로 바꾸며, 걸리는 시간을 크게 적는다.
+      출발 · 도착은 **사이트 색 아이콘**(출발 = 남색 고리, 도착 = 파랑 깃발)으로 가르고,
+      길 선도 남색 테두리 + 밝은 파랑 속이다(`RouteEndIcon.js`).
   - **임장 기록을 남기면 그날 계획이 다녀옴으로 바뀐다**(2026-12-15). 계획과 기록이
     이어지지 않아 점수를 매긴 뒤에도 계획은 "갈 예정" 으로 남았다 — 기록을 남긴 것보다
     분명한 증거는 없다. **날짜가 같은 계획만** 바꾼다(가장 가까운 계획을 찾아 바꾸면
