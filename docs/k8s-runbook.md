@@ -244,18 +244,32 @@ unset TMAP
 **Secret 은 기동할 때 읽힙니다.** 만들기만 하면 반영되지 않습니다.
 (차트에 `TMAP_APP_KEY` 가 들어간 버전이 배포된 뒤여야 합니다 — ArgoCD 가 동기화를 마쳤는지 먼저 볼 것.)
 
+먼저 차트가 반영됐는지 봅니다. **배포 설정만 보므로 키 값은 찍히지 않습니다**
+(`printenv` 는 값까지 찍으니 쓰지 말 것). 두 줄이 나오면 반영된 것입니다.
+
+```bash
+# 마스터 서버(리눅스) — findstr 이 없다(2026-12-16 실제로 겪음)
+kubectl get deploy sj-lab-estate -n sj-lab -o yaml | grep -E "TMAP_APP_KEY|tmap-credentials"
+```
+
 ```powershell
+# 작업 PC(PowerShell)
+kubectl get deploy sj-lab-estate -n sj-lab -o yaml | findstr "TMAP_APP_KEY tmap-credentials"
+```
+
+아무것도 안 나오면 ArgoCD 가 아직 동기화하지 않은 것입니다. 동기화하면 새 파드가 뜨며 키를
+읽으니 아래 재시작은 건너뛰어도 됩니다.
+
+```bash
 kubectl rollout restart deploy/sj-lab-estate -n sj-lab
 kubectl rollout status  deploy/sj-lab-estate -n sj-lab --timeout=180s
 ```
 
 ### ③ 켜졌는지 확인
 
-```powershell
-# 값이 아니라 "이름이 들어갔는지" 만 본다
-kubectl exec -n sj-lab deploy/sj-lab-estate -- printenv | findstr /i "TMAP_"
-
-curl.exe https://api.sj-lab.co.kr/estate/member/route/status
+```bash
+curl -s https://api.sj-lab.co.kr/estate/member/route/status      # 마스터 서버
+curl.exe https://api.sj-lab.co.kr/estate/member/route/status     # 작업 PC
 # {"ready":true,...} 가 나오면 끝
 ```
 

@@ -149,6 +149,23 @@
 
     <div class="card">
       <div class="ver-head">
+        <span class="tag">v4.109</span>
+        <span class="ver-title">동선 이동 방법 바꿀 때 직선 깜박임 수정<span class="ver-note">깜박임</span></span>
+        <span class="date">2026-12-16</span>
+      </div>
+      <ul>
+        <li>걷기와 차를 바꿀 때 지도에 직선이 잠깐 비치던 것을 고쳤습니다.</li>
+        <li>새 길을 받는 동안 직전에 받은 길을 그대로 둡니다.</li>
+        <li>이미 받아 둔 길은 바로 보여 줍니다.</li>
+        <li>받는 동안 카드에는 길을 찾는 중…을 적습니다.</li>
+        <li>운영에서도 TMAP 길찾기가 켜진 것을 확인했습니다.</li>
+      </ul>
+      <p class="files"><b>sj-lab-estate-web</b> useRoadRoute.js · App.js · EstateMap.js · RouteCard.js · <b>sj-lab</b> docs/k8s-runbook.md · history/history_v4.109.md(새 파일)</p>
+      <p><a href="../history_v4.109.md">history_v4.109.md 원문 보기</a></p>
+    </div>
+
+    <div class="card">
+      <div class="ver-head">
         <span class="tag">v4.108</span>
         <span class="ver-title">임장 동선 걷기 · 차 길찾기 추가<span class="ver-note">길찾기</span></span>
         <span class="date">2026-12-16</span>
@@ -160,7 +177,7 @@
         <li>키는 서버 환경변수로만 받고 로그인한 사람만 부를 수 있습니다.</li>
         <li>같은 구간은 10분 동안 다시 묻지 않고 한 사람 하루 200구간까지입니다.</li>
         <li>키가 없거나 길을 못 찾으면 직선거리로 돌아갑니다.</li>
-        <li>로컬에서 실제 TMAP 키로 걷기 · 차 길찾기를 확인했고, 운영에는 아직 키를 넣지 않았습니다.</li>
+        <li>로컬과 운영 모두 실제 TMAP 키로 걷기 · 차 길찾기를 확인했습니다.</li>
       </ul>
       <p class="files"><b>sj-lab-estate</b> TmapClient.java(새 파일) · RouteService.java(새 파일) · RouteController.java(새 파일) · application.yml · <b>sj-lab-estate-web</b> useRoadRoute.js(새 파일) · api.js · visitRoute.js · RouteCard.js · EstateMap.js · App.js · <b>sj-lab-k8s-manifests</b> sj-lab-estate/values.yaml · deployment.yaml · <b>sj-lab</b> docs/k8s-runbook.md · docs/k8s-secrets.md · history/history_v4.108.md(새 파일)</p>
       <p><a href="../history_v4.108.md">history_v4.108.md 원문 보기</a></p>
