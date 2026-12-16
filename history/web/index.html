@@ -149,6 +149,68 @@
 
     <div class="card">
       <div class="ver-head">
+        <span class="tag">v4.104</span>
+        <span class="ver-title">임장 계획 버튼 아이콘 추가 · 첫 화면 핀 안 뜨는 문제 수정<span class="ver-note">버튼 · 핀</span></span>
+        <span class="date">2026-12-16</span>
+      </div>
+      <ul>
+        <li>임장 계획 줄의 해당 단지로 이동과 수정에 아이콘을 달았습니다.</li>
+        <li>아이콘과 글자 사이를 3px로 붙였습니다. 임장 기록 카드의 📋 수정도 같습니다.</li>
+        <li>줄의 버튼 높이를 26px로 맞췄습니다.</li>
+        <li>내용이 짧은 임장 기록 카드도 단지 이름이 위에 붙습니다.</li>
+        <li>처음 들어오거나 캐시를 지운 뒤 지도에 핀이 안 나오던 문제를 고쳤습니다.</li>
+        <li>핀을 받는 도중에 내 단지 목록이 먼저 오면 받은 핀을 버리던 것이 원인이었습니다.</li>
+        <li>핀 응답을 늦춰 재현해 보니 고치기 전 0개, 고친 뒤 모두 나왔습니다.</li>
+      </ul>
+      <p class="files"><b>sj-lab-estate-web</b> EstateMap.js · VisitPlans.js · VisitReview.js · MyPage.js · <b>sj-lab</b> history/history_v4.104.md(새 파일)</p>
+      <p><a href="../history_v4.104.md">history_v4.104.md 원문 보기</a></p>
+    </div>
+
+    <div class="card">
+      <div class="ver-head">
+        <span class="tag">v4.103</span>
+        <span class="ver-title">임장 계획 · 임장 기록 수정 추가 · 메모만 탭 삭제<span class="ver-note">수정 · 탭</span></span>
+        <span class="date">2026-12-16</span>
+      </div>
+      <ul>
+        <li>내 임장 노트의 메모만 탭을 지웠습니다. 메모는 관심 단지 카드에 있습니다.</li>
+        <li>지우기 전에 세어 보니 관심에 없는 메모는 0건이었습니다.</li>
+        <li>임장 계획의 일정마다 수정 버튼이 생겼습니다.</li>
+        <li>날짜 · 시간 · 임장 포인트가 채워진 창이 뜨고 단지 상세의 📅와 같은 창입니다.</li>
+        <li>날짜를 바꾸면 그날로 옮겨지고 옛 날짜의 일정은 남지 않습니다.</li>
+        <li>다녀온 일정을 고쳐도 다녀옴 표시는 그대로입니다.</li>
+        <li>임장 기록 카드 아래에 📋 수정 버튼이 생겨 그 자리에서 고칩니다.</li>
+        <li>카드 본문을 누르면 전처럼 지도에서 그 단지가 열립니다.</li>
+        <li>호가 칸 스크립트가 실행돼 호가 · 중개사 칸이 켜졌습니다.</li>
+      </ul>
+      <p class="files"><b>sj-lab-estate</b> MemberService.java · <b>sj-lab-estate-web</b> MyPage.js · VisitPlans.js · <b>sj-lab</b> docs/system-architecture.md · db/README.md · db/estate/estate_member_review_asking.sql · history/history_v4.103.md(새 파일)</p>
+      <p><a href="../history_v4.103.md">history_v4.103.md 원문 보기</a></p>
+    </div>
+
+    <div class="card">
+      <div class="ver-head">
+        <span class="tag">v4.102</span>
+        <span class="ver-title">호가 · 중개사 칸 추가<span class="ver-note">호가 · 중개사</span></span>
+        <span class="date">2026-12-16</span>
+      </div>
+      <ul>
+        <li>임장 기록에 호가와 중개사를 적는 칸이 생겼습니다.</li>
+        <li>실거래가는 지나간 값이고 호가는 지금 부르는 값이라 한 칸에 섞지 않습니다.</li>
+        <li>호가는 만원 단위로 적고 옆에 15억 2,000만 처럼 읽는 꼴로 되비춥니다.</li>
+        <li>그 호가가 몇 평짜리인지 함께 적습니다. 한 단지에 24평과 34평이 있기 때문입니다.</li>
+        <li>중개사무소 이름 · 연락처 · 들은 말도 함께 적습니다.</li>
+        <li>비교 창에서 평균 매매가 바로 아래에 내가 들은 호가 줄이 섭니다.</li>
+        <li>대표 평형과 다른 평형이면 그 사실을 적고 파란 칸은 붙이지 않습니다.</li>
+        <li>내 임장 노트 카드와 보고서에도 호가가 들어갑니다.</li>
+        <li>점수를 하나도 안 매기고 호가만 적어도 저장됩니다.</li>
+        <li>칸이 없으면 그 영역만 숨고 나머지는 그대로입니다. 스크립트는 아직 실행 전입니다.</li>
+      </ul>
+      <p class="files"><b>sj-lab-estate</b> MemberService.java · <b>sj-lab-estate-web</b> VisitReview.js · ComplexCompare.js · MyPage.js · MyEstate.js · ComplexDetail.js · VisitPlans.js · visitReport.js · App.js · <b>sj-lab</b> db/estate/estate_member_review_asking.sql(새 파일) · db/README.md · docs/system-architecture.md · history/history_v4.102.md(새 파일)</p>
+      <p><a href="../history_v4.102.md">history_v4.102.md 원문 보기</a></p>
+    </div>
+
+    <div class="card">
+      <div class="ver-head">
         <span class="tag">v4.101</span>
         <span class="ver-title">임장 계획 줄 버튼 추가 · 자리 수정<span class="ver-note">버튼 · 자리</span></span>
         <span class="date">2026-12-15</span>
