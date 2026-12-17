@@ -197,9 +197,38 @@ curl.exe -s -X POST https://kauth.kakao.com/oauth/token `
 
 | 응답 | 뜻 |
 |---|---|
-| `KOE320` (invalid_grant) | **설정 통과.** 진짜 코드면 연결됩니다 |
+| `KOE320` (invalid_grant) | **키 · Client Secret 통과.** Redirect URI 는 따로 봐야 합니다(아래) |
 | `KOE010` (invalid_client) | Client Secret 이 켜져 있는데 안 보낸 것 |
 | `KOE006` | Redirect URI 가 등록돼 있지 않음 |
+
+**Redirect URI 는 이 검사로 가려지지 않습니다**(2026-12-17 실측). 등록하지 않은 주소를 넣어도
+카카오가 코드를 먼저 보고 `KOE320` 으로 답했습니다. 동의 화면 주소도 로그인 화면으로 먼저
+넘어가 그 자리에서는 따지지 않습니다. **실제로 한 번 연결해 봐야** 압니다.
+
+### 카카오 앱을 바꿀 때 (2026-12-17)
+
+카카오맵 무료 한도는 **개발자 계정에서 처음 카카오맵을 켠 앱 하나에만** 줍니다. 그래서 알림용
+앱("부동산 알림")을 무료 한도가 있는 앱("주소")으로 바꿨습니다. 같은 일을 다시 할 때 순서입니다.
+
+1. 새 앱에 설정을 다시 합니다(카카오 개발자 화면).
+   - **[카카오 로그인] > [사용 설정]** 을 ON.
+   - **[앱] > [플랫폼 키] > [REST API 키]** 의 **카카오 로그인 리다이렉트 URI** 에
+     `https://sj-lab.co.kr/estate/` · `http://localhost:4200/`.
+   - 같은 화면의 **호출 허용 IP** 가 정해져 있으면 **운영 서버가 밖으로 나가는 IP** 와 작업 PC IP 를
+     넣습니다. 빠지면 `401 ip mismatched! callerIp=…` 입니다. 운영 IP 는 아래로 봅니다.
+     ```powershell
+     kubectl exec -n sj-lab deploy/sj-lab-estate -- wget -qO- https://ifconfig.me
+     kubectl exec -n sj-lab deploy/sj-lab-estate -- curl -s https://ifconfig.me
+     ```
+   - **[카카오 로그인] > [동의항목] > [접근권한]** 탭의 **카카오톡 메시지 전송** 을 **선택 동의** 로.
+     첫 탭(개인정보)에는 없습니다. 빠지면 연결할 때 `KOE205` 입니다.
+   - 같은 화면의 **클라이언트 시크릿** 이 켜져 있으면 그 값도 Secret 에 넣습니다(위 ① 두 번째 명령).
+2. 위 **① Secret 만들기** 명령으로 새 키를 덮어쓰고 **② 파드 다시 띄우기**.
+3. **이미 연결한 사람은 모두 다시 연결해야 합니다.** 연결(갱신 토큰)이 옛 앱에 묶여 있어 새 키로는
+   보내지지 않습니다. 마이페이지 카카오 칸에서 **연결 해제 → 다시 연결 → 시험 발송**.
+4. 시험 발송이 `HTTP 403, -402` 로 실패하면(마이페이지에는 "잠시 뒤 다시 시도" 로 보입니다)
+   **메시지 전송 동의가 빠진 채 연결된 것**입니다. 다시 연결하면서 동의 화면의
+   "카카오톡 메시지 전송" 에 체크합니다. 로컬에서 이렇게 다시 연결해 해결했습니다.
 
 ### 끄고 싶을 때
 
@@ -297,6 +326,74 @@ kubectl rollout restart deploy/sj-lab-estate -n sj-lab
 ```
 
 Secret 이 없으면 **오류가 아니라 그 기능만** 꺼지고 화면이 직선거리로 돌아갑니다.
+
+## 4-3. 대중교통 키 (2026-12-17)
+
+길찾기의 **대중교통(버스 · 지하철)** 경로를 우리 지도에 그리는 기능입니다. 키가 없어도 파드는
+정상이고, 화면이 **카카오맵 · 네이버지도에서 보기** 버튼으로 넘겨 줍니다. 급하지 않습니다.
+
+키는 **공공데이터포털(data.go.kr)** 계정 키입니다. 사용자가 직접
+**"서울특별시_대중교통환승경로 조회 서비스"(15000414)를 활용신청**합니다(자동 승인).
+수집(scheduler)에 쓰는 포털 키와 같은 값이어도 됩니다. **활용신청한 계정의 키**여야 합니다 —
+2026-12-17 에는 예비 키(`APIS_SERVICE_KEY_2`) 계정으로 신청해 그 키만 통했습니다(첫 키는 401).
+버스 길을 실제 노선대로 그리려면 같은 계정에서 **"서울특별시_노선정보조회 서비스"(15000193)** 도
+활용신청합니다. Secret 은 따로 만들지 않습니다(같은 키). 신청 전에는 버스 길을 차 길로 어림합니다.
+
+### 키가 통하는지 먼저 검사하기 (서버를 거치지 않고)
+
+```powershell
+$k = Read-Host '공공데이터포털 인증키' -AsSecureString
+$plain = [Runtime.InteropServices.Marshal]::PtrToStringAuto([Runtime.InteropServices.Marshal]::SecureStringToBSTR($k))
+$enc = if ($plain -match '%') { $plain } else { [uri]::EscapeDataString($plain) }
+curl.exe -s "http://ws.bus.go.kr/api/rest/pathinfo/getPathInfoByBusNSub?serviceKey=$enc&startX=127.0276&startY=37.4979&endX=127.0655&endY=37.4974&resultType=json" | Select-Object -First 1
+Remove-Variable plain, enc, k
+```
+
+`itemList` · `pathList` 가 보이면 통합니다(강남역 → 은마). 401 이거나
+`SERVICE_KEY_IS_NOT_REGISTERED` 가 보이면 아직 활용신청이 반영되지 않은 것입니다(신청 뒤 1~2시간
+걸릴 수 있습니다).
+
+### ① Secret 만들기
+
+```bash
+read -rsp '공공데이터포털 인증키: ' TKEY; echo
+
+kubectl create secret generic transit-credentials -n sj-lab   --from-literal=serviceKey="$TKEY"   --dry-run=client -o yaml | kubectl apply -f -
+
+unset TKEY
+```
+
+### ② 파드 다시 띄우기
+
+차트에 `SEOUL_TRANSIT_SERVICE_KEY` 가 들어간 버전이 배포된 뒤여야 합니다. 두 줄이 나오면 반영된 것입니다.
+
+```bash
+kubectl get deploy sj-lab-estate -n sj-lab -o yaml | grep -E "SEOUL_TRANSIT_SERVICE_KEY|transit-credentials"
+kubectl rollout restart deploy/sj-lab-estate -n sj-lab
+kubectl rollout status  deploy/sj-lab-estate -n sj-lab --timeout=180s
+```
+
+### ③ 켜졌는지 확인
+
+```bash
+curl -s https://api.sj-lab.co.kr/estate/member/route/status
+# "transit_ready":true 가 나오면 끝
+```
+
+화면에서는 길찾기 카드의 **대중교통** 을 누르면 경로 목록과 지도 위 버스 · 지하철 선이 나옵니다.
+**첫 경로를 받은 뒤 서버 로그의 `서울 환승경로 첫 응답` 한 줄을 볼 것.** 시간(분) · 거리(m)
+단위를 확정하는 줄입니다.
+
+```bash
+kubectl logs deploy/sj-lab-estate -n sj-lab | grep "서울 환승경로"
+```
+
+### 끄고 싶을 때
+
+```bash
+kubectl delete secret transit-credentials -n sj-lab
+kubectl rollout restart deploy/sj-lab-estate -n sj-lab
+```
 
 ## 5. ArgoCD
 

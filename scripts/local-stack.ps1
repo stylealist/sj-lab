@@ -168,6 +168,21 @@ function loadEstateDbCredentials {
   if ($env:TMAP_APP_KEY) {
     Write-Host '  TMAP 길찾기 켜짐 (임장 동선 걷기 · 차)'
   }
+
+  # 대중교통 길찾기(2026-12-17). 공공데이터포털 "서울특별시_대중교통환승경로 조회 서비스" 키다.
+  # 포털 키는 계정 하나에 하나라 SEOUL_TRANSIT_SERVICE_KEY 를 따로 적지 않았으면 수집용 키를
+  # 그대로 쓴다. 활용신청은 예비 키(APIS_SERVICE_KEY_2) 계정으로 했으므로(2026-12-17 확인,
+  # 첫 키는 401) 그것을 먼저 쓰고, 없으면 APIS_SERVICE_KEY 를 쓴다. 키 값은 화면에 찍지 않는다.
+  loadLocalSecrets @('SEOUL_TRANSIT_SERVICE_KEY', 'APIS_SERVICE_KEY_2', 'APIS_SERVICE_KEY')
+  if (-not $env:SEOUL_TRANSIT_SERVICE_KEY -and $env:APIS_SERVICE_KEY_2) {
+    $env:SEOUL_TRANSIT_SERVICE_KEY = $env:APIS_SERVICE_KEY_2
+  }
+  if (-not $env:SEOUL_TRANSIT_SERVICE_KEY -and $env:APIS_SERVICE_KEY) {
+    $env:SEOUL_TRANSIT_SERVICE_KEY = $env:APIS_SERVICE_KEY
+  }
+  if ($env:SEOUL_TRANSIT_SERVICE_KEY) {
+    Write-Host '  대중교통 길찾기 키 있음 (서울 환승경로, 수도권)'
+  }
 }
 
 function loadOpenapiDbCredentials {

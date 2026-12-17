@@ -13,6 +13,7 @@
 | `openapi-db-credentials` | `url`, `username`, `password` | sj-lab-openapi → `OPENAPI_DB_URL`…, **그리고 sj-lab-estate → `ESTATE_DB_URL`…(2026-10-13 공유)** | **키 기능을 켠 경우 필수**(차트 `apiKey.enabled: true`, 2026-09-30 켜짐) | 파드가 뜨지 않음 — 접속 주소가 비면 `ApiKeyStoreConfig`가 기동을 막는다(의도된 동작). 차트를 `false`로 되돌리면 Secret 없이도 뜨고 키 API만 503 |
 | `estate-db-credentials` | `url`, `username`, `password` | **지금은 쓰지 않음** — sj-lab-estate 가 `openapi-db-credentials` 를 공유한다(2026-10-13). 계정을 분리할 때 쓰는 이름 | 선택(`optional: true`) | 파드는 정상, 부동산 조회 API만 503(`NOT_CONFIGURED`)이고 `GET /estate/status`가 `ready:false`로 답한다(의도된 동작 — 화면이 "준비되지 않았다"를 보여 줄 수 있게) |
 | `kakao-credentials` | `restApiKey`, (선택) `clientSecret` | sj-lab-estate → `KAKAO_REST_API_KEY`, `KAKAO_CLIENT_SECRET` | 선택(`optional: true`) | 파드는 정상, **카카오톡 알림만** 꺼짐 — `GET /estate/member/kakao/status` 가 `configured:false` 로 답하고 화면이 연결 단추를 숨긴다. 목표가 화면 배지·관심 담기·지도는 영향 없음 |
+| `transit-credentials` | `serviceKey` | sj-lab-estate → `SEOUL_TRANSIT_SERVICE_KEY` | 선택(`optional: true`) | 파드는 정상, **길찾기의 대중교통만** 우리 지도에 그리지 못함 — `GET /estate/member/route/status` 가 `transit_ready:false` 로 답하고 화면이 카카오맵 · 네이버지도로 넘기는 버튼만 보여 준다. 걷기 · 차는 그대로 |
 | `tmap-credentials` | `appKey` | sj-lab-estate → `TMAP_APP_KEY` | 선택(`optional: true`) | 파드는 정상, **임장 동선의 실제 길(걷기 · 차)만** 꺼짐 — `GET /estate/member/route/status` 가 `ready:false` 로 답하고 화면이 직선거리만 보여 준다. 동선 번호 핀 · 순서 · 카드는 그대로 |
 
 **`openapi-db-credentials`의 계정은 `openapi_svc`입니다**(2026-09-30 분리). `api` 스키마 두 표에만 권한이 있는 전용 계정이며, superuser가 아닙니다. 다른 서비스나 사람 계정으로 되돌리지 마세요 — 이 서비스가 필요한 건 아래가 전부이고, 실제로 이 권한만으로 발급·사용량 기록·폐기가 모두 동작하는 것을 확인했습니다.
@@ -68,6 +69,11 @@
 - Redirect URI 가 **카카오 개발자 화면에 끝의 `/` 까지 똑같이** 등록돼 있어야 합니다
   (운영 `https://sj-lab.co.kr/estate/`). 빠지면 `KOE006` 입니다.
 - 만드는 명령과 확인 방법은 `docs/k8s-runbook.md` 의 **"4-1. 카카오 알림 키"** 에 있습니다.
+- **같은 키로 대중교통 길찾기(카카오맵 대중교통 경로 조회)도 부릅니다**(2026-12-17). 이 Secret 이 없으면
+  대중교통은 `transit-credentials`(서울시, 수도권)만으로 돌고, 둘 다 없으면 카카오맵 · 네이버지도로 넘깁니다.
+- **2026-12-17 에 키를 다른 앱("주소") 것으로 바꿨습니다.** 카카오맵 무료 한도가 그 앱에만 있어서입니다.
+  앱을 바꾸면 연결한 사람이 모두 다시 연결해야 하고, 그 앱의 **호출 허용 IP** 에 운영 서버 IP 가
+  있어야 합니다. 순서는 runbook 4-1 의 "카카오 앱을 바꿀 때".
 
 **`tmap-credentials` 에는 SK open API 에서 받은 TMAP 앱 키만 넣습니다**(2026-12-16 신설).
 임장 동선에서 단지 사이 **실제 길(걷기 · 차)과 걸리는 시간**을 묻는 데 씁니다.
@@ -78,6 +84,18 @@
 
 - **무료 한도가 하루 단위입니다**(걷기 1,000건 · 2026-12-16 요금표 기준). 서버가 같은 구간을
   10분 동안 다시 묻지 않고, 한 사람이 하루 200구간을 넘기면 막습니다.
+
+**`transit-credentials` 에는 공공데이터포털 인증키만 넣습니다**(2026-12-17 신설).
+길찾기에서 **대중교통(버스 · 지하철) 경로**를 우리 지도에 그리는 데 씁니다.
+
+| 키 | 넣는 값 | 비고 |
+|---|---|---|
+| `serviceKey` | 공공데이터포털 → 마이페이지 → **일반 인증키(Encoding 또는 Decoding 어느 쪽이든)** | **"서울특별시_대중교통환승경로 조회 서비스"(15000414)를 활용신청**해 두어야 통합니다. 수집(scheduler)에 쓰는 것과 같은 계정 키입니다 |
+
+- 무료이고 개발계정이 하루 1,000건입니다. 서버가 하루 900건에서 멈추고(한 사람 50건),
+  같은 두 점은 10분 동안 다시 묻지 않습니다. **서울시 서비스라 수도권만** 묻습니다.
+- 키에 `%` 가 있으면 이미 인코딩된 것으로 보고 그대로 씁니다. 두 번 인코딩하지 않습니다.
+- 만드는 명령은 `docs/k8s-runbook.md` 의 **"4-3. 대중교통 키"** 에 있습니다.
 - 약관상 **받은 길을 24시간 넘게 저장할 수 없습니다** — 그래서 DB 에 넣지 않고 서버 메모리에만
   10분 둡니다.
 - 만드는 명령과 확인 방법은 `docs/k8s-runbook.md` 의 **"4-2. TMAP 길찾기 키"** 에 있습니다.
