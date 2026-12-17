@@ -122,7 +122,7 @@
 | `PUT /estate/member/kakao/new-deal` | 같음 | `member.estate_kakao.notify_new_deal` | **새 거래도 받을지**(2026-12-08, 기본 꺼짐) |
 | `GET`·`DELETE /estate/member/recent`, `POST /estate/member/recent/{aptSeq}` | 같음 | `member.estate_recent` | 최근 본 단지 |
 | `GET /estate/member/notes`, `GET`·`PUT`·`DELETE /estate/member/notes/{aptSeq}` | 같음 | `member.estate_note` | 단지 메모 |
-| `GET /estate/member/reviews`, `GET`·`PUT`·`DELETE /estate/member/reviews/{aptSeq}` | 같음 | `member.estate_review` + `estate.apt_trade`(호가 비교) | 임장 체크리스트 + **호가·중개사** + **호가와 최근 실거래 비교**(`asking_ref_*`·`asking_gap_pct`)(`VisitReview.js`·`ComplexCompare.js`·`askingRef.js`) |
+| `GET /estate/member/reviews`, `GET`·`PUT`·`DELETE /estate/member/reviews/{aptSeq}` | 같음 | `member.estate_review` + `member.estate_review_listing` + `estate.apt_trade`(호가 비교) | 임장 체크리스트 + **본 매물 여러 개**(`listings`·`listing_max`, 매물마다 `asking_ref_*`·`asking_gap_pct`)(`VisitReview.js`·`ComplexCompare.js`·`askingRef.js`) |
 | `POST`·`GET /estate/member/reviews/{aptSeq}/files`, `GET`·`DELETE .../files/{fileId}` | 같음 | `member.estate_review_file`(바이너리) | 임장 사진·동영상(`VisitReview.js`) |
 | `GET /estate/member/plans?status=&from=` · `POST /estate/member/plans/{aptSeq}` | 같음 | `member.estate_visit_plan` | 임장 계획 — 가 볼 단지·날짜. 저장 본문에 `notify_kakao` 가 있으면 임장 날 카카오톡 알림, **고칠 때는 `from_plan_id`**(날짜를 옮기면 옛 날짜 계획을 지운다)(`VisitPlans.js`) |
 | `PUT /estate/member/plans/{planId}/status` · `DELETE /estate/member/plans/{planId}` | 같음 | 같음 | 다녀옴 · 취소 · 되돌림 · 지우기 |
@@ -501,6 +501,16 @@
         차이(%)는 **DB 가 낸다**(화면 네 곳이 같은 식을 따로 쓰지 않게). 평형이 없거나 그
         평형 거래가 없으면 건수 0 이고 화면이 이유를 적는다. 호가가 없는 기록은 거래 표를
         읽지 않는다(One-Time Filter), 읽어도 `(sgg_cd, apt_seq)` 인덱스로 10ms 대다.
+    - **한 단지에 매물을 여러 개 적는다**(2026-12-17, `member.estate_review_listing`,
+      `db/estate/estate_member_review_listing.sql`, **2026-12-17 실행 확인 · 시퀀스 권한만 빠짐**).
+      호가 칸이 기록 한 줄에 하나라 현장에서 본 매물 여럿(동 · 층 · 중개사가 다른)을 담을 수 없었다.
+      매물은 호가 · 평형 · 동 · 층 · 중개사 · 연락처 · 들은 말이고 한 기록에 10개까지다.
+      - 기록 응답에 **`listings`(매물마다 실거래 견주기 포함)와 `listing_max`** 가 붙는다. 표가 없으면
+        서버가 예전 호가 칸을 한 개로 꾸며 주고 `listing_max` 는 1 이다 — 화면은 이 목록만 읽는다.
+      - 저장은 `listings` 로 받아 통째로 바꾸고 기록과 **한 트랜잭션**이다. `listings` 가 없는 저장
+        (옛 화면)은 매물을 건드리지 않는다. 기록 표의 `listing_count` 를 함께 적어 빈 행 금지 CHECK 가
+        매물만 적은 기록을 받아 준다.
+      - 비교 창은 단지마다 **대표 평형과 같은 매물 중 가장 싼 것**을 세운다.
     - **주차 점수·사진 한 줄 설명은 나중에 더한 칸이다**(2026-12-02,
       `db/estate/estate_member_review_extra.sql`, **2026-12-08 실행 확인**). 점수 표·첨부 표와 **또 따로**
       확인해(`review_extra_ready`) 없으면 그 둘만 꺼진다 — 나머지는 그대로 쓴다.
@@ -685,6 +695,9 @@
     **실거래 시세와 주변 환경은 그 판단을 돕는 재료**로 붙어 있다. 허브 카드 이름(`임장 노트`)과
     README 의 서비스 표도 같은 이름이다. **서버(`sj-lab-estate`)와 API 경로는 바뀌지 않았다** —
     이름과 화면 순서만 바꾼 것이다.
+    **브라우저 탭 제목이 옛 이름(`SJ-LAB 부동산 실거래`)으로 남아 있어 2026-12-17 에 고쳤다.** 그 제목을
+    배포 확인 표식으로 쓰던 Jenkins 잡 둘과 `scripts/check-prod-sites.ps1` 은 이제
+    `<meta name="sj-lab-site" content="estate">` 를 본다(옛 제목도 함께 받는다 — 새 화면이 올라가기 전 대비).
   - 사람이 따라가는 길: 후보 고르기(지도·검색) → 담기(관심) → 기다리기(목표가·새 거래 알림)
     → **가 보기(폰으로 임장)** → 비교하기 → 정하기(보고서). 기능을 더할 때 이 순서 중
     어디에 놓을지 먼저 정한다. **안 하는 것**: 매물 등록·중개 · 커뮤니티 · 가격 예측. API 는 dev server 프록시(`/estate` → 8100)로 넘긴다. **authserver `login.html` 의 `ALLOWED_REDIRECT_ORIGINS` 에 주소를 넣어야** 로그인 후 되돌아온다(2026-10-12 `localhost:4200` 누락 때문에 허브 카드를 눌러도 페이지가 열리지 않았다).

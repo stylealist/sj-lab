@@ -9,7 +9,7 @@ Jenkins 웹 UI 에서 [Pipeline script] 칸에 붙여 넣어도 결과는 같다
 사용법
     python scripts/make-jenkins-job-config.py docs/jenkins/sj-lab-estate-web-pipeline.groovy \
         --repo https://github.com/stylealist/sj-lab-estate-web \
-        --description "부동산 실거래 화면(React) 빌드 → 웹서버 html/estate 배포"
+        --description "임장 노트 화면(React) 빌드 → 웹서버 html/estate 배포"
 
     (출력 경로를 주지 않으면 같은 폴더에 <이름>-job-config.xml 로 쓴다)
 

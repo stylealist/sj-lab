@@ -57,7 +57,7 @@ groovy 를 고쳤으면 XML 도 다시 만드세요.
 ```bash
 python scripts/make-jenkins-job-config.py docs/jenkins/sj-lab-estate-web-pipeline.groovy \
     --repo https://github.com/stylealist/sj-lab-estate-web \
-    --description "부동산 실거래 화면 빌드 → 웹서버 html/estate 배포"
+    --description "임장 노트 화면(sj-lab-estate-web) 빌드 → 웹서버 html/estate 배포"
 ```
 
 ## 잡을 만들기 전에 준비할 것
@@ -92,7 +92,7 @@ bash: -c: line 9: syntax error near unexpected token ';&'
 
 고친 뒤 배포는 성공했는데 **Verify 에서 떨어졌습니다.** 찾던 문자열이 `index.html` 에 없었기 때문입니다.
 
-- 화면 제목은 `<title>SJ-LAB 부동산 실거래</title>` 입니다.
+- 화면 제목은 `<title>SJ-LAB 부동산 실거래</title>` 였습니다(2026-12-17 `SJ 임장 노트` 로 바뀌며 표식은 `<meta name="sj-lab-site" content="estate">` 로 옮겼습니다).
 - 제가 넣었던 `SJ 부동산 실거래` 는 **헤더 로고 문구**이고, 그것은 `bundle.js` 안에 있습니다.
 - 그래서 **표식은 반드시 `index.html` 안에 있는 문자열**(보통 `<title>`)로 잡습니다.
   빌드 결과를 직접 열어 확인하는 게 가장 빠릅니다: `grep -o '<title>[^<]*' build/index.html`
@@ -102,7 +102,7 @@ bash: -c: line 9: syntax error near unexpected token ';&'
 | 허브 | `<title>SJ-LAB</title>` |
 | 지도 | `js/auth-gate.js` |
 | API 활용 페이지 | `SJ-LAB OpenAPI` |
-| 부동산 | `SJ-LAB 부동산 실거래` |
+| 임장 노트(부동산) | `name="sj-lab-site" content="estate"` 또는 옛 제목 `SJ-LAB 부동산 실거래` |
 
 ### 그때 생긴 뒷정리
 

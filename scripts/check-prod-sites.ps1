@@ -35,7 +35,9 @@ $hubMarkers = @("bundle")                                  # webpack 번들 스�
 $hubOnlyMarkers = @("<title>SJ-LAB</title>")
 $mapMarkers = @("js/auth-gate.js", "openlayers/ol.js")     # 로그인 게이트 + OpenLayers
 $openapiMarkers = @("SJ-LAB OpenAPI")                        # 활용 페이지 제목
-$estateMarkers = @("SJ-LAB 부동산 실거래")                   # 부동산 화면 제목(<title>)
+# 임장 노트 화면 표식(2026-12-17). 이름과 무관한 meta 줄이고, 그 화면이 다시 배포되기 전을 위해
+# 옛 제목도 받는다 — 표식 안의 " || " 는 "둘 중 하나만 있으면 된다" 는 뜻이다(Test-Site 참고).
+$estateMarkers = @('name="sj-lab-site" content="estate" || SJ-LAB 부동산 실거래')
 
 $failCount = 0
 
@@ -82,7 +84,11 @@ function Test-Site {
     return $false
   }
 
-  $missing = @($Expected | Where-Object { $page.body -notlike "*$_*" })
+  # 표식 하나에 " || " 로 여러 꼴을 적으면 그중 하나만 있어도 된다(화면 이름이 바뀌는 사이를 위해)
+  $missing = @($Expected | Where-Object {
+      $alternatives = $_ -split ' \|\| '
+      -not ($alternatives | Where-Object { $page.body -like "*$_*" })
+    })
   $wrongSite = @($NotExpected | Where-Object { $page.body -like "*$_*" })
 
   # 아직 배포하지 않은 하위 사이트: nginx 의 =404 설정이 반영되기 전에는 404 대신

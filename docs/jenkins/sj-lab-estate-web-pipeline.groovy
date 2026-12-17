@@ -127,13 +127,15 @@ pipeline {
         // 그 설정이 아직 반영되지 않아 허브 화면이 200 으로 오더라도 본문 표식으로 걸러낸다.
         sh '''
             set -eu
-            # 표식은 index.html 의 <title> 이다. 헤더 로고 문구("SJ 부동산 실거래")는
-            # bundle.js 안에 있어 index.html 에는 없다 — 그걸로 찾다가 첫 배포가 실패했다(2026-10-12).
-            curl -fsS https://sj-lab.co.kr/estate/ | grep -q 'SJ-LAB 부동산 실거래' \
-                || { echo "❌ /estate/ 가 부동산 화면이 아니다 - html/estate 와 nginx location 확인 필요"; exit 1; }
+            # 표식은 index.html 의 <meta name="sj-lab-site" content="estate"> 다(2026-12-17).
+            # 종전에는 <title> 이었는데 화면 이름을 "SJ 임장 노트" 로 바꾸며 이름과 떼었다 —
+            # 이름이 바뀔 때마다 이 확인이 깨지지 않게. 옛 제목은 새 화면이 올라가기 전 대비로 함께 받는다.
+            # 헤더 로고 문구는 bundle.js 안에 있어 index.html 에는 없다(2026-10-12 첫 배포 실패 원인).
+            curl -fsS https://sj-lab.co.kr/estate/ | grep -qE 'name="sj-lab-site" content="estate"|SJ-LAB 부동산 실거래' \
+                || { echo "❌ /estate/ 가 임장 노트 화면이 아니다 - html/estate 와 nginx location 확인 필요"; exit 1; }
             curl -fsS https://sj-lab.co.kr/ | grep -q 'bundle' \
                 || { echo "❌ 허브 확인 실패"; exit 1; }
-            echo "✅ 부동산 화면·허브 모두 정상"
+            echo "✅ 임장 노트 화면·허브 모두 정상"
         '''
       }
     }
