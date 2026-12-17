@@ -127,8 +127,8 @@
 | `GET /estate/member/plans?status=&from=` · `POST /estate/member/plans/{aptSeq}` | 같음 | `member.estate_visit_plan` | 임장 계획 — 가 볼 단지·날짜. 저장 본문에 `notify_kakao` 가 있으면 임장 날 카카오톡 알림, **고칠 때는 `from_plan_id`**(날짜를 옮기면 옛 날짜 계획을 지운다)(`VisitPlans.js`) |
 | `PUT /estate/member/plans/{planId}/status` · `DELETE /estate/member/plans/{planId}` | 같음 | 같음 | 다녀옴 · 취소 · 되돌림 · 지우기 |
 | `PUT /estate/member/plans/{planId}/notify` | 같음 | `member.estate_visit_plan.notify_kakao` | 임장 날 카카오톡 알림 켜기·끄기. 갈 예정만. 다시 켜면 보낸 기록을 비운다 |
-| `GET /estate/member/route/status` | `RouteController`(sj-lab-estate) | 없음(TMAP 키 유무) | 동선 카드에 걷기 · 차 버튼을 그릴지 — **로그인 불필요** |
-| `POST /estate/member/route` (`{mode, stops:[{lon,lat}]}`) | 같음 | 없음 — **TMAP(SK open API) 중계**, 10분 메모리 보관 | 임장 동선 · 단지까지 길찾기의 구간별 실제 길 · 거리 · 시간(`useRoadRoute.js`·`RouteCard.js`·`EstateMap.js`) |
+| `GET /estate/member/route/status` | `RouteController`(sj-lab-estate) | 없음(TMAP 키 유무 · `bike_ready` · `transit_ready` · `intercity_ready`) | 동선 카드에 걷기 · 차 · 자전거 버튼을 그릴지 — **로그인 불필요** |
+| `POST /estate/member/route` (`{mode: walk\|car\|bike, stops:[{lon,lat}]}`) | 같음 | 없음 — 걷기 · 차는 **TMAP(SK open API) 중계**(구간마다 갈림길 안내 `guide`), 자전거는 **OpenStreetMap 자전거 길(OSRM)**, 10분 메모리 보관 | 임장 동선 · 단지까지 길찾기의 구간별 실제 길 · 거리 · 시간(`useRoadRoute.js`·`RouteCard.js`·`EstateMap.js`·`DirectionsDetail.js`) |
 | `GET /estate/member/route/places?q=&lon=&lat=` | 같음 | 없음 — **TMAP 장소 검색 중계** | 길찾기의 출발 · 도착 찾기(`DirectionsPicker.js`) |
 | `GET /estate/member/route/address?lon=&lat=` | 같음 | 없음 — **TMAP 리버스 지오코딩 중계** | 지도 오른쪽 클릭 · 길게 누르기로 고른 점의 이름(`EstateMap.js`) |
 | `POST /estate/member/route/transit` (`{from:{lon,lat}, to:{lon,lat}}`) | 같음 | 없음 — **카카오 대중교통 중계(전국)**, 안 되면 공공데이터포털 서울 환승경로(수도권). 10분 메모리 보관 | 길찾기의 대중교통 경로 · 요금 · 지도 위 버스 · 지하철 선(`transitRoute.js`·`DirectionsCard.js`·`EstateMap.js`). 키 없음 · 결과 없음 · 한도는 200 + `ok:false`, `provider` 가 어느 쪽 답인지 알린다 |
@@ -611,8 +611,19 @@
         것으로 바꿨다(`docs/k8s-runbook.md` 4-1). 강남 · 수원 · 부산 · 대전 · 광주 · 제주 · 천안 실측 0.2~0.6초.
         카카오가 출발 시각을 받지 않아 **심야 노선뿐인 경로는 뒤로 미룬다.** 아래 서울시 쪽 내용은 대비 동작이다.
         **KTX · 고속버스는 없다** — 서울 → 부산은 결과 없음, 서울 → 대전은 시외버스 세 번짜리 길뿐이다. 직선 60km 를
-        넘으면 응답에 `far:true` 를 붙이고 화면은 그때만 경로가 있어도 카카오맵 · 네이버지도 버튼을 남긴다.
-        그 밖에는 **버튼을 경로를 못 그렸을 때만** 보인다(같은 날 사용자 요청).
+        넘으면 응답에 `far:true` 를 붙인다. 화면은 **버튼을 경로를 못 그렸을 때만** 보인다(같은 날 사용자 요청).
+      - **먼 거리는 기차 · 고속버스 시각표로 잇는다**(같은 날 사용자 지적: "강남에서 부산으로 찍었을 때 안내되지 않아").
+        출발지 → 가까운 역(카카오) · 역 → 역(공공데이터포털 **TAGO 열차정보 · 고속버스정보**, 코레일 · SRT · 고속버스) ·
+        역 → 도착지(카카오)로 잇고, 탈 수 있는 편 중 **가장 일찍 도착하는 편**을 고른다. 역 위치는 TAGO 가 주지 않아
+        주요 역 79곳 · 터미널 46곳을 `transit/intercity-hubs.json` 에 담았다. 서울시 환승경로와 **같은 포털 키**
+        (`transit-credentials`)이고 두 서비스를 따로 활용신청해야 한다. 기차 · 고속버스 구간은 두 역을 곧게 잇는다.
+        신사동 → 부산역 실측: 서울역 14:19 KTX → 부산역 16:50, 3시간 34분(기다림 포함) · 55,950원.
+      - **자전거도 고를 수 있다**(같은 날 사용자 요청: "걷기 오른쪽에"). TMAP 에 자전거 길이 없어 **OpenStreetMap
+        자전거 길찾기**(`routing.openstreetmap.de`, 키 없음 · 무료, 서버 하루 2,000구간)를 쓴다. TMAP 키와 따로
+        켜진다(`bike_ready`).
+      - **길 자세히 보기 창이 있다**(같은 날 사용자 요청). 대중교통은 걷기 · 탄 구간(정거장 수 · 탄 시간) · 갈아타기를
+        세로 줄로, 차 · 걷기는 TMAP 갈림길 안내(`guide`)를 차례로 보여 준다. 카카오맵 · 네이버지도 넘기기는
+        **작은 글자 한 줄로 늘 보이고** 고른 이동 방법 그대로 연다.
       - **되는 곳**(2026-12-17 실측, 서울시 쪽): 서울 안과 서울을 오가는 길. 인천 · 의정부 · 고양 안에서도 나오지만
         광역 노선 위주이고, 수원 · 평택 · 동탄 · 춘천 안에서만 오가는 길은 원천이 코드 1
         (`XML Parsing Error`)로 답한다 — 결과 없음으로 다루고 카카오맵 · 네이버지도로 넘긴다.
