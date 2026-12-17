@@ -6,7 +6,7 @@
 
 ```
 [브라우저] sj-lab-hub (첫 화면) · sj-lab-mapservice (지도) · sj-lab-openapi-web (API 활용 페이지)
-           sj-lab-estate-web (부동산 실거래)
+           sj-lab-estate-web (임장 노트) · sj-lab-admin-web (관리자 페이지)
      │  getApiUrl("/map/...")  로컬 http://localhost:8100 / 운영 https://api.sj-lab.co.kr
      ▼
 [게이트웨이] sj-lab-apigateway :8100 (Spring Cloud Gateway, CORS)
@@ -16,12 +16,14 @@
      │  /auth/**       → lb://SJ-LAB-AUTHSERVER
      │  /open-api/**   → lb://SJ-LAB-OPENAPI        (공개 API — 데이터는 mapservice-rest 중계)
      │  /estate/**     → lb://SJ-LAB-ESTATE          (부동산 실거래 조회)
+     │  /admin/**      → lb://SJ-LAB-ADMIN           (관리자 페이지 조회, ADMIN_USERNAMES 제한)
      ▼                                              ▲ 등록/조회
 [백엔드] mapservice-rest   (조회, context-path /map) ─┐
 [배치]   sj-lab-scheduler  (수집, context-path /scheduler) ─┼─ [디스커버리] sj-lab-discoveryServer :8761 (Eureka)
 [AI]     fast-api-ai       (FastAPI :8000, root_path /fast-api-ai) ─┤
 [인증]   sj-lab-authserver (로그인, context-path /auth) ─────────────┤
-[부동산] sj-lab-estate     (조회, context-path /estate) ────────────┘
+[부동산] sj-lab-estate     (조회, context-path /estate) ─────────────┤
+[관리]   sj-lab-admin      (조회, context-path /admin) ──────────────┘
      │ 읽기: mapservice-rest (MyBatis, GeoJSON을 DB에서 조립)
      │ 쓰기: sj-lab-scheduler (공공 API 수집 → INSERT + CREATE OR REPLACE VIEW map.v_*_geojson)
      ▼
@@ -44,6 +46,8 @@
 | 부동산 백엔드 | `sj-lab-estate` · `C:\developer\workspace\sj-lab-estate` | Spring Boot 3.3.2, MyBatis, PostgreSQL(읽기 전용) | `SJ-LAB-ESTATE` | 그 저장소 `CLAUDE.md` |
 | 활용 페이지 | `sj-lab-openapi-web` · `C:\vscode_develop\sj-lab-openapi-web` | React 18 + Webpack(허브와 같은 구성) | - | 그 저장소 `CLAUDE.md` |
 | 임장 노트(부동산 프론트) | `sj-lab-estate-web` · `C:\vscode_develop\sj-lab-estate-web` | React 18 + Webpack(활용 페이지와 같은 구성) | - | 그 저장소 `CLAUDE.md` |
+| 관리자 백엔드 | `sj-lab-admin` · `C:\developer\workspace\sj-lab-admin` | Spring Boot 3.3.2, MyBatis, PostgreSQL(읽기 전용) | `SJ-LAB-ADMIN` | 그 저장소 `CLAUDE.md` |
+| 관리자 페이지 | `sj-lab-admin-web` · `C:\vscode_develop\sj-lab-admin-web` | React 18 + Webpack(임장 노트와 같은 구성) | - | 그 저장소 `CLAUDE.md` |
 | 배치 | `sj-lab-scheduler` · `C:\developer\workspace\sj-lab-scheduler` | Spring Boot 3.3.2, MyBatis, `@Scheduled` | `SJ-LAB-SCHEDULER` | 그 저장소 `CLAUDE.md`(도메인별 cron 표 포함) |
 | AI | `fast-api-ai` · `C:\developer\workspace\fast-api-ai` | Python 3.12, FastAPI, py-eureka-client | `FAST-API-AI` (`APP_NAME: fast-api-ai`) | 그 저장소 `CLAUDE.md` |
 | 인증 | `sj-lab-authserver` · `C:\developer\workspace\sj-lab-authserver` | Spring Boot 3.3.2, JWT(jjwt), QFieldCloud 로그인 위임 | `SJ-LAB-AUTHSERVER` | 그 저장소 `CLAUDE.md` |
@@ -132,6 +136,13 @@
 | `GET /estate/member/route/places?q=&lon=&lat=` | 같음 | 없음 — **TMAP 장소 검색 중계** | 길찾기의 출발 · 도착 찾기(`DirectionsPicker.js`) |
 | `GET /estate/member/route/address?lon=&lat=` | 같음 | 없음 — **TMAP 리버스 지오코딩 중계** | 지도 오른쪽 클릭 · 길게 누르기로 고른 점의 이름(`EstateMap.js`) |
 | `POST /estate/member/route/transit` (`{from:{lon,lat}, to:{lon,lat}}`) | 같음 | 없음 — **카카오 대중교통 중계(전국)**, 안 되면 공공데이터포털 서울 환승경로(수도권). 10분 메모리 보관 | 길찾기의 대중교통 경로 · 요금 · 지도 위 버스 · 지하철 선(`transitRoute.js`·`DirectionsCard.js`·`EstateMap.js`). 키 없음 · 결과 없음 · 한도는 200 + `ok:false`, `provider` 가 어느 쪽 답인지 알린다 |
+| `GET /admin/status` | `AdminController`(sj-lab-admin) | 없음(`select 1` DB 확인) | 관리자 서버 가동·DB 준비·권한 목록 설정 여부(비인증, Verify 용) |
+| `GET /admin/me` | 같음 | authserver `/auth/me` + `ADMIN_USERNAMES` | 로그인 계정 및 관리자 권한 여부(`App.js`, 미허용 시 403 안내) |
+| `GET /admin/overview?refresh=` | 같음 | Eureka + `member`·`api`·`estate`·`map`·`qfield` | 종합 대시보드 KPI 4종(`OverviewPanel.js`) — **관리자 전용** |
+| `GET /admin/services?refresh=` | 같음 | Eureka `DiscoveryClient` + 경량 HTTP 응답 측정(15초 캐시) | 서비스 상태판(`ServicesPanel.js`) — **관리자 전용** |
+| `GET /admin/members` | 같음 | `member.estate_*`(토큰 컬럼 미조회) | 회원 활동 요약 · 회원별 집계 · 최근 활동 20건(`MembersPanel.js`) — **관리자 전용** |
+| `GET /admin/openapi?days=` | 같음 | `api.openapi_api_key`·`api.openapi_api_usage`(`key_hash` 미조회) | OpenAPI 키 요약 · 일별 호출량 · API별 통계 · 키 목록(`OpenApiPanel.js`) — **관리자 전용** |
+| `GET /admin/batches?refresh=` | 같음 | `estate.*`·`map.*`·`qfield.facility_total_view`(60초 캐시) | 수집 표별 건수(대용량은 `reltuples` 추정) · 최근 적재 시각(`BatchesPanel.js`) — **관리자 전용** |
 
 **게이트웨이 접속 확인(`GET /check`, 2026-12-03 신설)**: 게이트웨이가 **라우팅을 타지 않고 직접**
 답한다. 종전에는 `/map/check`(mapservice-rest)로만 확인할 수 있어 응답이 없을 때 **게이트웨이가

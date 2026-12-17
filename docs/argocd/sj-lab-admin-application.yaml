@@ -1,0 +1,33 @@
+# ArgoCD Application — 관리자 페이지 조회 서버(sj-lab-admin)
+#
+# 적용(클러스터 접근 권한이 있는 자리에서 한 번만):
+#   kubectl apply -f docs/argocd/sj-lab-admin-application.yaml
+#
+# 확인:
+#   kubectl -n argocd get applications | grep sj-lab-admin
+#   kubectl -n sj-lab get deploy,pod | grep sj-lab-admin
+#   curl -s https://api.sj-lab.co.kr/admin/status
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: sj-lab-admin
+  namespace: argocd
+spec:
+  project: default
+  source:
+    repoURL: https://github.com/stylealist/sj-lab-k8s-manifests.git
+    targetRevision: main
+    path: sj-lab-admin
+    helm:
+      valueFiles:
+        - values.yaml
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: sj-lab
+  syncPolicy:
+    automated:
+      selfHeal: true
+      prune: true
+    syncOptions:
+      - CreateNamespace=true
+      - AllowEmpty=true

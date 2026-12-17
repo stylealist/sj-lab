@@ -1,4 +1,4 @@
-<#
+﻿<#
   sj-lab 로컬 스택을 IntelliJ 없이 띄우고 끄는 스크립트 (Windows PowerShell 5.1)
 
   사용법 (mapservice-rest 루트에서):
@@ -7,7 +7,7 @@
     powershell -ExecutionPolicy Bypass -File scripts\local-stack.ps1 status
     powershell -ExecutionPolicy Bypass -File scripts\local-stack.ps1 stop
 
-  기동 순서: Eureka(8761) → mapservice-rest(랜덤 포트) → sj-lab-authserver(랜덤 포트, 로그인) → sj-lab-openapi(8110) → sj-lab-estate(8120, 부동산) → API Gateway(8100) → 프론트 정적 서버(4000)
+  기동 순서: Eureka(8761) → mapservice-rest(랜덤 포트) → sj-lab-authserver(랜덤 포트, 로그인) → sj-lab-openapi(8110) → sj-lab-estate(8120, 부동산) → sj-lab-admin(8130, 관리자) → API Gateway(8100) → 프론트 정적 서버(4000)
   - hub·mapservice 는 로그인 게이트가 있어 authserver 없이는 접속 자체가 안 된다(로그인 페이지 503).
   - 체험용 계정(AUTH_DEMO_*)·첨부 중계 계정(QFIELD_*)·공개 API DB 계정(OPENAPI_DB_*)은
     .claude\settings.local.json 의 env 에서 읽는다.
@@ -201,6 +201,34 @@ function loadOpenapiDbCredentials {
   }
 }
 
+function loadAdminCredentials {
+  # 관리자 조회 서비스(sj-lab-admin)용 DB 접속(읽기 전용)과 관리자 계정 목록(ADMIN_USERNAMES).
+  # DB 정보가 따로 없으면 운영과 같게 ESTATE_DB_* 또는 OPENAPI_DB_* 를 그대로 공유한다.
+  loadLocalSecrets @('ADMIN_DB_URL', 'ADMIN_DB_USERNAME', 'ADMIN_DB_PASSWORD', 'ADMIN_USERNAMES',
+                     'ESTATE_DB_URL', 'ESTATE_DB_USERNAME', 'ESTATE_DB_PASSWORD',
+                     'OPENAPI_DB_URL', 'OPENAPI_DB_USERNAME', 'OPENAPI_DB_PASSWORD')
+  if (-not $env:ADMIN_DB_URL -and $env:ESTATE_DB_URL) {
+    $env:ADMIN_DB_URL = $env:ESTATE_DB_URL
+    $env:ADMIN_DB_USERNAME = $env:ESTATE_DB_USERNAME
+    $env:ADMIN_DB_PASSWORD = $env:ESTATE_DB_PASSWORD
+  } elseif (-not $env:ADMIN_DB_URL -and $env:OPENAPI_DB_URL) {
+    $env:ADMIN_DB_URL = $env:OPENAPI_DB_URL
+    $env:ADMIN_DB_USERNAME = $env:OPENAPI_DB_USERNAME
+    $env:ADMIN_DB_PASSWORD = $env:OPENAPI_DB_PASSWORD
+  }
+  if ($env:ADMIN_DB_URL) {
+    Write-Host "  관리자 DB 접속 적용 (읽기 전용, 계정: $($env:ADMIN_DB_USERNAME))"
+  } else {
+    Write-Host '  주의: 관리자 DB 접속 정보가 없어 서비스 상태판만 동작합니다.'
+  }
+  if ($env:ADMIN_USERNAMES) {
+    Write-Host '  관리자 허용 계정(ADMIN_USERNAMES) 설정됨'
+  } else {
+    Write-Host '  주의: ADMIN_USERNAMES 가 비어 있어 관리자 데이터 API 는 403 으로 차단됩니다.'
+    Write-Host '        .claude\settings.local.json 의 env 에 ADMIN_USERNAMES 를 넣으세요.'
+  }
+}
+
 function startJava([string]$name, [string]$jar, [string]$jdkHome, [string[]]$extraArgs) {
   if (-not (Test-Path $jar)) { throw "jar 없음: $jar (-NoBuild 없이 다시 실행하세요)" }
   $log = Join-Path $stateDir "$name.log"
@@ -218,6 +246,7 @@ function startStack {
   $authserverDir = Join-Path $workspaceRoot 'sj-lab-authserver'
   $openapiDir = Join-Path $workspaceRoot 'sj-lab-openapi'
   $estateDir = Join-Path $workspaceRoot 'sj-lab-estate'
+  $adminDir = Join-Path $workspaceRoot 'sj-lab-admin'
   $discoverySrc = Join-Path $workspaceRoot 'sj-lab-discoveryServer'
   $discoveryBuild = Join-Path $stateDir 'build\sj-lab-discoveryServer'
 
@@ -226,6 +255,7 @@ function startStack {
   $needFrontend = -not (testPort 4000)
   $needOpenapi = -not (testPort 8110)
   $needEstate = -not (testPort 8120)
+  $needAdmin = -not (testPort 8130)
   $running = readPids
   $backendAlive = $running -and $running.'mapservice-rest' -and (Get-Process -Id $running.'mapservice-rest' -ErrorAction SilentlyContinue)
   $needBackend = -not $backendAlive
@@ -247,6 +277,7 @@ function startStack {
     if ($needAuthserver) { invokeMavenPackage $authserverDir $jdkHome }
     if ($needOpenapi) { invokeMavenPackage $openapiDir $jdkHome }
     if ($needEstate) { invokeMavenPackage $estateDir $jdkHome }
+    if ($needAdmin -and (Test-Path $adminDir)) { invokeMavenPackage $adminDir $jdkHome }
     if ($needGateway) { invokeMavenPackage $gatewayDir $jdkHome }
   }
 
@@ -279,6 +310,12 @@ function startStack {
     startJava 'estate' (Join-Path $estateDir 'target\sj-lab-estate.jar') $jdkHome @('--server.port=8120') | Out-Null
     waitUntil { Select-String -Path (Join-Path $stateDir 'estate.log') -Pattern 'Started EstateApplication' -Quiet } 180 'sj-lab-estate(8120)'
   } else { Write-Host '  건너뜀: 8120 이미 사용 중' }
+
+  if ($needAdmin -and (Test-Path $adminDir)) {
+    loadAdminCredentials
+    startJava 'admin' (Join-Path $adminDir 'target\sj-lab-admin.jar') $jdkHome @('--server.port=8130') | Out-Null
+    waitUntil { Select-String -Path (Join-Path $stateDir 'admin.log') -Pattern 'Started AdminApplication' -Quiet } 180 'sj-lab-admin(8130)'
+  } else { Write-Host '  건너뜀: 8130 이미 사용 중(또는 sj-lab-admin 없음)' }
 
   if ($needGateway) {
     startJava 'apigateway' (Join-Path $gatewayDir 'target\sj-lab-apigateway.jar') $jdkHome @() | Out-Null
@@ -330,13 +367,13 @@ function stopStack {
 
 function showStatus {
   $pids = readPids
-  foreach ($name in 'eureka', 'mapservice-rest', 'authserver', 'openapi', 'estate', 'apigateway', 'frontend') {
+  foreach ($name in 'eureka', 'mapservice-rest', 'authserver', 'openapi', 'estate', 'admin', 'apigateway', 'frontend') {
     $processId = if ($pids) { $pids.$name } else { $null }
     $alive = $processId -and (Get-Process -Id $processId -ErrorAction SilentlyContinue)
     $state = if ($alive) { "실행 중 (pid $processId)" } elseif ($processId) { '종료됨' } else { '이 스크립트로 띄우지 않음' }
     Write-Host ("  {0,-16} {1}" -f $name, $state)
   }
-  Write-Host ("  포트 리슨: 8761={0} 8100={1} 8110={2} 4000={3}" -f (testPort 8761), (testPort 8100), (testPort 8110), (testPort 4000))
+  Write-Host ("  포트 리슨: 8761={0} 8100={1} 8110={2} 8120={3} 8130={4} 4000={5}" -f (testPort 8761), (testPort 8100), (testPort 8110), (testPort 8120), (testPort 8130), (testPort 4000))
   if (testPort 8110) {
     try {
       $ks = Invoke-RestMethod -Uri 'http://localhost:8110/open-api/keys/status' -TimeoutSec 5

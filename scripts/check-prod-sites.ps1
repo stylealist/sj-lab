@@ -1,4 +1,4 @@
-<#
+﻿<#
 .SYNOPSIS
   운영 정적 사이트(허브 / 지도)가 각각 제 파일로 서빙되고 있는지 확인한다.
 
@@ -23,6 +23,7 @@ param(
   [string]$MapPath = "/map/",
   [string]$OpenapiPath = "/openapi/",
   [string]$EstatePath = "/estate/",
+  [string]$AdminPath = "/admin/",
   [int]$TimeoutSec = 20
 )
 
@@ -38,6 +39,7 @@ $openapiMarkers = @("SJ-LAB OpenAPI")                        # 활용 페이지 
 # 임장 노트 화면 표식(2026-12-17). 이름과 무관한 meta 줄이고, 그 화면이 다시 배포되기 전을 위해
 # 옛 제목도 받는다 — 표식 안의 " || " 는 "둘 중 하나만 있으면 된다" 는 뜻이다(Test-Site 참고).
 $estateMarkers = @('name="sj-lab-site" content="estate" || SJ-LAB 부동산 실거래')
+$adminMarkers = @('name="sj-lab-site" content="admin"')
 
 $failCount = 0
 
@@ -121,6 +123,7 @@ if (-not (Test-Site -Label "허브" -Url ($BaseUrl.TrimEnd("/") + $HubPath) -Exp
 if (-not (Test-Site -Label "지도" -Url ($BaseUrl.TrimEnd("/") + $MapPath) -Expected $mapMarkers -NotExpected $hubOnlyMarkers)) { $failCount++ }
 if (-not (Test-Site -Label "API" -Url ($BaseUrl.TrimEnd("/") + $OpenapiPath) -Expected $openapiMarkers -NotExpected $hubOnlyMarkers -AllowMissing)) { $failCount++ }
 if (-not (Test-Site -Label "부동산" -Url ($BaseUrl.TrimEnd("/") + $EstatePath) -Expected $estateMarkers -NotExpected $hubOnlyMarkers -AllowMissing)) { $failCount++ }
+if (-not (Test-Site -Label "관리자" -Url ($BaseUrl.TrimEnd("/") + $AdminPath) -Expected $adminMarkers -NotExpected $hubOnlyMarkers -AllowMissing)) { $failCount++ }
 
 Write-Host ""
 if ($failCount -eq 0) {

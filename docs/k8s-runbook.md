@@ -465,6 +465,35 @@ kubectl rollout status deploy/<이름> -n sj-lab
 - 같은 이름의 환경변수를 따로 또 선언하면 **뒤엣것만 남아 `-Duser.timezone=Asia/Seoul` 이
   사라집니다.** 반드시 한 값에 이어 붙일 것.
 
+## 5-3. 관리자 페이지 배포 및 `admin-credentials` Secret 생성 (2026-12-17)
+
+관리자 페이지(`sj-lab-admin` · `sj-lab-admin-web`)를 운영에 처음 올릴 때 사용자가 직접 실행하는 순서입니다.
+DB 접속은 이미 있는 `openapi-db-credentials` Secret 을 공유하므로 별도 DB Secret 을 만들지 않습니다.
+
+```bash
+# 1) 관리자 허용 계정 Secret 생성 (셸 히스토리에 남지 않게 입력받기, 쉼표로 여러 계정 가능)
+read -r -p "ADMIN_USERNAMES (예: stylealist): " ADMIN_USERS
+kubectl create secret generic admin-credentials -n sj-lab \
+  --from-literal=usernames="$ADMIN_USERS" \
+  --dry-run=client -o yaml | kubectl apply -f -
+
+# 2) ArgoCD Application 등록 (sj-lab-admin 차트 자동 동기화)
+kubectl apply -f docs/argocd/sj-lab-admin-application.yaml
+
+# 3) 웹서버 노드에 관리자 화면 스테이징 폴더 생성
+mkdir -p /respal/deploy-admin
+
+# 4) Jenkins 잡 생성 (또는 UI 에서 docs/jenkins/sj-lab-admin*.groovy 붙여 넣기)
+#    PROD-SJ-LAB-ADMIN      ← docs/jenkins/sj-lab-admin-job-config.xml
+#    PROD-SJ-LAB-ADMIN-WEB  ← docs/jenkins/sj-lab-admin-web-job-config.xml
+#    ※ 기존 허브 잡(PROD_SJ-LAB-HUB-FRONT(REACT))도 docs/jenkins/sj-lab-hub-pipeline.groovy 로 갱신해
+#      --exclude 'admin/' 이 반영되도록 해야 허브 배포 시 관리자 화면이 지워지지 않습니다.
+
+# 5) 확인
+kubectl -n sj-lab get deploy,pod | grep sj-lab-admin
+curl -s https://api.sj-lab.co.kr/admin/status
+```
+
 ## 6. 참고 — 누가 무엇을 하는가
 
 | 작업 | 누가 |

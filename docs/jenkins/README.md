@@ -8,12 +8,14 @@ Jenkins 안의 값이 진짜 동작하는 것이고, 이 폴더는 그것을 읽
 
 | 파일 | 대상 잡 | 비고 |
 |---|---|---|
-| `sj-lab-hub-pipeline.groovy` | `PROD_SJ-LAB-HUB-FRONT(REACT)` | 허브. **하위 사이트(map·openapi·estate) 제외 목록**이 여기 있음 |
+| `sj-lab-hub-pipeline.groovy` | `PROD_SJ-LAB-HUB-FRONT(REACT)` | 허브. **하위 사이트(map·openapi·estate·admin) 제외 목록**이 여기 있음 |
 | `sj-lab-mapservice-pipeline.groovy` | `PROD-SJ-LAB-MAPSERVICE` | 지도(무빌드 정적) |
 | `sj-lab-openapi-web-pipeline.groovy` | `PROD-SJ-LAB-OPENAPI-WEB` | API 활용 페이지 |
 | `sj-lab-estate-web-pipeline.groovy` | `PROD-SJ-LAB-ESTATE-WEB` | 부동산 화면 |
+| `sj-lab-admin-web-pipeline.groovy` | `PROD-SJ-LAB-ADMIN-WEB` | 관리자 페이지 화면 |
 | `sj-lab-openapi-pipeline.groovy` | `PROD-SJ-LAB-OPENAPI` | 공개 API 서비스(이미지) |
 | `sj-lab-estate-pipeline.groovy` | `PROD-SJ-LAB-ESTATE`(생성 예정) | 부동산 조회 서버(이미지). ArgoCD Application 등록이 선행돼야 한다 |
+| `sj-lab-admin-pipeline.groovy` | `PROD-SJ-LAB-ADMIN` | 관리자 조회 서버(이미지). ArgoCD Application(`sj-lab-admin`) 등록이 선행돼야 한다 |
 | `*-original.groovy` | - | 수정 전 원본(롤백용). 되돌리면 그때의 문제도 함께 돌아옴 |
 | `*-job-config.xml` | - | 잡 설정까지 담은 가져오기용 XML(아래 참고) |
 
@@ -103,6 +105,7 @@ bash: -c: line 9: syntax error near unexpected token ';&'
 | 지도 | `js/auth-gate.js` |
 | API 활용 페이지 | `SJ-LAB OpenAPI` |
 | 임장 노트(부동산) | `name="sj-lab-site" content="estate"` 또는 옛 제목 `SJ-LAB 부동산 실거래` |
+| 관리자 페이지 | `name="sj-lab-site" content="admin"` |
 
 ### 그때 생긴 뒷정리
 
