@@ -32,6 +32,7 @@ psql -h <호스트> -p 5432 -U <계정> -d sjlab -f map/map_facility_office_work
 | `api/openapi_api_key.sql` | - | 키 API만 503, 공개 API 조회는 정상 |
 | `api/openapi_api_usage.sql` | 위 키 표(FK) | 〃 |
 | `estate/estate_apt.sql` | - | **아파트 매매·전월세 수집이 실패**하고 부동산 화면이 빈 상태. 다른 기능은 영향 없음 |
+| `estate/estate_offi.sql` | - | **오피스텔 매매·전월세 수집(`offiTrades`·`offiRents`)이 실패**함. 표 2개(`estate.offi_trade`·`offi_rent`) · 유니크/조회 인덱스 · 월별 뷰 2개 · `openapi_svc`/`mcp_readonly` 조회 권한 포함 (2026-12-18 추가, **미실행**) |
 | `estate/estate_drop_legacy_apt.sql` | 위 `estate_apt.sql` | 옛 `ai.apt_*` 표가 그대로 남아 있음(기능 영향 없음) |
 | `estate/estate_apt_monthly_matview.sql` | 위 `estate_apt.sql` | 화면은 그대로 되지만 **전국 조회가 느림**(매매 8.6초·전월세 28.7초 실측). 지역을 고르면 0.04초 — 급하지 않으면 미뤄도 됨 |
 | `estate/estate_read_role.sql` | 위 `estate_apt.sql` | **부동산 조회 서비스가 DB에 붙지 못함** — `GET /estate/status` 가 `ready:false`, 조회는 503. 서비스·화면은 뜨고 "준비되지 않았다"고 안내함(2026-10-12 추가) |
