@@ -149,6 +149,96 @@
 
     <div class="card">
       <div class="ver-head">
+        <span class="tag">v4.155</span>
+        <span class="ver-title">회원가입 버튼 · 제목 · 링크 수정<span class="ver-note">버튼 고정</span></span>
+        <span class="date">2026-12-18</span>
+      </div>
+      <ul>
+        <li>가입하기는 칸을 내려도 아래에 고정됩니다.</li>
+        <li>SJ-LAB 과 부제는 카드 가운데입니다. 좁으면 부제가 두 줄이 됩니다.</li>
+        <li>로그인의 회원가입 링크는 체험용 계정 버튼 아래입니다.</li>
+      </ul>
+      <p class="files"><b>sj-lab-authserver</b> login.html · CLAUDE.md · <b>sj-lab</b> history/history_v4.155.md(새 파일)</p>
+      <p><a href="../history_v4.155.md">history_v4.155.md 원문 보기</a></p>
+    </div>
+
+    <div class="card">
+      <div class="ver-head">
+        <span class="tag">v4.154</span>
+        <span class="ver-title">회원가입 카드 너비 수정<span class="ver-note">카드 너비</span></span>
+        <span class="date">2026-12-18</span>
+      </div>
+      <ul>
+        <li>회원가입 카드만 넓혔습니다. 로그인은 360이고, 가입 창은 최대 480입니다.</li>
+        <li>1500에서 회원가입 카드는 480이었습니다. 좁은 화면은 좌우 여백을 빼고 맞춥니다.</li>
+        <li>360 · 390 · 430 · 768 · 1500 에서 가로 넘침이 없습니다.</li>
+      </ul>
+      <p class="files"><b>sj-lab-authserver</b> login.html · CLAUDE.md · <b>sj-lab</b> history/history_v4.154.md(새 파일)</p>
+      <p><a href="../history_v4.154.md">history_v4.154.md 원문 보기</a></p>
+    </div>
+
+    <div class="card">
+      <div class="ver-head">
+        <span class="tag">v4.153</span>
+        <span class="ver-title">회원가입 제목 한 줄 배치 수정<span class="ver-note">제목 줄</span></span>
+        <span class="date">2026-12-18</span>
+      </div>
+      <ul>
+        <li>회원가입 창에서 화살표와 SJ-LAB을 한 줄에 두었습니다.</li>
+        <li>부제도 화살표 오른쪽에 붙습니다. 화살표만 따로 줄을 쓰지 않습니다.</li>
+        <li>로컬 로그인 화면에서 확인했습니다. 360 · 390 · 430 · 768 · 1500 에서 가로 넘침이 없습니다.</li>
+      </ul>
+      <p class="files"><b>sj-lab-authserver</b> login.html · CLAUDE.md · <b>sj-lab</b> history/history_v4.153.md(새 파일)</p>
+      <p><a href="../history_v4.153.md">history_v4.153.md 원문 보기</a></p>
+    </div>
+
+    <div class="card">
+      <div class="ver-head">
+        <span class="tag">v4.152</span>
+        <span class="ver-title">회원가입 스크롤 간격 · 뒤로 아이콘 수정<span class="ver-note">가입 창</span></span>
+        <span class="date">2026-12-18</span>
+      </div>
+      <ul>
+        <li>회원가입 창의 세로 스크롤이 글에 붙어 있던 것을 띄웠습니다.</li>
+        <li>뒤로가기를 지름 40의 둥근 화살표 버튼으로 바꿨습니다.</li>
+        <li>로컬 로그인 화면에서 확인했습니다. 운영 화면은 로그인 서버를 배포해야 바뀝니다.</li>
+      </ul>
+      <p class="files"><b>sj-lab-authserver</b> login.html · CLAUDE.md · <b>sj-lab</b> history/history_v4.152.md(새 파일)</p>
+      <p><a href="../history_v4.152.md">history_v4.152.md 원문 보기</a></p>
+    </div>
+
+    <div class="card">
+      <div class="ver-head">
+        <span class="tag">v4.151</span>
+        <span class="ver-title">guard.sh 편집기 열림 수정<span class="ver-note">가드</span></span>
+        <span class="date">2026-12-18</span>
+      </div>
+      <ul>
+        <li>쉘 명령을 검사하는 guard.sh가 편집기 탭으로 계속 뜨던 것을 고쳤습니다.</li>
+        <li>훅이 스크립트 경로만 실행해서 Windows가 편집기로 열고 있었습니다. 이제 Git Bash로 실행합니다.</li>
+        <li>막는 조건은 그대로입니다. 창을 다시 열어야 반영될 수 있습니다.</li>
+      </ul>
+      <p class="files"><b>sj-lab</b> .claude/settings.json · CLAUDE.md · history/history_v4.151.md(새 파일)</p>
+      <p><a href="../history_v4.151.md">history_v4.151.md 원문 보기</a></p>
+    </div>
+
+    <div class="card">
+      <div class="ver-head">
+        <span class="tag">v4.150</span>
+        <span class="ver-title">회원가입 창 스크롤 · 뒤로 버튼 수정<span class="ver-note">가입 창</span></span>
+        <span class="date">2026-12-18</span>
+      </div>
+      <ul>
+        <li>회원가입 창이 길어지면 브라우저 대신 카드 안의 가입 폼만 스크롤됩니다.</li>
+        <li>로그인으로 돌아가는 버튼은 카드 왼쪽 위의 뒤로입니다. 아래의 "이미 계정이 있나요? 로그인"은 뺐습니다.</li>
+        <li>360 · 390 · 430 · 768 · 1500 에서 가로 넘침이 없습니다. 운영 화면은 로그인 서버를 다시 배포해야 바뀝니다.</li>
+      </ul>
+      <p class="files"><b>sj-lab-authserver</b> login.html · CLAUDE.md · <b>sj-lab</b> history/history_v4.150.md(새 파일)</p>
+      <p><a href="../history_v4.150.md">history_v4.150.md 원문 보기</a></p>
+    </div>
+
+    <div class="card">
+      <div class="ver-head">
         <span class="tag">v4.149</span>
         <span class="ver-title">회원가입 카카오 본인 확인 추가 · 로그인 화면 접속 기록 안내 삭제<span class="ver-note">카카오 확인</span></span>
         <span class="date">2026-12-18</span>

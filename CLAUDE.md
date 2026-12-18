@@ -48,7 +48,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 - 다른 저장소(백엔드·게이트웨이·디스커버리·scheduler·fast-api-ai·authserver·openapi·프론트엔드·hub·k8s-manifests·qfieldsync·infra-manage-app) 파일을 수정하기 전에 그 저장소의 `CLAUDE.md`를 먼저 Read할 것(이 세션에 자동 로드되지 않음). git 작업은 `git -C <경로>`로 저장소별로 할 것.
 - API 경로·응답 형식을 바꾸면 백엔드와 프론트를 같은 작업에서 함께 수정하고 `docs/system-architecture.md`의 API 계약 표를 갱신할 것.
 - **백엔드에 새 조회(GET) 기능을 추가하면 공개 API(`sj-lab-openapi`)에 열 수 있는지 판단하고, 열 수 있으면 같은 작업에서 카탈로그(`api-catalog.json`)에 함께 추가할 것** — 기준·절차는 `docs/openapi-expose-checklist.md`. 애매하면 열지 말고 사용자에게 먼저 물어볼 것.
-- `.claude/hooks/guard.sh`가 `git reset --hard`, `git push --force`, 그리고 `claude` 문자열이 들어간 Bash 명령을 차단합니다. 차단되면 우회하지 말고 다른 도구(Read/Grep/PowerShell)로 해결할 것.
+- `.claude/hooks/guard.sh`가 `git reset --hard`, `git push --force`, 그리고 `claude` 문자열이 들어간 Bash 명령을 차단합니다. 차단되면 우회하지 말고 다른 도구(Read/Grep/PowerShell)로 해결할 것. 훅 명령은 `C:/Program Files/Git/bin/bash.exe`로 이 스크립트를 실행한다. `.sh` 경로만 적으면 Windows가 편집기로 연다(2026-12-18).
 - 현재는 개발DB와 운영DB를 동일하게 사용 중
 - **쿠버네티스 작업은 에이전트가 실행하지 않는다(2026-11-16 사용자 지정).** `kubectl` 로 하는 모든 것(Secret 생성·갱신, 파드 재시작, 롤백, 조회)과 Jenkins 잡 실행은 **사용자가 직접** 한다. 에이전트는 **그대로 복사해 쓸 수 있는 명령을 만들어 주고** 그 명령을 `docs/k8s-runbook.md` 에 **누적해 적는다**(새 작업이 생기면 그 문서에 블록을 추가할 것).
   - 작업 PC 에는 kubeconfig 가 없다(`kubectl config current-context` → `current-context is not set`). 그래서 에이전트가 돌려도 실패한다 — 추측하지 말고 명령만 전달할 것.

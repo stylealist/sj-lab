@@ -19,7 +19,7 @@
       {
         "matcher": "Bash",
         "hooks": [
-          { "type": "command", "command": ".claude/hooks/guard.sh" }
+          { "type": "command", "command": "\"C:/Program Files/Git/bin/bash.exe\" .claude/hooks/guard.sh" }
         ]
       }
     ],
