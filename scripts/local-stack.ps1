@@ -124,6 +124,9 @@ function loadDemoCredentials {
   # 로그인 페이지 "체험용 계정으로 로그인"용. 없으면 그 버튼만 503, 일반 로그인은 정상.
   # (JWT 서명 키는 local 프로파일에서 로컬 전용 기본값을 쓰므로 따로 넣을 필요 없음)
   loadLocalSecrets @('AUTH_DEMO_USERNAME', 'AUTH_DEMO_PASSWORD')
+  # 회원가입 카카오 본인 확인(2026-12-18) — 임장 노트 알림과 같은 키. 없으면 가입만 닫힌다(503).
+  loadLocalSecrets @('KAKAO_REST_API_KEY', 'KAKAO_CLIENT_SECRET')
+  if ($env:KAKAO_REST_API_KEY) { Write-Host '  회원가입 카카오 본인 확인 켜짐' }
   if ($env:AUTH_DEMO_USERNAME -and $env:AUTH_DEMO_PASSWORD) {
     Write-Host "  체험용 계정 적용: $($env:AUTH_DEMO_USERNAME)"
   } else {

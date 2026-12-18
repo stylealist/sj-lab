@@ -149,6 +149,32 @@
 
     <div class="card">
       <div class="ver-head">
+        <span class="tag">v4.149</span>
+        <span class="ver-title">회원가입 카카오 본인 확인 추가 · 로그인 화면 접속 기록 안내 삭제<span class="ver-note">카카오 확인</span></span>
+        <span class="date">2026-12-18</span>
+      </div>
+      <ul>
+        <li>회원가입 전에 카카오로 본인 확인을 거칩니다. 카카오 회원번호는 저장하지 않고, 카카오 계정 하나로 하루 한 개만 가입합니다. 로그인 화면의 접속 기록 안내 문구는 뺐습니다.</li>
+      </ul>
+      <p class="files"><b>sj-lab-authserver</b> KakaoVerifyService.java(새 파일) · AuthController.java · login.html · <b>sj-lab-k8s-manifests</b> sj-lab-authserver 차트 · <b>sj-lab</b> docs/k8s-runbook.md · history/history_v4.149.md(새 파일)</p>
+      <p><a href="../history_v4.149.md">history_v4.149.md 원문 보기</a></p>
+    </div>
+
+    <div class="card">
+      <div class="ver-head">
+        <span class="tag">v4.148</span>
+        <span class="ver-title">로그인 화면 QFieldCloud 회원가입 추가<span class="ver-note">회원가입</span></span>
+        <span class="date">2026-12-18</span>
+      </div>
+      <ul>
+        <li>로그인 화면에서 QFieldCloud 계정을 바로 만들 수 있습니다. 오류는 칸마다 한글로 보여 주고, 가입되면 곧바로 로그인합니다.</li>
+      </ul>
+      <p class="files"><b>sj-lab-authserver</b> AuthController.java · QfieldSignupService.java(새 파일) · SignupRateLimiter.java(새 파일) · login.html · <b>sj-lab</b> docs/system-architecture.md · history/history_v4.148.md(새 파일)</p>
+      <p><a href="../history_v4.148.md">history_v4.148.md 원문 보기</a></p>
+    </div>
+
+    <div class="card">
+      <div class="ver-head">
         <span class="tag">v4.147</span>
         <span class="ver-title">접속 현황 로그인 화면 본 수 삭제 · 표 세로 스크롤 추가<span class="ver-note">표 스크롤</span></span>
         <span class="date">2026-12-18</span>

@@ -514,6 +514,32 @@ kubectl -n sj-lab delete secret admin-credentials   # 지우기
 curl -s https://api.sj-lab.co.kr/admin/status
 ```
 
+## 5-5. 회원가입 카카오 본인 확인 (2026-12-18)
+
+로그인 화면의 회원가입은 **카카오로 본인 확인을 해야** 받습니다. 키는 임장 노트 알림과 같은
+`kakao-credentials` Secret 을 로그인 서버도 읽으므로 **새 Secret 은 없습니다**(4-1 에서 이미 만들었습니다).
+키가 없으면 파드는 뜨고 **가입만 닫힙니다**(화면에 "지금은 가입을 받지 않습니다").
+
+1. **카카오 개발자 화면에 로그인 화면 주소를 등록합니다**(이게 빠지면 카카오 화면에서 `KOE006`).
+   앱 → 플랫폼 키 → REST API 키 [상세 설정] → 카카오 로그인 리다이렉트 URI 에 **두 줄을 더합니다**.
+   기존 `https://sj-lab.co.kr/estate/` 는 그대로 둡니다.
+
+   ```
+   https://api.sj-lab.co.kr/auth/login.html
+   http://localhost:8100/auth/login.html
+   ```
+
+2. 로그인 서버 Jenkins 잡을 실행합니다(차트에 `KAKAO_*` 환경변수가 더해져 ArgoCD 가 함께 반영합니다).
+3. 확인합니다(로그인 불필요).
+
+```powershell
+curl.exe https://api.sj-lab.co.kr/auth/signup/status
+# {"open":true,"kakaoReady":true,"kakaoRequired":true}  → 켜짐
+# "kakaoReady":false, "open":false                     → Secret 을 못 읽음(가입만 닫힘)
+```
+
+카카오 확인 없이 가입을 받게 되돌리려면(권하지 않음) 차트 env 에 `AUTH_SIGNUP_REQUIRE_KAKAO=false` 를 넣습니다.
+
 ## 6. 참고 — 누가 무엇을 하는가
 
 | 작업 | 누가 |
