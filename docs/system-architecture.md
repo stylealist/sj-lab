@@ -143,6 +143,8 @@
 | `GET /admin/members` | 같음 | `member.estate_*`(토큰 컬럼 미조회) | 회원 활동 요약 · 회원별 집계 · 최근 활동 20건(`MembersPanel.js`) — 로그인 필요, 둘러보기는 아이디 · 단지 가림 |
 | `GET /admin/openapi?days=` | 같음 | `api.openapi_api_key`·`api.openapi_api_usage`(`key_hash` 미조회) | OpenAPI 키 요약 · 일별 호출량 · API별 통계 · 키 목록(`OpenApiPanel.js`) — 로그인 필요, 둘러보기는 키 주인 · 앞자리 · 이름 가림 |
 | `GET /admin/batches?refresh=` | 같음 | `estate.*`·`map.*`·`qfield.facility_total_view`(60초 캐시) | 수집 표별 건수(대용량은 `reltuples` 추정) · 최근 적재 시각(`BatchesPanel.js`) — 로그인 필요 |
+| `GET /admin/visits?days=` | 같음 | `stats.site_visit` | 사이트 접속 현황 — 오늘 · 기간 열람과 하루 방문자, 일별 추세, 사이트별, 폰 비율, 로그인 화면 본 수(`VisitsPanel.js`) — 로그인 필요 |
+| `POST /admin/visits` (`{site, path, mobile}`) | 같음 | `stats.site_visit`(**이 서비스의 유일한 쓰기**, INSERT 만) | 다섯 사이트의 로그인 확인 코드(`public/index.html` · 지도 `js/auth-gate.js`)와 authserver `login.html` — 늘 204, 로그인 화면만 출입증 없이 |
 
 **게이트웨이 접속 확인(`GET /check`, 2026-12-03 신설)**: 게이트웨이가 **라우팅을 타지 않고 직접**
 답한다. 종전에는 `/map/check`(mapservice-rest)로만 확인할 수 있어 응답이 없을 때 **게이트웨이가
@@ -725,6 +727,7 @@
   - 결과는 출입증(JWT)에 `qfc_org_admin` 으로 서명해 담고 `GET /auth/me` 가 함께 돌려준다. `sj-lab-admin` 은 그 값만 본다(계정 목록 설정이 없다). 다른 서비스(공개 API · 부동산)는 `username` 만 읽으므로 영향이 없다.
   - **역할은 로그인할 때 정해진다.** QFieldCloud 에서 역할을 주거나 빼면 다시 로그인해야 반영된다. 세션 쿠키로 조용히 다시 받는 출입증(`/auth/session`)은 QFieldCloud 토큰이 없어 다시 묻지 못하고 로그인 때 값을 이어받는다(쿠키 수명 12시간).
   - 역할 조회가 실패해도 로그인은 막지 않고 관리자 아님으로 둔다. 로그인 서버가 옛 판이라 값이 없을 때도 관리자 아님이다(문을 여는 쪽으로 넘겨짚지 않는다). **그래서 배포는 로그인 서버 → 관리자 서버 순서**다.
+  - **사이트 접속 기록을 관리자 서버가 쌓는다**(2026-12-18 사용자 지정). 다섯 사이트의 로그인 확인 코드가 사이트를 열 때(`DOMContentLoaded` 뒤) 한 번, `login.html` 은 폼이 보일 때 한 번 `POST /admin/visits` 를 보낸다. 조회 전용 서비스의 유일한 예외로, 별도 쓰기 풀이 `stats.site_visit` 에 INSERT 만 한다. **계정 · IP 를 저장하지 않는다** — 그날만 쓰는 무작위 값(메모리)과 섞은 SHA-256 으로 하루 방문자만 센다. 표 생성은 `db/stats/stats_site_visit.sql`(담당자 실행). 같은 로그인 확인 코드가 다섯 곳에 복제돼 있으니 **한쪽을 고치면 나머지도 고칠 것.**
   - **관리자가 아닌 로그인 계정은 둘러보기 모드다**(2026-12-18 사용자 지정, 포트폴리오 공개용). 403 대신 **서버가 가린 응답**(`masked:true`)을 준다 — 회원 아이디는 "회원 01" 꼴, 활동 대상 단지 · 관심 단지의 동 · API 키 앞자리 · 키 이름 · 서비스 내부 주소는 가린다. 숫자 · 차트 · 상태는 실제 값이다. 새로 고침(`refresh=true`)은 관리자만 먹는다. 가리는 곳은 `sj-lab-admin` 의 `TourMasker` 한 곳이고, **새 응답 항목에 사람 · 지역 · 키 · 주소가 들어가면 그곳도 함께 고칠 것.**
 - **새 프론트를 추가하면 `sj-lab-authserver`의 `login.html` 안 `ALLOWED_REDIRECT_ORIGINS` 에 그 주소를 넣어야 한다.** 빠뜨리면 로그인은 되는데 원래 사이트로 돌아오지 않고 로그인 화면에 "…님, 로그인되었습니다."만 뜬다(2026-09-29 `localhost:4100` 에서 실제 발생). 운영은 `sj-lab.co.kr` 하위 경로라 추가가 필요 없다.
 - 자세한 흐름·남은 작업은 `sj-lab-authserver`의 `CLAUDE.md`("SSO" 절) 참고.
