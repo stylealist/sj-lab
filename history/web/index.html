@@ -149,6 +149,47 @@
 
     <div class="card">
       <div class="ver-head">
+        <span class="tag">v4.145</span>
+        <span class="ver-title">일반계정 표시 색상 수정 (회청색 → 밝은 청록)<span class="ver-note">일반계정 색</span></span>
+        <span class="date">2026-12-18</span>
+      </div>
+      <ul>
+        <li>헤더의 "일반계정" 표시를 밝은 청록으로 바꿔 잘 보이게 했습니다.</li>
+      </ul>
+      <p class="files"><b>sj-lab-hub</b> App.js · <b>sj-lab-mapservice</b> header.css · <b>sj-lab-openapi-web</b> App.js · <b>sj-lab-estate-web · sj-lab-admin-web</b> Header.js · <b>sj-lab</b> history/history_v4.145.md(새 파일)</p>
+      <p><a href="../history_v4.145.md">history_v4.145.md 원문 보기</a></p>
+    </div>
+
+    <div class="card">
+      <div class="ver-head">
+        <span class="tag">v4.144</span>
+        <span class="ver-title">접속 기록 지우기 삭제 · 헤더 관리자 / 일반계정 표시 추가<span class="ver-note">일반계정 표시</span></span>
+        <span class="date">2026-12-18</span>
+      </div>
+      <ul>
+        <li>접속 기록 지우기 칸을 없앴습니다. 관리자 서버는 기록을 추가만 하고, 지울 일이 있으면 DB 담당자가 지웁니다.</li>
+        <li>다섯 사이트 헤더의 아이디 옆에 관리자 또는 일반계정이 붙습니다.</li>
+      </ul>
+      <p class="files"><b>sj-lab-admin</b> AdminController.java · VisitRecorder.java · <b>sj-lab-admin-web</b> VisitsPanel.js · Header.js · <b>sj-lab-hub · sj-lab-mapservice · sj-lab-openapi-web · sj-lab-estate-web</b> 헤더 · 로그인 확인 코드 · <b>sj-lab</b> db/stats/stats_site_visit_identity.sql · history/history_v4.144.md(새 파일)</p>
+      <p><a href="../history_v4.144.md">history_v4.144.md 원문 보기</a></p>
+    </div>
+
+    <div class="card">
+      <div class="ver-head">
+        <span class="tag">v4.143</span>
+        <span class="ver-title">접속 기록 아이디 · IP 저장 추가 (관리자가 직접 지움)<span class="ver-note">아이디 · IP</span></span>
+        <span class="date">2026-12-18</span>
+      </div>
+      <ul>
+        <li>누가 들어왔는지 관리자 페이지에서 봅니다. 로그인한 사람은 아이디와 IP, 로그인 화면은 IP가 남습니다.</li>
+        <li>저절로 지우지 않고 관리자가 날짜를 골라 직접 지웁니다. DB 칸은 담당자가 스크립트를 실행해야 생깁니다.</li>
+      </ul>
+      <p class="files"><b>sj-lab-admin</b> VisitRecorder.java · AdminController.java · TourMasker.java · AdminMapper.xml · <b>sj-lab-admin-web</b> VisitsPanel.js · <b>sj-lab-authserver</b> login.html · <b>sj-lab</b> db/stats/stats_site_visit_identity.sql(새 파일) · history/history_v4.143.md(새 파일)</p>
+      <p><a href="../history_v4.143.md">history_v4.143.md 원문 보기</a></p>
+    </div>
+
+    <div class="card">
+      <div class="ver-head">
         <span class="tag">v4.142</span>
         <span class="ver-title">관리자 페이지 접속 현황 추가 (사이트 열람 · 방문자 집계)<span class="ver-note">접속 현황</span></span>
         <span class="date">2026-12-18</span>

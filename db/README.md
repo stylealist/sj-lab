@@ -32,9 +32,11 @@ psql -h <호스트> -p 5432 -U <계정> -d sjlab -f map/map_facility_office_work
 | `map/map_market.sql` | - | **부동산 지도의 전통시장 레이어만 안 켜짐**(위와 같은 방식). 수집은 `GET /scheduler/apis/market/list`, 포털에서 "전국전통시장표준데이터" **활용신청** 필요 (2026-12-10 추가, **2026-12-14 실행 완료 — 1,382곳 적재**) |
 | `api/openapi_api_key.sql` | - | 키 API만 503, 공개 API 조회는 정상 |
 | `api/openapi_api_usage.sql` | 위 키 표(FK) | 〃 |
-| `stats/stats_site_visit.sql` | - | **접속 기록만 쌓이지 않음** — 다섯 사이트와 로그인 화면이 보내는 기록을 관리자 서버가 조용히 버리고, 관리자 페이지 "접속 현황" 탭과 종합 카드가 "기록 표 없음" 으로 보인다. 다른 기능은 영향 없음. `openapi_svc` 에 INSERT · SELECT 와 시퀀스 권한도 이 스크립트가 준다. 60초마다 다시 보므로 실행하면 **재기동 없이** 켜진다 (2026-12-18 추가, **미실행**) |
+| `stats/stats_site_visit.sql` | - | **접속 기록만 쌓이지 않음** — 다섯 사이트와 로그인 화면이 보내는 기록을 관리자 서버가 조용히 버리고, 관리자 페이지 "접속 현황" 탭과 종합 카드가 "기록 표 없음" 으로 보인다. 다른 기능은 영향 없음. `openapi_svc` 에 INSERT · SELECT 와 시퀀스 권한도 이 스크립트가 준다. 60초마다 다시 보므로 실행하면 **재기동 없이** 켜진다 (2026-12-18 추가, **실행 완료** — 같은 날 기록이 쌓이는 것 확인) |
+| `stats/stats_site_visit_identity.sql` | 위 `stats_site_visit.sql` | **누가 들어왔는지만 안 보임** — 아이디 · IP 칸이 없어 예전처럼 익명 값만 쌓이고, 관리자 페이지 "접속 현황" 의 "누가 들어왔나" · "최근 접속" 표가 숨는다. 새 권한은 없다(지우기는 화면에 없고, 필요하면 담당자가 SQL 로 지운다 — 예시는 스크립트 맨 아래). 60초마다 다시 보므로 **재기동 없이** 켜진다 (2026-12-18 추가, **미실행**) |
 | `estate/estate_apt.sql` | - | **아파트 매매·전월세 수집이 실패**하고 부동산 화면이 빈 상태. 다른 기능은 영향 없음 |
-| `estate/estate_offi.sql` | - | **오피스텔 매매·전월세 수집(`offiTrades`·`offiRents`)이 실패**함. 표 2개(`estate.offi_trade`·`offi_rent`) · 유니크/조회 인덱스 · 월별 뷰 2개 · `openapi_svc`/`mcp_readonly` 조회 권한 포함 (2026-12-18 추가, **미실행**) |
+| `estate/estate_offi.sql` | - | **오피스텔 매매·전월세 수집(`offiTrades`·`offiRents`)이 실패**함. 표 2개(`estate.offi_trade`·`offi_rent`) · 유니크/조회 인덱스 · 월별 뷰 2개 · `openapi_svc`/`mcp_readonly` 조회 권한 포함 (2026-12-18 추가, **2026-12-18 실행 완료** — 매매 663,792건 · 전월세 1,999,934건 적재) |
+| `estate/estate_offi_complex.sql` | 위 `estate_offi.sql` | **오피스텔 지도 핀·테두리 기능이 막힘** — 오피스텔 단지 마스터(`estate.offi_complex`) 표·좌표/테두리 인덱스·`openapi_svc`/`mcp_readonly` 조회 권한 포함. 적재는 `scripts/estate-offi-geocode.ps1` (2026-12-18 추가, **미실행**) |
 | `estate/estate_drop_legacy_apt.sql` | 위 `estate_apt.sql` | 옛 `ai.apt_*` 표가 그대로 남아 있음(기능 영향 없음) |
 | `estate/estate_apt_monthly_matview.sql` | 위 `estate_apt.sql` | 화면은 그대로 되지만 **전국 조회가 느림**(매매 8.6초·전월세 28.7초 실측). 지역을 고르면 0.04초 — 급하지 않으면 미뤄도 됨 |
 | `estate/estate_read_role.sql` | 위 `estate_apt.sql` | **부동산 조회 서비스가 DB에 붙지 못함** — `GET /estate/status` 가 `ready:false`, 조회는 503. 서비스·화면은 뜨고 "준비되지 않았다"고 안내함(2026-10-12 추가) |
