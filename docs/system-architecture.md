@@ -16,7 +16,7 @@
      │  /auth/**       → lb://SJ-LAB-AUTHSERVER
      │  /open-api/**   → lb://SJ-LAB-OPENAPI        (공개 API — 데이터는 mapservice-rest 중계)
      │  /estate/**     → lb://SJ-LAB-ESTATE          (부동산 실거래 조회)
-     │  /admin/**      → lb://SJ-LAB-ADMIN           (관리자 페이지 조회, QFieldCloud 조직 admin 만)
+     │  /admin/**      → lb://SJ-LAB-ADMIN           (관리자 페이지 조회, 조직 admin 은 전부 · 그 밖은 가린 값)
      ▼                                              ▲ 등록/조회
 [백엔드] mapservice-rest   (조회, context-path /map) ─┐
 [배치]   sj-lab-scheduler  (수집, context-path /scheduler) ─┼─ [디스커버리] sj-lab-discoveryServer :8761 (Eureka)
@@ -137,12 +137,12 @@
 | `GET /estate/member/route/address?lon=&lat=` | 같음 | 없음 — **TMAP 리버스 지오코딩 중계** | 지도 오른쪽 클릭 · 길게 누르기로 고른 점의 이름(`EstateMap.js`) |
 | `POST /estate/member/route/transit` (`{from:{lon,lat}, to:{lon,lat}}`) | 같음 | 없음 — **카카오 대중교통 중계(전국)**, 안 되면 공공데이터포털 서울 환승경로(수도권). 10분 메모리 보관 | 길찾기의 대중교통 경로 · 요금 · 지도 위 버스 · 지하철 선(`transitRoute.js`·`DirectionsCard.js`·`EstateMap.js`). 키 없음 · 결과 없음 · 한도는 200 + `ok:false`, `provider` 가 어느 쪽 답인지 알린다 |
 | `GET /admin/status` | `AdminController`(sj-lab-admin) | 없음(`select 1` DB 확인) | 관리자 서버 가동·DB 준비·관리자 판정 기준(`admin_source`)(비인증, Verify 용) |
-| `GET /admin/me` | 같음 | authserver `/auth/me` 의 `qfc_org_admin` | 로그인 계정 및 관리자 권한 여부(`is_admin`, `admin_source`)(`App.js`, 미허용 시 403 안내) |
-| `GET /admin/overview?refresh=` | 같음 | Eureka + `member`·`api`·`estate`·`map`·`qfield` | 종합 대시보드 KPI 4종(`OverviewPanel.js`) — **관리자 전용** |
-| `GET /admin/services?refresh=` | 같음 | Eureka `DiscoveryClient` + 경량 HTTP 응답 측정(15초 캐시) | 서비스 상태판(`ServicesPanel.js`) — **관리자 전용** |
-| `GET /admin/members` | 같음 | `member.estate_*`(토큰 컬럼 미조회) | 회원 활동 요약 · 회원별 집계 · 최근 활동 20건(`MembersPanel.js`) — **관리자 전용** |
-| `GET /admin/openapi?days=` | 같음 | `api.openapi_api_key`·`api.openapi_api_usage`(`key_hash` 미조회) | OpenAPI 키 요약 · 일별 호출량 · API별 통계 · 키 목록(`OpenApiPanel.js`) — **관리자 전용** |
-| `GET /admin/batches?refresh=` | 같음 | `estate.*`·`map.*`·`qfield.facility_total_view`(60초 캐시) | 수집 표별 건수(대용량은 `reltuples` 추정) · 최근 적재 시각(`BatchesPanel.js`) — **관리자 전용** |
+| `GET /admin/me` | 같음 | authserver `/auth/me` 의 `qfc_org_admin` | 로그인 계정 및 관리자 권한 여부(`is_admin`, `view_mode`=`admin`/`tour`, `admin_source`)(`App.js`, 관리자가 아니면 둘러보기 모드) |
+| `GET /admin/overview?refresh=` | 같음 | Eureka + `member`·`api`·`estate`·`map`·`qfield` | 종합 대시보드 KPI 4종(`OverviewPanel.js`) — 로그인 필요, 관리자가 아니면 `masked:true` |
+| `GET /admin/services?refresh=` | 같음 | Eureka `DiscoveryClient` + 경량 HTTP 응답 측정(15초 캐시) | 서비스 상태판(`ServicesPanel.js`) — 로그인 필요, 둘러보기는 내부 주소 가림 |
+| `GET /admin/members` | 같음 | `member.estate_*`(토큰 컬럼 미조회) | 회원 활동 요약 · 회원별 집계 · 최근 활동 20건(`MembersPanel.js`) — 로그인 필요, 둘러보기는 아이디 · 단지 가림 |
+| `GET /admin/openapi?days=` | 같음 | `api.openapi_api_key`·`api.openapi_api_usage`(`key_hash` 미조회) | OpenAPI 키 요약 · 일별 호출량 · API별 통계 · 키 목록(`OpenApiPanel.js`) — 로그인 필요, 둘러보기는 키 주인 · 앞자리 · 이름 가림 |
+| `GET /admin/batches?refresh=` | 같음 | `estate.*`·`map.*`·`qfield.facility_total_view`(60초 캐시) | 수집 표별 건수(대용량은 `reltuples` 추정) · 최근 적재 시각(`BatchesPanel.js`) — 로그인 필요 |
 
 **게이트웨이 접속 확인(`GET /check`, 2026-12-03 신설)**: 게이트웨이가 **라우팅을 타지 않고 직접**
 답한다. 종전에는 `/map/check`(mapservice-rest)로만 확인할 수 있어 응답이 없을 때 **게이트웨이가
@@ -725,6 +725,7 @@
   - 결과는 출입증(JWT)에 `qfc_org_admin` 으로 서명해 담고 `GET /auth/me` 가 함께 돌려준다. `sj-lab-admin` 은 그 값만 본다(계정 목록 설정이 없다). 다른 서비스(공개 API · 부동산)는 `username` 만 읽으므로 영향이 없다.
   - **역할은 로그인할 때 정해진다.** QFieldCloud 에서 역할을 주거나 빼면 다시 로그인해야 반영된다. 세션 쿠키로 조용히 다시 받는 출입증(`/auth/session`)은 QFieldCloud 토큰이 없어 다시 묻지 못하고 로그인 때 값을 이어받는다(쿠키 수명 12시간).
   - 역할 조회가 실패해도 로그인은 막지 않고 관리자 아님으로 둔다. 로그인 서버가 옛 판이라 값이 없을 때도 관리자 아님이다(문을 여는 쪽으로 넘겨짚지 않는다). **그래서 배포는 로그인 서버 → 관리자 서버 순서**다.
+  - **관리자가 아닌 로그인 계정은 둘러보기 모드다**(2026-12-18 사용자 지정, 포트폴리오 공개용). 403 대신 **서버가 가린 응답**(`masked:true`)을 준다 — 회원 아이디는 "회원 01" 꼴, 활동 대상 단지 · 관심 단지의 동 · API 키 앞자리 · 키 이름 · 서비스 내부 주소는 가린다. 숫자 · 차트 · 상태는 실제 값이다. 새로 고침(`refresh=true`)은 관리자만 먹는다. 가리는 곳은 `sj-lab-admin` 의 `TourMasker` 한 곳이고, **새 응답 항목에 사람 · 지역 · 키 · 주소가 들어가면 그곳도 함께 고칠 것.**
 - **새 프론트를 추가하면 `sj-lab-authserver`의 `login.html` 안 `ALLOWED_REDIRECT_ORIGINS` 에 그 주소를 넣어야 한다.** 빠뜨리면 로그인은 되는데 원래 사이트로 돌아오지 않고 로그인 화면에 "…님, 로그인되었습니다."만 뜬다(2026-09-29 `localhost:4100` 에서 실제 발생). 운영은 `sj-lab.co.kr` 하위 경로라 추가가 필요 없다.
 - 자세한 흐름·남은 작업은 `sj-lab-authserver`의 `CLAUDE.md`("SSO" 절) 참고.
 
