@@ -149,6 +149,21 @@
 
     <div class="card">
       <div class="ver-head">
+        <span class="tag">v4.157</span>
+        <span class="ver-title">오피스텔 단지 좌표 · 필지 경계 수집 추가<span class="ver-note">오피스텔 마스터</span></span>
+        <span class="date">2026-12-18</span>
+      </div>
+      <ul>
+        <li>매매 · 전월세 표에서 전국 오피스텔 20,054건을 <code>estate.offi_complex</code>로 동기화했습니다.</li>
+        <li>VWorld 지오코더와 Kakao 폴백으로 좌표 19,997건(99.72%)과 19자리 PNU 19,947건을 확보했습니다.</li>
+        <li>연속지적도(<code>LP_PA_CBND_BUBUN</code>)로 필지 경계 19,947건(PNU 보유분 100%, 전체 99.47%)을 적재했습니다.</li>
+      </ul>
+      <p class="files"><b>sj-lab-scheduler</b> application.yml · ApisDataMapper.java · ApisDataApi.xml · EstateGeocodeService.java · EstateGeocodeController.java · <b>sj-lab</b> db/README.md · db/estate/estate_offi_complex.sql · scripts/estate-offi-geocode.ps1 · history/history_v4.157.md(새 파일)</p>
+      <p><a href="../history_v4.157.md">history_v4.157.md 원문 보기</a></p>
+    </div>
+
+    <div class="card">
+      <div class="ver-head">
         <span class="tag">v4.156</span>
         <span class="ver-title">아이디 · 비밀번호 찾기 추가<span class="ver-note">계정 찾기</span></span>
         <span class="date">2026-12-18</span>
