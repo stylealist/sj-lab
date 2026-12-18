@@ -98,14 +98,20 @@ bash: -c: line 9: syntax error near unexpected token ';&'
 - 제가 넣었던 `SJ 부동산 실거래` 는 **헤더 로고 문구**이고, 그것은 `bundle.js` 안에 있습니다.
 - 그래서 **표식은 반드시 `index.html` 안에 있는 문자열**(보통 `<title>`)로 잡습니다.
   빌드 결과를 직접 열어 확인하는 게 가장 빠릅니다: `grep -o '<title>[^<]*' build/index.html`
+- **운영 빌드는 HTML 을 줄이며 속성 따옴표를 뗍니다**(2026-12-18 임장 노트 첫 배포에서 Verify 실패).
+  `public/index.html` 의 `<meta name="sj-lab-site" content="estate" />` 가 운영에서는
+  `<meta name=sj-lab-site content=estate>` 로 나갑니다. 로컬 개발 서버는 줄이지 않아 따옴표가 남으므로
+  **로컬에서 맞던 식이 운영에서 틀립니다.** 그래서 Jenkins 는 `grep -qE 'name="?sj-lab-site"? content="?estate'`
+  처럼 따옴표가 있든 없든 맞는 식을 쓰고, `check-prod-sites.ps1` 은 두 꼴을 ` || ` 로 함께 적습니다.
+  **표식을 새로 정할 때는 `build/index.html` 에서 실제 꼴을 확인할 것.**
 
 | 사이트 | 표식 |
 |---|---|
 | 허브 | `<title>SJ-LAB</title>` |
 | 지도 | `js/auth-gate.js` |
 | API 활용 페이지 | `SJ-LAB OpenAPI` |
-| 임장 노트(부동산) | `name="sj-lab-site" content="estate"` 또는 옛 제목 `SJ-LAB 부동산 실거래` |
-| 관리자 페이지 | `name="sj-lab-site" content="admin"` |
+| 임장 노트(부동산) | `name="?sj-lab-site"? content="?estate`(따옴표 있든 없든) 또는 옛 제목 `SJ-LAB 부동산 실거래` |
+| 관리자 페이지 | `name="?sj-lab-site"? content="?admin`(따옴표 있든 없든) |
 
 ### 그때 생긴 뒷정리
 

@@ -465,17 +465,16 @@ kubectl rollout status deploy/<이름> -n sj-lab
 - 같은 이름의 환경변수를 따로 또 선언하면 **뒤엣것만 남아 `-Duser.timezone=Asia/Seoul` 이
   사라집니다.** 반드시 한 값에 이어 붙일 것.
 
-## 5-3. 관리자 페이지 배포 및 `admin-credentials` Secret 생성 (2026-12-17)
+## 5-3. 관리자 페이지 배포 (2026-12-17)
 
 관리자 페이지(`sj-lab-admin` · `sj-lab-admin-web`)를 운영에 처음 올릴 때 사용자가 직접 실행하는 순서입니다.
 DB 접속은 이미 있는 `openapi-db-credentials` Secret 을 공유하므로 별도 DB Secret 을 만들지 않습니다.
 
+관리자 계정은 **QFieldCloud 조직에서 admin 역할**로 정합니다(2026-12-18 바뀜). 예전 1단계였던
+`admin-credentials` Secret 은 더 이상 만들지 않습니다 — 지우는 명령은 아래 5-4.
+
 ```bash
-# 1) 관리자 허용 계정 Secret 생성 (셸 히스토리에 남지 않게 입력받기, 쉼표로 여러 계정 가능)
-read -r -p "ADMIN_USERNAMES (예: stylealist): " ADMIN_USERS
-kubectl create secret generic admin-credentials -n sj-lab \
-  --from-literal=usernames="$ADMIN_USERS" \
-  --dry-run=client -o yaml | kubectl apply -f -
+# 1) (없어짐) 관리자 계정은 QFieldCloud 조직 화면에서 admin 역할로 정한다 — 5-4 참고
 
 # 2) ArgoCD Application 등록 (sj-lab-admin 차트 자동 동기화)
 kubectl apply -f docs/argocd/sj-lab-admin-application.yaml
@@ -491,6 +490,27 @@ mkdir -p /respal/deploy-admin
 
 # 5) 확인
 kubectl -n sj-lab get deploy,pod | grep sj-lab-admin
+curl -s https://api.sj-lab.co.kr/admin/status
+```
+
+## 5-4. 관리자 권한을 QFieldCloud 조직 역할로 바꾼 뒤 (2026-12-18)
+
+관리자 페이지에 들어갈 수 있는 계정을 쿠버네티스 Secret(`ADMIN_USERNAMES`)이 아니라
+**QFieldCloud 조직(Organizations)에서 admin 역할인 계정**(조직 소유자 포함)으로 바꿨습니다.
+
+1. **배포 순서: 로그인 서버 → 관리자 서버.** 관리자 서버만 먼저 올라가면 로그인 서버가 역할을 알려 주지 않아
+   그동안 모두 403 입니다(문이 열리는 쪽이 아니라 닫히는 쪽으로 어긋납니다).
+   - 로그인 서버(`sj-lab-authserver`) Jenkins 잡 실행 → 끝나면 `PROD-SJ-LAB-ADMIN` → `PROD-SJ-LAB-ADMIN-WEB`
+2. **관리자로 쓸 계정을 QFieldCloud 에서 정합니다.** `https://qfield.sj-lab.co.kr` → 조직(Organizations) →
+   구성원(Members)에서 역할을 `admin` 으로 둡니다. 조직 소유자는 따로 하지 않아도 admin 입니다.
+3. **배포가 끝나면 로그아웃 후 다시 로그인합니다.** 역할은 로그인할 때 확인해 출입증에 담기 때문에, 전에 받은 출입증에는 값이 없어 403 이 뜹니다.
+4. 더 쓰지 않는 Secret 을 지웁니다(지워도 차트가 읽지 않아 영향 없음).
+
+```bash
+kubectl -n sj-lab get secret admin-credentials      # 있는지 확인
+kubectl -n sj-lab delete secret admin-credentials   # 지우기
+
+# 확인: 관리자 판정 기준이 qfieldcloud_organization_admin 으로 나와야 한다
 curl -s https://api.sj-lab.co.kr/admin/status
 ```
 

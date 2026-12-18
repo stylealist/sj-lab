@@ -202,9 +202,10 @@ function loadOpenapiDbCredentials {
 }
 
 function loadAdminCredentials {
-  # 관리자 조회 서비스(sj-lab-admin)용 DB 접속(읽기 전용)과 관리자 계정 목록(ADMIN_USERNAMES).
+  # 관리자 조회 서비스(sj-lab-admin)용 DB 접속(읽기 전용).
+  # 관리자 판정은 QFieldCloud 조직 admin 역할(로그인 서버가 확인)이라 계정 목록을 넣지 않는다(2026-12-18).
   # DB 정보가 따로 없으면 운영과 같게 ESTATE_DB_* 또는 OPENAPI_DB_* 를 그대로 공유한다.
-  loadLocalSecrets @('ADMIN_DB_URL', 'ADMIN_DB_USERNAME', 'ADMIN_DB_PASSWORD', 'ADMIN_USERNAMES',
+  loadLocalSecrets @('ADMIN_DB_URL', 'ADMIN_DB_USERNAME', 'ADMIN_DB_PASSWORD',
                      'ESTATE_DB_URL', 'ESTATE_DB_USERNAME', 'ESTATE_DB_PASSWORD',
                      'OPENAPI_DB_URL', 'OPENAPI_DB_USERNAME', 'OPENAPI_DB_PASSWORD')
   if (-not $env:ADMIN_DB_URL -and $env:ESTATE_DB_URL) {
@@ -221,12 +222,7 @@ function loadAdminCredentials {
   } else {
     Write-Host '  주의: 관리자 DB 접속 정보가 없어 서비스 상태판만 동작합니다.'
   }
-  if ($env:ADMIN_USERNAMES) {
-    Write-Host '  관리자 허용 계정(ADMIN_USERNAMES) 설정됨'
-  } else {
-    Write-Host '  주의: ADMIN_USERNAMES 가 비어 있어 관리자 데이터 API 는 403 으로 차단됩니다.'
-    Write-Host '        .claude\settings.local.json 의 env 에 ADMIN_USERNAMES 를 넣으세요.'
-  }
+  Write-Host '  관리자 판정: QFieldCloud 조직에서 admin 역할인 계정 (로그인할 때 확인)'
 }
 
 function startJava([string]$name, [string]$jar, [string]$jdkHome, [string[]]$extraArgs) {

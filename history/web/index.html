@@ -149,6 +149,93 @@
 
     <div class="card">
       <div class="ver-head">
+        <span class="tag">v4.140</span>
+        <span class="ver-title">관리자 서버 배포 파이프라인 수정 (부동산 서버 원본 기준)<span class="ver-note">관리자 서버 배포</span></span>
+        <span class="date">2026-12-18</span>
+      </div>
+      <ul>
+        <li>관리자 서버의 Jenkins 원본을 부동산 서버 원본과 같은 구조 · 설명으로 다시 썼습니다.</li>
+        <li>확인 단계가 새 판(admin_source)이 뜰 때까지 기다립니다. 로그인 서버를 먼저 배포합니다.</li>
+      </ul>
+      <p class="files"><b>sj-lab</b> docs/jenkins/sj-lab-admin-pipeline.groovy · sj-lab-admin-job-config.xml · history/history_v4.140.md(새 파일) · <b>sj-lab-admin</b> Dockerfile</p>
+      <p><a href="../history_v4.140.md">history_v4.140.md 원문 보기</a></p>
+    </div>
+
+    <div class="card">
+      <div class="ver-head">
+        <span class="tag">v4.139</span>
+        <span class="ver-title">관리자 페이지 권한 기준 변경 (QFieldCloud 조직 admin)<span class="ver-note">관리자 권한 기준</span></span>
+        <span class="date">2026-12-18</span>
+      </div>
+      <ul>
+        <li>관리자 페이지 권한을 쿠버네티스 목록이 아니라 QFieldCloud 조직 admin 역할로 정하게 바꿨습니다.</li>
+        <li>배포는 로그인 서버 → 관리자 서버 → 관리자 화면 순서이고, 배포 뒤 다시 로그인해야 합니다.</li>
+      </ul>
+      <p class="files"><b>sj-lab-authserver</b> QfieldCloudAuthService · JwtService · AuthController · <b>sj-lab-admin</b> AdminAccessGuard · AuthClient · <b>sj-lab-admin-web</b> AccessDenied · <b>sj-lab-k8s-manifests</b> sj-lab-admin 차트 · <b>sj-lab</b> 문서 · history/history_v4.139.md(새 파일)</p>
+      <p><a href="../history_v4.139.md">history_v4.139.md 원문 보기</a></p>
+    </div>
+
+    <div class="card">
+      <div class="ver-head">
+        <span class="tag">v4.138</span>
+        <span class="ver-title">관리자 페이지 화면 배포 파이프라인 수정 (임장 노트 원본 기준)<span class="ver-note">관리자 화면 배포</span></span>
+        <span class="date">2026-12-18</span>
+      </div>
+      <ul>
+        <li>관리자 페이지 화면의 Jenkins 원본을 임장 노트 원본과 같은 구조 · 설명으로 다시 썼습니다.</li>
+        <li>Jenkins 잡 PROD-SJ-LAB-ADMIN-WEB 에 원본을 붙여 넣으면 반영됩니다.</li>
+      </ul>
+      <p class="files"><b>sj-lab</b> docs/jenkins/sj-lab-admin-web-pipeline.groovy · sj-lab-admin-web-job-config.xml · history/history_v4.138.md(새 파일)</p>
+      <p><a href="../history_v4.138.md">history_v4.138.md 원문 보기</a></p>
+    </div>
+
+    <div class="card">
+      <div class="ver-head">
+        <span class="tag">v4.137</span>
+        <span class="ver-title">임장 노트 배포 확인 식 수정 (따옴표 없는 표식도 받음)<span class="ver-note">배포 확인 식</span></span>
+        <span class="date">2026-12-18</span>
+      </div>
+      <ul>
+        <li>Jenkins 배포 확인이 운영 빌드의 따옴표 없는 표식을 못 찾아 실패했습니다.</li>
+        <li>임장 노트 · 관리자 · 허브 잡과 운영 확인 스크립트가 두 꼴을 모두 받게 고쳤습니다.</li>
+        <li>Jenkins 잡에는 새 원본을 붙여 넣어야 반영됩니다.</li>
+      </ul>
+      <p class="files"><b>sj-lab</b> docs/jenkins/*-pipeline.groovy · *-job-config.xml · scripts/check-prod-sites.ps1 · history/history_v4.137.md(새 파일)</p>
+      <p><a href="../history_v4.137.md">history_v4.137.md 원문 보기</a></p>
+    </div>
+
+    <div class="card">
+      <div class="ver-head">
+        <span class="tag">v4.136</span>
+        <span class="ver-title">첫 화면 핀 속도 개선 (약 1.0초 → 0.33~0.87초) · 불러오는 중 표시 추가<span class="ver-note">첫 화면 핀 속도</span></span>
+        <span class="date">2026-12-18</span>
+      </div>
+      <ul>
+        <li>처음 들어갈 때 핀 요청이 /meta와 동시에 나가 0.33~0.87초 안에 핀이 뜹니다.</li>
+        <li>핀을 받는 동안 지도 아래에 "아파트 단지 불러오는 중"이 뜹니다.</li>
+        <li>서버가 뜰 때 첫 화면 부근 핀 조회를 미리 한 번 돌립니다.</li>
+      </ul>
+      <p class="files"><b>sj-lab-estate-web</b> App.js · EstateMap.js · <b>sj-lab-estate</b> EstateService.java · <b>sj-lab</b> history/history_v4.136.md(새 파일)</p>
+      <p><a href="../history_v4.136.md">history_v4.136.md 원문 보기</a></p>
+    </div>
+
+    <div class="card">
+      <div class="ver-head">
+        <span class="tag">v4.135</span>
+        <span class="ver-title">오피스텔 매매 · 전월세 스케줄러 수집 · 표 스크립트 · 백필 드라이버 추가<span class="ver-note">오피스텔 수집</span></span>
+        <span class="date">2026-12-18</span>
+      </div>
+      <ul>
+        <li>예비 키로 오피스텔 매매(102건)와 전월세(345건) API 정상 응답을 확인했습니다.</li>
+        <li>estate.offi_trade, estate.offi_rent 표 스크립트(db/estate/estate_offi.sql)와 스케줄러(06:30 · 07:30) 수집 · 과거 기간 받기 기능을 추가했습니다.</li>
+        <li>과거 기간 백필 스크립트(scripts/estate-offi-backfill.ps1)와 관리자 서버 배치 현황 항목을 함께 추가했습니다.</li>
+      </ul>
+      <p class="files"><b>sj-lab-scheduler</b> OffiTradesInfoDto.java(새 파일) · OffiRentsInfoDto.java(새 파일) · ApisDataMapper.java · ApisDataApi.xml · ApisDataServiceImpl.java · ApisDataSchedulerController.java · <b>sj-lab-admin</b> AdminMapper.xml · AdminService.java · <b>sj-lab</b> db/estate/estate_offi.sql(새 파일) · scripts/estate-offi-backfill.ps1(새 파일) · history/history_v4.135.md(새 파일)</p>
+      <p><a href="../history_v4.135.md">history_v4.135.md 원문 보기</a></p>
+    </div>
+
+    <div class="card">
+      <div class="ver-head">
         <span class="tag">v4.134</span>
         <span class="ver-title">한글 설명 규칙 추가<span class="ver-note">한글 설명 규칙</span></span>
         <span class="date">2026-12-18</span>

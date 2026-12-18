@@ -16,7 +16,7 @@
      │  /auth/**       → lb://SJ-LAB-AUTHSERVER
      │  /open-api/**   → lb://SJ-LAB-OPENAPI        (공개 API — 데이터는 mapservice-rest 중계)
      │  /estate/**     → lb://SJ-LAB-ESTATE          (부동산 실거래 조회)
-     │  /admin/**      → lb://SJ-LAB-ADMIN           (관리자 페이지 조회, ADMIN_USERNAMES 제한)
+     │  /admin/**      → lb://SJ-LAB-ADMIN           (관리자 페이지 조회, QFieldCloud 조직 admin 만)
      ▼                                              ▲ 등록/조회
 [백엔드] mapservice-rest   (조회, context-path /map) ─┐
 [배치]   sj-lab-scheduler  (수집, context-path /scheduler) ─┼─ [디스커버리] sj-lab-discoveryServer :8761 (Eureka)
@@ -136,8 +136,8 @@
 | `GET /estate/member/route/places?q=&lon=&lat=` | 같음 | 없음 — **TMAP 장소 검색 중계** | 길찾기의 출발 · 도착 찾기(`DirectionsPicker.js`) |
 | `GET /estate/member/route/address?lon=&lat=` | 같음 | 없음 — **TMAP 리버스 지오코딩 중계** | 지도 오른쪽 클릭 · 길게 누르기로 고른 점의 이름(`EstateMap.js`) |
 | `POST /estate/member/route/transit` (`{from:{lon,lat}, to:{lon,lat}}`) | 같음 | 없음 — **카카오 대중교통 중계(전국)**, 안 되면 공공데이터포털 서울 환승경로(수도권). 10분 메모리 보관 | 길찾기의 대중교통 경로 · 요금 · 지도 위 버스 · 지하철 선(`transitRoute.js`·`DirectionsCard.js`·`EstateMap.js`). 키 없음 · 결과 없음 · 한도는 200 + `ok:false`, `provider` 가 어느 쪽 답인지 알린다 |
-| `GET /admin/status` | `AdminController`(sj-lab-admin) | 없음(`select 1` DB 확인) | 관리자 서버 가동·DB 준비·권한 목록 설정 여부(비인증, Verify 용) |
-| `GET /admin/me` | 같음 | authserver `/auth/me` + `ADMIN_USERNAMES` | 로그인 계정 및 관리자 권한 여부(`App.js`, 미허용 시 403 안내) |
+| `GET /admin/status` | `AdminController`(sj-lab-admin) | 없음(`select 1` DB 확인) | 관리자 서버 가동·DB 준비·관리자 판정 기준(`admin_source`)(비인증, Verify 용) |
+| `GET /admin/me` | 같음 | authserver `/auth/me` 의 `qfc_org_admin` | 로그인 계정 및 관리자 권한 여부(`is_admin`, `admin_source`)(`App.js`, 미허용 시 403 안내) |
 | `GET /admin/overview?refresh=` | 같음 | Eureka + `member`·`api`·`estate`·`map`·`qfield` | 종합 대시보드 KPI 4종(`OverviewPanel.js`) — **관리자 전용** |
 | `GET /admin/services?refresh=` | 같음 | Eureka `DiscoveryClient` + 경량 HTTP 응답 측정(15초 캐시) | 서비스 상태판(`ServicesPanel.js`) — **관리자 전용** |
 | `GET /admin/members` | 같음 | `member.estate_*`(토큰 컬럼 미조회) | 회원 활동 요약 · 회원별 집계 · 최근 활동 20건(`MembersPanel.js`) — **관리자 전용** |
@@ -710,6 +710,8 @@
     **브라우저 탭 제목이 옛 이름(`SJ-LAB 부동산 실거래`)으로 남아 있어 2026-12-17 에 고쳤다.** 그 제목을
     배포 확인 표식으로 쓰던 Jenkins 잡 둘과 `scripts/check-prod-sites.ps1` 은 이제
     `<meta name="sj-lab-site" content="estate">` 를 본다(옛 제목도 함께 받는다 — 새 화면이 올라가기 전 대비).
+    **운영 빌드는 이 줄의 따옴표를 떼어** `<meta name=sj-lab-site content=estate>` 로 낸다(2026-12-18 첫 배포의
+    Verify 실패로 확인) — 확인 식은 따옴표가 있든 없든 맞게 둔다(`docs/jenkins/README.md`).
   - 사람이 따라가는 길: 후보 고르기(지도·검색) → 담기(관심) → 기다리기(목표가·새 거래 알림)
     → **가 보기(폰으로 임장)** → 비교하기 → 정하기(보고서). 기능을 더할 때 이 순서 중
     어디에 놓을지 먼저 정한다. **안 하는 것**: 매물 등록·중개 · 커뮤니티 · 가격 예측. API 는 dev server 프록시(`/estate` → 8100)로 넘긴다. **authserver `login.html` 의 `ALLOWED_REDIRECT_ORIGINS` 에 주소를 넣어야** 로그인 후 되돌아온다(2026-10-12 `localhost:4200` 누락 때문에 허브 카드를 눌러도 페이지가 열리지 않았다).
@@ -718,6 +720,11 @@
 
 - **SSO(2026-09-22 추가)**: `sj-lab-hub`·`sj-lab-mapservice`는 각자 로그인 화면을 만들지 않고, authserver가 서빙하는 공유 로그인 페이지(`GET /auth/login.html?redirect_uri=...`)로 리다이렉트하는 방식으로 로그인한다. 로그인 성공 시 `redirect_uri`로 되돌아가며 URL 해시(`#auth_token=...`)에 토큰을 실어 전달하고, 각 사이트는 그 토큰을 **자기 자신의 `localStorage`**에 저장한다(사이트 간 쿠키 공유는 쓰지 않음). authserver 자신의 오리진에는 세션 쿠키(`sj_session`)가 있어, 로그인 페이지를 다시 방문하면(`GET /auth/session`) 폼 없이 새 토큰을 조용히 재발급받는다 — 이 쿠키가 "한 번 로그인하면 다른 사이트도 로그인 상태"의 실질적인 메커니즘이다.
 - **이번 범위는 hub·mapservice 전체를 로그인 후에만 볼 수 있게 하는 프론트 화면 게이트까지다.** 백엔드 API(mapservice-rest, scheduler)는 여전히 이 토큰 검증을 강제하지 않는다 — 직접 호출하면 토큰 없이도 그대로 동작한다. 진짜 single-logout(한 사이트 로그아웃 시 다른 사이트도 즉시 로그아웃)도 구현하지 않았다.
+- **관리자 페이지에는 QFieldCloud 조직(Organizations)에서 admin 역할인 계정만 들어간다**(2026-12-18 사용자 지정, 전에는 쿠버네티스 Secret `admin-credentials` 의 `ADMIN_USERNAMES` 목록).
+  - 로그인 서버가 로그인할 때 **그 사람 자신의 QFieldCloud 토큰**으로 `GET /api/v1/users/{아이디}/organizations/` 를 불러 `membership_role` 이 `admin` 인 조직이 있는지 본다(조직 소유자도 `admin` 으로 온다). 서비스 계정으로는 자기가 속하지 않은 조직의 구성원 목록을 볼 수 없어(403) 이 방법을 썼다. **QFieldCloud DB 에 붙지 않는다.**
+  - 결과는 출입증(JWT)에 `qfc_org_admin` 으로 서명해 담고 `GET /auth/me` 가 함께 돌려준다. `sj-lab-admin` 은 그 값만 본다(계정 목록 설정이 없다). 다른 서비스(공개 API · 부동산)는 `username` 만 읽으므로 영향이 없다.
+  - **역할은 로그인할 때 정해진다.** QFieldCloud 에서 역할을 주거나 빼면 다시 로그인해야 반영된다. 세션 쿠키로 조용히 다시 받는 출입증(`/auth/session`)은 QFieldCloud 토큰이 없어 다시 묻지 못하고 로그인 때 값을 이어받는다(쿠키 수명 12시간).
+  - 역할 조회가 실패해도 로그인은 막지 않고 관리자 아님으로 둔다. 로그인 서버가 옛 판이라 값이 없을 때도 관리자 아님이다(문을 여는 쪽으로 넘겨짚지 않는다). **그래서 배포는 로그인 서버 → 관리자 서버 순서**다.
 - **새 프론트를 추가하면 `sj-lab-authserver`의 `login.html` 안 `ALLOWED_REDIRECT_ORIGINS` 에 그 주소를 넣어야 한다.** 빠뜨리면 로그인은 되는데 원래 사이트로 돌아오지 않고 로그인 화면에 "…님, 로그인되었습니다."만 뜬다(2026-09-29 `localhost:4100` 에서 실제 발생). 운영은 `sj-lab.co.kr` 하위 경로라 추가가 필요 없다.
 - 자세한 흐름·남은 작업은 `sj-lab-authserver`의 `CLAUDE.md`("SSO" 절) 참고.
 

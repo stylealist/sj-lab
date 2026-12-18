@@ -117,13 +117,13 @@ pipeline {
             ESTATE=$(curl -s -o /tmp/estate.html -w '%{http_code}' https://sj-lab.co.kr/estate/ || true)
             if [ "$ESTATE" = "200" ]; then
                 # 임장 노트 표식(2026-12-17 부터 meta). 옛 제목도 함께 받는다(그 화면이 다시 배포되기 전)
-                grep -qE 'name="sj-lab-site" content="estate"|SJ-LAB 부동산 실거래' /tmp/estate.html \
+                grep -qE 'name="?sj-lab-site"? content="?estate|SJ-LAB 부동산 실거래' /tmp/estate.html \
                     || { echo "❌ 부동산 화면이 지워졌거나 폴백으로 응답 - html/estate 확인 필요"; exit 1; }
             fi
             # 관리자 페이지도 배포 전일 수 있다. 404 면 통과, 200 인데 내용이 다르면 실패로 본다.
             ADMIN=$(curl -s -o /tmp/admin.html -w '%{http_code}' https://sj-lab.co.kr/admin/ || true)
             if [ "$ADMIN" = "200" ]; then
-                grep -q 'name="sj-lab-site" content="admin"' /tmp/admin.html \
+                grep -qE 'name="?sj-lab-site"? content="?admin' /tmp/admin.html \
                     || { echo "❌ 관리자 페이지가 지워졌거나 폴백으로 응답 - html/admin 확인 필요"; exit 1; }
             fi
             echo "✅ 허브·지도·활용 페이지·부동산(HTTP $ESTATE)·관리자(HTTP $ADMIN) 확인 완료"

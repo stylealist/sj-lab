@@ -38,8 +38,9 @@ $mapMarkers = @("js/auth-gate.js", "openlayers/ol.js")     # 로그인 게이트
 $openapiMarkers = @("SJ-LAB OpenAPI")                        # 활용 페이지 제목
 # 임장 노트 화면 표식(2026-12-17). 이름과 무관한 meta 줄이고, 그 화면이 다시 배포되기 전을 위해
 # 옛 제목도 받는다 — 표식 안의 " || " 는 "둘 중 하나만 있으면 된다" 는 뜻이다(Test-Site 참고).
-$estateMarkers = @('name="sj-lab-site" content="estate" || SJ-LAB 부동산 실거래')
-$adminMarkers = @('name="sj-lab-site" content="admin"')
+# 운영 빌드는 HTML 을 줄이며 속성 따옴표를 뗀다(2026-12-18 확인) — 두 꼴을 함께 받는다
+$estateMarkers = @('name="sj-lab-site" content="estate" || name=sj-lab-site content=estate || SJ-LAB 부동산 실거래')
+$adminMarkers = @('name="sj-lab-site" content="admin" || name=sj-lab-site content=admin')
 
 $failCount = 0
 

@@ -11,7 +11,7 @@
 | `auth-jwt-secret` | `secret` | sj-lab-authserver → `AUTH_JWT_SECRET` | **필수**(optional 아님) | 파드가 `CreateContainerConfigError`로 뜨지 않음(의도된 동작 — 공개 기본값으로 서명하지 않기 위함) |
 | `auth-demo-credentials` | `username`, `password` | sj-lab-authserver → `AUTH_DEMO_USERNAME`, `AUTH_DEMO_PASSWORD` | 선택(`optional: true`) | 파드는 정상, 로그인 페이지의 "체험용 계정으로 로그인" 버튼만 503 |
 | `openapi-db-credentials` | `url`, `username`, `password` | sj-lab-openapi → `OPENAPI_DB_URL`…, **sj-lab-estate → `ESTATE_DB_URL`…**, **sj-lab-admin → `ADMIN_DB_URL`…(2026-12-17 공유)** | **키 기능을 켠 경우 필수**(차트 `apiKey.enabled: true`, 2026-09-30 켜짐) | 파드가 뜨지 않음 — 접속 주소가 비면 `ApiKeyStoreConfig`가 기동을 막는다(의도된 동작). 차트를 `false`로 되돌리면 Secret 없이도 뜨고 키 API만 503 |
-| `admin-credentials` | `usernames` | sj-lab-admin → `ADMIN_USERNAMES` (쉼표 구분 허용 계정 목록) | 선택(`optional: true`) | 파드는 정상, 관리자 데이터 API 는 모두 `403 ADMIN_NOT_CONFIGURED` 로 안전 차단되고 화면에 미설정 안내가 뜬다 |
+| `admin-credentials` | `usernames` | **지금은 쓰지 않음**(2026-12-18) — 관리자 판정이 QFieldCloud 조직 admin 역할로 바뀌어 차트가 읽지 않는다. 지워도 된다(`docs/k8s-runbook.md` 5-4) | 없음 | 영향 없음 |
 | `estate-db-credentials` | `url`, `username`, `password` | **지금은 쓰지 않음** — sj-lab-estate 가 `openapi-db-credentials` 를 공유한다(2026-10-13). 계정을 분리할 때 쓰는 이름 | 선택(`optional: true`) | 파드는 정상, 부동산 조회 API만 503(`NOT_CONFIGURED`)이고 `GET /estate/status`가 `ready:false`로 답한다(의도된 동작 — 화면이 "준비되지 않았다"를 보여 줄 수 있게) |
 | `kakao-credentials` | `restApiKey`, (선택) `clientSecret` | sj-lab-estate → `KAKAO_REST_API_KEY`, `KAKAO_CLIENT_SECRET` | 선택(`optional: true`) | 파드는 정상, **카카오톡 알림만** 꺼짐 — `GET /estate/member/kakao/status` 가 `configured:false` 로 답하고 화면이 연결 단추를 숨긴다. 목표가 화면 배지·관심 담기·지도는 영향 없음 |
 | `transit-credentials` | `serviceKey` | sj-lab-estate → `SEOUL_TRANSIT_SERVICE_KEY` | 선택(`optional: true`) | 파드는 정상, **길찾기의 대중교통만** 우리 지도에 그리지 못함 — `GET /estate/member/route/status` 가 `transit_ready:false` 로 답하고 화면이 카카오맵 · 네이버지도로 넘기는 버튼만 보여 준다. 걷기 · 차는 그대로 |
@@ -157,7 +157,7 @@ k8s Secret이 없으므로 다음처럼 대신합니다(값은 git 제외 파일
 | `ncp-registry-secret` | 필요 없음(로컬은 jar 직접 실행) |
 | `openapi-db-credentials` | 기본은 필요 없음 — `OPENAPI_API_KEY_ENABLED`가 꺼져 있으면 키 API만 503이고 공개 조회는 정상. 로컬에서 키 기능을 써 보려면 `OPENAPI_DB_URL`/`OPENAPI_DB_USERNAME`/`OPENAPI_DB_PASSWORD`와 `OPENAPI_API_KEY_ENABLED=true`를 넣어 띄운다(`api` 스키마 두 표에 SELECT·INSERT·UPDATE 권한 필요) |
 | `estate-db-credentials` | `ESTATE_DB_DSN`(또는 `ESTATE_DB_URL`/`ESTATE_DB_USERNAME`/`ESTATE_DB_PASSWORD`) → `scripts\local-stack.ps1`이 sj-lab-estate 기동 시 JDBC 형식으로 바꿔 주입. 없으면 조회만 503이고 `/estate/status`는 정상 |
-| `admin-credentials` | `ADMIN_USERNAMES` → `scripts\local-stack.ps1`이 sj-lab-admin 기동 시 주입(DB 접속은 `ADMIN_DB_*` 가 없으면 `ESTATE_DB_*` 또는 `OPENAPI_DB_*` 를 자동 공유) |
+| `admin-credentials` | **쓰지 않음**(2026-12-18) — 관리자는 QFieldCloud 조직 admin 역할로 정한다. DB 접속은 `ADMIN_DB_*` 가 없으면 `ESTATE_DB_*` 또는 `OPENAPI_DB_*` 를 자동 공유 |
 
 ## Jenkins Credentials
 
