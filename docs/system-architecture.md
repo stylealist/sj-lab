@@ -143,7 +143,7 @@
 | `GET /admin/members` | 같음 | `member.estate_*`(토큰 컬럼 미조회) | 회원 활동 요약 · 회원별 집계 · 최근 활동 20건(`MembersPanel.js`) — 로그인 필요, 둘러보기는 아이디 · 단지 가림 |
 | `GET /admin/openapi?days=` | 같음 | `api.openapi_api_key`·`api.openapi_api_usage`(`key_hash` 미조회) | OpenAPI 키 요약 · 일별 호출량 · API별 통계 · 키 목록(`OpenApiPanel.js`) — 로그인 필요, 둘러보기는 키 주인 · 앞자리 · 이름 가림 |
 | `GET /admin/batches?refresh=` | 같음 | `estate.*`·`map.*`·`qfield.facility_total_view`(60초 캐시) | 수집 표별 건수(대용량은 `reltuples` 추정) · 최근 적재 시각(`BatchesPanel.js`) — 로그인 필요 |
-| `GET /admin/visits?days=` | 같음 | `stats.site_visit` | 사이트 접속 현황 — 오늘 · 기간 열람과 하루 방문자, 일별 추세, 사이트별, 폰 비율, 로그인 화면 본 수, **누가 들어왔나 · 최근 접속**(`people`·`recent`, 내 IP 는 `mine`)(`VisitsPanel.js`) — 로그인 필요, 둘러보기는 아이디 · IP 가림 |
+| `GET /admin/visits?days=` | 같음 | `stats.site_visit` | 사이트 접속 현황 — 오늘 · 기간 접속과 하루 방문자, 일별 추세, 사이트별(폰 비율 · 로그인 화면 본 수 값도 오지만 화면은 쓰지 않는다), **누가 들어왔나 · 최근 접속**(`people`·`recent`, 내 IP 는 `mine`)(`VisitsPanel.js`) — 로그인 필요, 둘러보기는 아이디 · IP 가림 |
 | `POST /admin/visits` (`{site, path, mobile}`) | 같음 | `stats.site_visit`(**이 서비스의 유일한 쓰기**, INSERT 만 · 아이디 · IP 함께) | 다섯 사이트의 로그인 확인 코드(`public/index.html` · 지도 `js/auth-gate.js`)와 authserver `login.html` — 늘 204, 로그인 화면만 출입증 없이 |
 
 **게이트웨이 접속 확인(`GET /check`, 2026-12-03 신설)**: 게이트웨이가 **라우팅을 타지 않고 직접**
