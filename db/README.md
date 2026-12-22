@@ -7,6 +7,7 @@ sj-lab 서비스들이 쓰는 표를 만드는 스크립트를 모아 둔 곳입
 | `map/` | `map` | `mapservice-rest` — 시설물 아이콘, 내업 기록·사진 |
 | `api/` | `api` | `sj-lab-openapi` — 공개 API 키, 사용량 |
 | `stats/` | `stats` | `sj-lab-admin` — 사이트 접속 기록(2026-12-18) |
+| `admin/` | `admin` | `sj-lab-admin` — 다섯 사이트에 띄우는 공지(2026-12-22) |
 
 ## 실행 주체 — 에이전트가 아니라 사람
 
@@ -32,6 +33,8 @@ psql -h <호스트> -p 5432 -U <계정> -d sjlab -f map/map_facility_office_work
 | `map/map_market.sql` | - | **부동산 지도의 전통시장 레이어만 안 켜짐**(위와 같은 방식). 수집은 `GET /scheduler/apis/market/list`, 포털에서 "전국전통시장표준데이터" **활용신청** 필요 (2026-12-10 추가, **2026-12-14 실행 완료 — 1,382곳 적재**) |
 | `api/openapi_api_key.sql` | - | 키 API만 503, 공개 API 조회는 정상 |
 | `api/openapi_api_usage.sql` | 위 키 표(FK) | 〃 |
+| `api/openapi_account_policy.sql` | - | **OpenAPI 계정 관리만 막힘** — 관리자 페이지 "API 사용량" 의 "관리"(계정 하루 한도 · 호출 정지)가 숨고 `PUT /admin/openapi/policy` 가 503. 공개 API 는 정책이 없는 것으로 보고 그대로 돈다(기본 한도). 표의 주인은 `api.openapi_api_key` 와 따로다(키가 아니라 계정에 둔다). `openapi_svc` 에 SELECT · INSERT · UPDATE · DELETE 를 이 스크립트가 준다. 두 서버가 60초마다 다시 보므로 **재기동 없이** 켜진다 (2026-12-22 추가, **2026-12-22 실행 완료** — 재기동 없이 `policy_ready:true` 확인) |
+| `admin/admin_site_notice.sql` | - | **공지만 막힘** — 관리자 페이지 "공지" 탭이 "표 없음" 안내만 보이고 쓰기는 503, 다섯 사이트의 공지 띠는 뜨지 않는다(빈 목록). 다른 기능은 영향 없음. `admin` 스키마를 만들고 `openapi_svc` 에 스키마 사용 · SELECT · INSERT · UPDATE · 시퀀스 권한을 준다(DELETE 는 주지 않는다 — 공지는 내리기만 한다). 60초마다 다시 보므로 **재기동 없이** 켜진다 (2026-12-22 추가, **2026-12-22 실행 완료** — 재기동 없이 공지 목록 `ready:true` 확인) |
 | `stats/stats_site_visit.sql` | - | **접속 기록만 쌓이지 않음** — 다섯 사이트와 로그인 화면이 보내는 기록을 관리자 서버가 조용히 버리고, 관리자 페이지 "접속 현황" 탭과 종합 카드가 "기록 표 없음" 으로 보인다. 다른 기능은 영향 없음. `openapi_svc` 에 INSERT · SELECT 와 시퀀스 권한도 이 스크립트가 준다. 60초마다 다시 보므로 실행하면 **재기동 없이** 켜진다 (2026-12-18 추가, **실행 완료** — 같은 날 기록이 쌓이는 것 확인) |
 | `stats/stats_site_visit_identity.sql` | 위 `stats_site_visit.sql` | **누가 들어왔는지만 안 보임** — 아이디 · IP 칸이 없어 예전처럼 익명 값만 쌓이고, 관리자 페이지 "접속 현황" 의 "누가 들어왔나" · "최근 접속" 표가 숨는다. 새 권한은 없다(지우기는 화면에 없고, 필요하면 담당자가 SQL 로 지운다 — 예시는 스크립트 맨 아래). 60초마다 다시 보므로 **재기동 없이** 켜진다 (2026-12-18 추가, **미실행**) |
 | `estate/estate_apt.sql` | - | **아파트 매매·전월세 수집이 실패**하고 부동산 화면이 빈 상태. 다른 기능은 영향 없음 |

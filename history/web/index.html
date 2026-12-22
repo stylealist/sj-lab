@@ -149,6 +149,32 @@
 
     <div class="card">
       <div class="ver-head">
+        <span class="tag">v4.169</span>
+        <span class="ver-title">공지 띠 자리 수정 (화면 아래쪽 → 헤더 아래 · 지도 위쪽)<span class="ver-note">공지 띠 위로</span></span>
+        <span class="date">2026-12-23</span>
+      </div>
+      <ul>
+        <li>공지 띠를 화면 아래쪽에서 헤더 바로 아래로 옮기고 글자와 폭을 키웠습니다. 지도 화면에서는 옆 패널과 지도 버튼을 피해 지도 위쪽 가운데에 뜹니다.</li>
+      </ul>
+      <p class="files"><b>다섯 사이트</b> 로그인 확인 코드(public/index.html · js/auth-gate.js) · <b>sj-lab-admin-web</b> NoticesPanel.js · <b>sj-lab</b> docs/system-architecture.md · history/history_v4.169.md(새 파일)</p>
+      <p><a href="../history_v4.169.md">history_v4.169.md 원문 보기</a></p>
+    </div>
+
+    <div class="card">
+      <div class="ver-head">
+        <span class="tag">v4.167</span>
+        <span class="ver-title">다섯 사이트 공지 띠 추가 · OpenAPI 계정 한도 · 정지 추가<span class="ver-note">공지 · 키 관리</span></span>
+        <span class="date">2026-12-22</span>
+      </div>
+      <ul>
+        <li>관리자 페이지에서 올린 공지가 다섯 사이트 화면 아래쪽에 뜨게 했습니다. API 사용량에서는 계정마다 하루 한도를 바꾸거나 호출을 멈출 수 있습니다. 새 표 두 개는 사용자가 만들었습니다.</li>
+      </ul>
+      <p class="files"><b>sj-lab-admin</b> NoticeService.java · KeyPolicyService.java · ManageStore.java · <b>sj-lab-openapi</b> ApiKeyService.java · <b>sj-lab-admin-web</b> NoticesPanel.js · OpenApiPanel.js · <b>다섯 사이트</b> 로그인 확인 코드 · <b>sj-lab</b> db/admin/admin_site_notice.sql · db/api/openapi_account_policy.sql(새 파일)</p>
+      <p><a href="../history_v4.167.md">history_v4.167.md 원문 보기</a></p>
+    </div>
+
+    <div class="card">
+      <div class="ver-head">
         <span class="tag">v4.166</span>
         <span class="ver-title">빌라 · 다가구 실거래 조회 · 지도 통합 탭 · 전용 핀 연동<span class="ver-note">빌라·단독 통합</span></span>
         <span class="date">2026-12-22</span>
