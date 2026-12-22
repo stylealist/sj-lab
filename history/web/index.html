@@ -149,6 +149,49 @@
 
     <div class="card">
       <div class="ver-head">
+        <span class="tag">v4.161</span>
+        <span class="ver-title">연립·다세대 · 단독·다가구 실거래 수집 · 백필 추가<span class="ver-note">1,377만 건</span></span>
+        <span class="date">2026-12-22</span>
+      </div>
+      <ul>
+        <li>연립·다세대(빌라) · 단독·다가구 매매·전월세 4종 테이블 DDL과 스케줄러 정기 수집 · 백필 API를 추가했습니다.</li>
+        <li>시군구·인덱스 키 정렬, 1,200건 배치, <code>synchronous_commit = off</code>, 면적 이상치 방어로 적재 속도와 안정성을 개선했습니다.</li>
+        <li>전국 2006-01 ~ 2026-12(전월세 2011-01 ~) 총 13,774,828건을 누락 월 0개로 적재 완료했습니다.</li>
+      </ul>
+      <p class="files"><b>sj-lab-scheduler</b> RhTradesInfoDto.java(새 파일) · RhRentsInfoDto.java(새 파일) · ShTradesInfoDto.java(새 파일) · ShRentsInfoDto.java(새 파일) · ApisDataMapper.java · ApisDataApi.xml · ApisDataService.java · ApisDataServiceImpl.java · ApisDataSchedulerController.java · SchedulerRestApplication.java · <b>sj-lab</b> db/estate/estate_rh.sql(새 파일) · db/estate/estate_sh.sql(새 파일) · db/README.md · scripts/estate-villa-backfill.ps1(새 파일) · history/history_v4.161.md(새 파일)</p>
+      <p><a href="../history_v4.161.md">history_v4.161.md 원문 보기</a></p>
+    </div>
+
+    <div class="card">
+      <div class="ver-head">
+        <span class="tag">v4.160</span>
+        <span class="ver-title">관리자 페이지 화면 개편 (왼쪽 메뉴 · 대시보드)<span class="ver-note">관리자 화면</span></span>
+        <span class="date">2026-12-22</span>
+      </div>
+      <ul>
+        <li>관리자 페이지를 왼쪽 메뉴 형태로 바꾸고 대시보드를 상태 띠, 핵심 숫자 다섯 개, 세부 카드 순서로 다시 짰습니다. 기능과 API 는 그대로입니다.</li>
+      </ul>
+      <p class="files"><b>sj-lab-admin-web</b> AdminShell.js(새 파일) · ui.js(새 파일) · OverviewPanel.js · App.js · theme.js · <b>sj-lab</b> history/history_v4.160.md(새 파일)</p>
+      <p><a href="../history_v4.160.md">history_v4.160.md 원문 보기</a></p>
+    </div>
+
+    <div class="card">
+      <div class="ver-head">
+        <span class="tag">v4.159</span>
+        <span class="ver-title">데이터 관리 탭 추가<span class="ver-note">읽기 전용</span></span>
+        <span class="date">2026-12-21</span>
+      </div>
+      <ul>
+        <li>관리자 페이지에 수집 표 18개의 줄을 찾아보는 데이터 관리 탭을 추가했습니다.</li>
+        <li>한 쪽에 50줄씩 읽고, 단지 이름 검색과 좌표 없는 단지 보기를 넣었습니다.</li>
+        <li>둘러보기 계정에서는 단지 이름과 주소가 (가림)으로 나옵니다.</li>
+      </ul>
+      <p class="files"><b>sj-lab-admin</b> DataBrowseCatalog.java(새 파일) · DataBrowseService.java(새 파일) · AdminController.java · TourMasker.java · <b>sj-lab-admin-web</b> DataPanel.js(새 파일) · src/api.js · src/App.js · <b>sj-lab</b> db/estate/estate_complex_search_trgm.sql(새 파일) · history/history_v4.159.md(새 파일)</p>
+      <p><a href="../history_v4.159.md">history_v4.159.md 원문 보기</a></p>
+    </div>
+
+    <div class="card">
+      <div class="ver-head">
         <span class="tag">v4.158</span>
         <span class="ver-title">오피스텔 실거래 조회 · 지도 연동 · 전용 핀 아이콘 추가<span class="ver-note">오피스텔 연동</span></span>
         <span class="date">2026-12-18</span>
