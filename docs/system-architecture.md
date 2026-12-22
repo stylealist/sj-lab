@@ -138,13 +138,13 @@
 | `POST /estate/member/route/transit` (`{from:{lon,lat}, to:{lon,lat}}`) | 같음 | 없음 — **카카오 대중교통 중계(전국)**, 안 되면 공공데이터포털 서울 환승경로(수도권). 10분 메모리 보관 | 길찾기의 대중교통 경로 · 요금 · 지도 위 버스 · 지하철 선(`transitRoute.js`·`DirectionsCard.js`·`EstateMap.js`). 키 없음 · 결과 없음 · 한도는 200 + `ok:false`, `provider` 가 어느 쪽 답인지 알린다 |
 | `GET /admin/status` | `AdminController`(sj-lab-admin) | 없음(`select 1` DB 확인) | 관리자 서버 가동·DB 준비·관리자 판정 기준(`admin_source`)(비인증, Verify 용) |
 | `GET /admin/me` | 같음 | authserver `/auth/me` 의 `qfc_org_admin` | 로그인 계정 및 관리자 권한 여부(`is_admin`, `view_mode`=`admin`/`tour`, `admin_source`)(`App.js`, 관리자가 아니면 둘러보기 모드) |
-| `GET /admin/overview?refresh=` | 같음 | Eureka + `member`·`api`·`estate`·`map`·`qfield` | 종합 대시보드 KPI 4종(`OverviewPanel.js`) — 로그인 필요, 관리자가 아니면 `masked:true` |
+| `GET /admin/overview?refresh=` | 같음 | Eureka + `member`·`api`·`estate`·`map`·`qfield` | 종합 대시보드 KPI(`OverviewPanel.js`) — 다섯 묶음을 함께 읽고(2026-12-22, 1.4초 → 0.25초) 서비스 상태 말고는 서버가 2분마다 뒤에서 미리 채워 둠(한동안 안 본 뒤 첫 화면도 0.1초 안팎). 로그인 필요, 관리자가 아니면 `masked:true` |
 | `GET /admin/services?refresh=` | 같음 | Eureka `DiscoveryClient` + 경량 HTTP 응답 측정(15초 캐시) | 서비스 상태판(`ServicesPanel.js`) — 로그인 필요, 둘러보기는 내부 주소 가림 |
 | `GET /admin/members` | 같음 | `member.estate_*`(토큰 컬럼 미조회) | 회원 활동 요약 · 회원별 집계 · 최근 활동 20건(`MembersPanel.js`) — 로그인 필요, 둘러보기는 아이디 · 단지 가림 |
 | `GET /admin/openapi?days=` | 같음 | `api.openapi_api_key`·`api.openapi_api_usage`(`key_hash` 미조회) | OpenAPI 키 요약 · 일별 호출량 · API별 통계 · 키 목록(`OpenApiPanel.js`) — 로그인 필요, 둘러보기는 키 주인 · 앞자리 · 이름 가림 |
-| `GET /admin/batches?refresh=` | 같음 | `estate.*`·`map.*`·`qfield.facility_total_view`(60초 캐시) | 수집 표별 건수(대용량은 `reltuples` 추정) · 최근 적재 시각(`BatchesPanel.js`) — 로그인 필요 |
+| `GET /admin/batches?refresh=` | 같음 | `estate.*`·`map.*`·`qfield.facility_total_view`(60초 캐시, 2분마다 뒤에서 다시 셈) | 수집 표별 건수(대용량은 `reltuples` 추정) · 최근 적재 시각(`BatchesPanel.js`) — 로그인 필요 |
 | `GET /admin/data/tables` | 같음 | `estate` · `map` · `qfield` 중 허용 목록 | 데이터 관리 표 목록(`DataPanel.js`) — 로그인 필요. 회원 표 · API 키 표는 없음 |
-| `GET /admin/data/rows?table=&page=&q=&year=&month=&sgg_cd=&missing_coord=` | 같음 | 허용 목록의 표 | 고른 표의 줄, 한 쪽 50줄. 실거래는 연도 · 월 · 시군구 코드가 있어야 읽음. 단지 표는 좌표 없는 줄만 볼 수 있음. 단지 주소 검색은 `db/estate/estate_complex_search_trgm.sql` 실행 후 — 로그인 필요, 둘러보기는 이름 · 주소 · 좌표 · 전화 가림 |
+| `GET /admin/data/rows?table=&page=&q=&year=&month=&sgg_cd=&missing_coord=` | 같음 | 허용 목록의 표 | 고른 표의 줄, 한 쪽 50줄 + 쪽 번호용 `total_count` · `total_more` · `last_page`(1만 줄까지 셈). 실거래는 연도 · 월을 비우면 가장 최근 거래월, 시군구를 비우면 전국이고 최근 거래부터 줌(2026-12-22). 단지 표는 좌표 없는 줄만 볼 수 있음. 단지 주소 검색은 `db/estate/estate_complex_search_trgm.sql` 실행 후 — 로그인 필요, 둘러보기는 이름 · 주소 · 좌표 · 전화 가림 |
 | `GET /admin/visits?days=` | 같음 | `stats.site_visit` | 사이트 접속 현황 — 오늘 · 기간 접속과 하루 방문자, 일별 추세, 사이트별(폰 비율 · 로그인 화면 본 수 값도 오지만 화면은 쓰지 않는다), **누가 들어왔나 · 최근 접속**(`people`·`recent`, 내 IP 는 `mine`)(`VisitsPanel.js`) — 로그인 필요, 둘러보기는 아이디 · IP 가림 |
 | `POST /admin/visits` (`{site, path, mobile}`) | 같음 | `stats.site_visit`(**이 서비스의 유일한 쓰기**, INSERT 만 · 아이디 · IP 함께) | 다섯 사이트의 로그인 확인 코드(`public/index.html` · 지도 `js/auth-gate.js`)와 authserver `login.html` — 늘 204, 로그인 화면만 출입증 없이 |
 
