@@ -149,6 +149,20 @@
 
     <div class="card">
       <div class="ver-head">
+        <span class="tag">v4.165</span>
+        <span class="ver-title">연립·다세대 단지 좌표 · 필지 경계 수집 추가<span class="ver-note">25.6만 필지</span></span>
+        <span class="date">2026-12-22</span>
+      </div>
+      <ul>
+        <li>연립·다세대 단지 마스터(<code>estate.rh_complex</code>) DDL과 동기화 · Kakao PNU 조립 · 법정동 대량 바운더리 수집기를 추가했습니다.</li>
+        <li>전국 266,852개 단지 중 좌표 256,628건(96.17%), 19자리 PNU 256,624건, 연속지적도 필지 경계 256,259건(96.03%, 유효율 100%)을 적재했습니다.</li>
+      </ul>
+      <p class="files"><b>sj-lab-scheduler</b> ApisDataMapper.java · ApisDataApi.xml · EstateGeocodeService.java · EstateGeocodeController.java · <b>sj-lab</b> db/estate/estate_rh_complex.sql(새 파일) · db/README.md · scripts/estate-rh-geocode.ps1(새 파일) · history/history_v4.165.md(새 파일)</p>
+      <p><a href="../history_v4.165.md">history_v4.165.md 원문 보기</a></p>
+    </div>
+
+    <div class="card">
+      <div class="ver-head">
         <span class="tag">v4.164</span>
         <span class="ver-title">관리자 페이지 허브 · 소개 · 문의 위치 변경 · 왼쪽 메뉴 화살표 접기 추가 · 쪽 번호 가운데 정렬<span class="ver-note">관리자 화면 틀</span></span>
         <span class="date">2026-12-22</span>
