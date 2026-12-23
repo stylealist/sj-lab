@@ -30,6 +30,7 @@ param(
 $ErrorActionPreference = "Stop"
 
 # 각 사이트를 가려내는 표식 (index.html 에 반드시 들어 있는 문자열)
+# 관리자 페이지 "사이트 점검" 탭(sj-lab-admin SiteCheckService, 2026-12-23)이 같은 표식을 쓴다 — 바꾸면 함께 고칠 것.
 $hubMarkers = @("bundle")                                  # webpack 번들 스크립트(허브 자체 확인용)
 # 하위 사이트 경로에서 "허브가 나왔는지" 가릴 때 쓰는 표식.
 # "bundle" 은 활용 페이지·부동산도 webpack 이라 겹치므로 제목으로 가린다.
