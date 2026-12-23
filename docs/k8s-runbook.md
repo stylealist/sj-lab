@@ -540,6 +540,74 @@ curl.exe https://api.sj-lab.co.kr/auth/signup/status
 
 카카오 확인 없이 가입을 받게 되돌리려면(권하지 않음) 차트 env 에 `AUTH_SIGNUP_REQUIRE_KAKAO=false` 를 넣습니다.
 
+## 5-6. 운영 전체가 느리거나 멈출 때 원인 보기 (2026-12-23)
+
+2026-12-23 낮에 게이트웨이 확인(`/check`, DB 를 안 쓴다)이 3초, 부동산 상태가 37초, 지도 확인이 503 으로
+운영 전체가 느렸고, 로컬 관리자 서버 기록에는 12:57 부터 DB 포트(30017)가 **접속 거부**(`Connection refused`)였다.
+DB 가 다시 시작됐는지, 노드 메모리 · 디스크가 모자랐는지를 아래 순서로 본다. 모두 **보기만** 하는 명령이다.
+
+```powershell
+# 1) 노드 · 파드 사용량 (metrics-server 가 있어야 나온다)
+kubectl top nodes
+kubectl top pods -A --sort-by=memory | Select-Object -First 15
+
+# 2) 다시 시작한 파드 — RESTARTS 가 0 이 아닌 것과 마지막으로 죽은 까닭(OOMKilled 이면 메모리 한도)
+kubectl get pods -A -o custom-columns="NS:.metadata.namespace,POD:.metadata.name,RESTARTS:.status.containerStatuses[*].restartCount,LAST:.status.containerStatuses[*].lastState.terminated.reason,AT:.status.containerStatuses[*].lastState.terminated.finishedAt"
+
+# 3) DB 파드만 자세히 — Last State / Reason / Limits / Events 를 본다
+kubectl get pods -A | findstr /i postgres
+kubectl describe pod -n <네임스페이스> <DB 파드이름>
+kubectl logs -n <네임스페이스> <DB 파드이름> --previous --tail=80   # 죽기 직전 기록(다시 시작했을 때만)
+
+# 4) 노드가 메모리 · 디스크 압박을 받았는지 (Conditions 의 MemoryPressure · DiskPressure, Allocated resources)
+kubectl describe nodes | Select-String -Pattern "Name:|MemoryPressure|DiskPressure|PIDPressure|Allocated|cpu |memory "
+
+# 5) 최근 경고 이벤트 (OOM · 쫓겨남 Evicted · 확인 실패 Unhealthy)
+kubectl get events -A --sort-by=.lastTimestamp | Select-String -Pattern "Warning" | Select-Object -Last 30
+```
+
+```bash
+# 6) (노드에 ssh 로 들어갔을 때) 커널이 메모리가 모자라 프로세스를 죽였는지 · 디스크가 바빴는지
+dmesg -T | grep -i -E "out of memory|oom-kill|killed process" | tail -20
+iostat -x 2 5          # %util 이 100 가까우면 디스크가 꽉 찬 것(sysstat 패키지)
+free -h; df -h
+```
+
+```sql
+-- 7) DB 안에서 — 언제 다시 시작했는지 · 지금 무엇이 도는지 (에이전트도 조회 계정으로 볼 수 있다)
+select pg_postmaster_start_time();
+select pid, usename, application_name, state, now() - query_start as running, left(query, 100)
+  from pg_stat_activity where state <> 'idle' order by query_start;
+```
+
+- **Jenkins 빌드가 같은 노드에서 돌면** 메이븐 빌드가 메모리를 크게 쓴다. 여러 저장소를 한꺼번에 올리면
+  빌드가 동시에 돈다(같은 날 sj-lab-admin 잡이 10:34 · 13:05 두 번 태그까지 가지 못했다).
+- 표 활동 숫자(`pg_stat_all_tables`)가 모두 0 이면 DB 가 **비정상 종료 뒤 복구**하며 숫자를 버린 것이다
+  (정상 종료면 남는다). 그 상태에서는 autovacuum 도 할 일이 없다고 여긴다 — `sj-lab/db/estate/estate_vacuum_trade.sql`.
+
+### 자바 서비스 메모리 상한을 올린 뒤 확인 (2026-12-23)
+
+2026-12-23 마스터 노드 메모리가 7.8Gi 중 140Mi 만 남고 스왑이 0 이었다. 자바 서비스 8개 차트에 최대 힙(`-Xmx`)과
+메모리 요청 · 한도를 넣었다(`sj-lab-k8s-manifests` 의 각 `values.yaml` `jvm` · `resources`). ArgoCD 가 동기화하면
+서비스들이 차례로 다시 뜬다(게이트웨이가 잠시 503).
+
+```bash
+# 1) 모두 다시 떴는지 — Pending 이면 노드에 요청만큼 자리가 없는 것, OOMKilled 면 그 서비스 한도가 작은 것
+kubectl get pods -n sj-lab -o wide
+kubectl get pods -n sj-lab -o custom-columns="POD:.metadata.name,STATUS:.status.phase,RESTARTS:.status.containerStatuses[*].restartCount,LAST:.status.containerStatuses[*].lastState.terminated.reason"
+
+# 2) 옵션이 들어갔는지 (값에 -Xmx 가 보이면 된다)
+kubectl exec -n sj-lab deploy/sj-lab-estate -- sh -c 'echo $JAVA_TOOL_OPTIONS'
+
+# 3) 실제 사용량 — 한도에 바짝 붙은 서비스가 있으면 그 차트의 jvm.maxHeap 과 limits 를 함께 올린다
+kubectl top pods -n sj-lab --sort-by=memory
+free -h
+```
+
+- `Pending` 이 나오면 `kubectl describe pod -n sj-lab <파드>` 의 Events 에 `Insufficient memory` 가 있는지 본다.
+  요청(`requests.memory`) 합계는 약 3.4Gi 다.
+- 서비스 하나가 `OOMKilled` 를 되풀이하면 그 차트의 `jvm.maxHeap` 과 `resources.limits.memory` 를 **함께** 올린다.
+
 ## 6. 참고 — 누가 무엇을 하는가
 
 | 작업 | 누가 |
