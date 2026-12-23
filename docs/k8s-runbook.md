@@ -608,6 +608,31 @@ free -h
   요청(`requests.memory`) 합계는 약 3.4Gi 다.
 - 서비스 하나가 `OOMKilled` 를 되풀이하면 그 차트의 `jvm.maxHeap` 과 `resources.limits.memory` 를 **함께** 올린다.
 
+## 5-7. 관리자 페이지 "배포 · 가동" 탭 권한 확인 (2026-12-23)
+
+`sj-lab-admin` 차트가 서비스 계정 `sj-lab-admin` 과 읽기 전용 Role `sj-lab-admin-read-workloads` 를 만든다.
+ArgoCD 가 동기화하면 관리자 서버가 그 계정으로 다시 뜬다. 탭 맨 위에 "Eureka 만" 이 보이면 아래를 본다.
+
+```bash
+# 1) 계정 · Role · 연결이 생겼는지
+kubectl get serviceaccount,role,rolebinding -n sj-lab | grep sj-lab-admin
+
+# 2) 그 계정으로 읽을 수 있는지 — 모두 yes 여야 한다(secrets 는 no 가 맞다)
+kubectl auth can-i list pods -n sj-lab --as=system:serviceaccount:sj-lab:sj-lab-admin
+kubectl auth can-i list deployments.apps -n sj-lab --as=system:serviceaccount:sj-lab:sj-lab-admin
+kubectl auth can-i list pods.metrics.k8s.io -n sj-lab --as=system:serviceaccount:sj-lab:sj-lab-admin
+kubectl auth can-i list secrets -n sj-lab --as=system:serviceaccount:sj-lab:sj-lab-admin
+
+# 3) 관리자 서버가 새 계정으로 떴는지 (sj-lab-admin 이 나와야 한다. default 면 옛 파드)
+kubectl get pod -n sj-lab -l app=sj-lab-admin -o jsonpath='{.items[*].spec.serviceAccountName}{"\n"}'
+
+# 4) 메모리 사용량 칸이 비면 metrics-server 가 있는지
+kubectl get apiservice v1beta1.metrics.k8s.io
+```
+
+- 화면 맨 위 문구로 이유를 가른다: "권한이 없습니다" 는 2) 가 no, "API 에 묻지 못했습니다" 는 API 서버 연결 문제다.
+- 메모리 사용량만 "사용량 모름" 이면 4) 가 없거나 `False` 다. 판 · 재시작 · 한도는 그래도 보인다.
+
 ## 6. 참고 — 누가 무엇을 하는가
 
 | 작업 | 누가 |
