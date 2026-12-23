@@ -64,6 +64,7 @@ psql -h <호스트> -p 5432 -U <계정> -d sjlab -f map/map_facility_office_work
 | `estate/estate_member_review_listing.sql` | 위 `estate_member_review_asking.sql` | **매물이 한 개로 묶일 뿐** — 표 `member.estate_review_listing` 과 기록 표의 `listing_count` 가 없어 `review_listing_ready:false` 이고 임장 기록 창이 호가를 예전처럼 한 건만 받음. **점수·사진·비교·보고서는 영향 없음.** 예전 호가 칸 값을 매물 한 개로 옮겨 적고(두 번 실행해도 한 벌), 빈 행 금지 CHECK 에 `listing_count > 0` 을 더한다. **시퀀스 권한(`GRANT USAGE, SELECT ON SEQUENCE ...listing_id_seq`)이 빠지면 조회는 되는데 저장이 거부된다** (2026-12-17 추가, **2026-12-17 실행 확인** — 표·옮겨 적기·CHECK 는 됐고 시퀀스 권한만 빠져 있었음) |
 | `estate/estate_apt_complex_index.sql` | 위 `estate_apt.sql` | **2026-11-17 실행 완료** — 새 지역에서 단지를 처음 누를 때 약 2초였던 것이 **160~190ms**(DB 쿼리 1,870ms → 33ms, 두 번째 0.4ms). 인덱스 2개 **377MB** 추가. 실행은 `CONCURRENTLY` 없이 DB 툴에서 했다(툴이 트랜잭션으로 감싸 25001 오류가 나기 때문 — 스크립트 6절) |
 | `estate/estate_complex_search_trgm.sql` | `estate.apt_complex` · `estate.offi_complex`, `pg_trgm` | **관리자 데이터 관리에서 단지 주소 검색만 막힘** — 인덱스가 없으면 이름 · 단지 키로만 찾고 화면에 안내가 뜬다. 이름 검색 · 좌표 없는 단지 보기 · 부동산 지도는 영향 없음 (2026-12-21 추가, **미실행**) |
+| `estate/estate_vacuum_trade.sql` | 실거래 표 여덟 개 | **표 생성이 아니라 정리(VACUUM)** — 데이터는 바뀌지 않는다. 안 돌리면 **관리자 "수집 달력" 의 전 기간 세기가 40분** 걸린다(인덱스만 읽어도 "모두 보임" 표시가 빠진 페이지는 표 본문을 다시 읽는다, 오피스텔 매매 표시 10%). 읽기 · 쓰기를 막지 않지만 약 7.6GB 를 읽으니 새벽이 좋다. **트랜잭션으로 감싸면 오류**(psql `-f` 또는 한 줄씩). 4절은 넣기만 하는 표가 저절로 정리되는 기준을 20% → 1% 로 낮추는 선택 항목 (2026-12-23 추가, **미실행**) |
 
 - **스키마를 바꾸지 말 것**: `qfield` 스키마는 `sj-qfieldsync` 워커가 관리하며, 프로젝트 이름 패턴이 아닌
   표를 "삭제된 프로젝트 표"로 보고 지웁니다(2026-09-16·09-18 실제로 두 번 삭제됨). 앱이 쓰는 표는 `map`,
