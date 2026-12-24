@@ -7,6 +7,8 @@
 관련 문서: 전체 구조·API 계약 표는 `docs/system-architecture.md`, 공개 API 코드 규칙은
 `sj-lab-openapi/CLAUDE.md`, 새 `map.*` 레이어 추가 시 공개 API·관리자 페이지 동시 반영 체크리스트는
 `docs/layer-add-checklist.md`(자동 검증: `python scripts/check-layer-sync.py`).
+임장 노트 · 시설물관리에 생긴 기능 전체를 공개 API · 관리자 페이지와 맞추는 규칙과 "열지 않기로 한 것" 목록은
+`docs/feature-sync-checklist.md`(자동 검증: `python scripts/check-feature-sync.py`, 2026-12-24).
 
 ## 1. 먼저 판단: 이 기능은 열어도 되는가
 
@@ -23,6 +25,7 @@
 **열지 않는 것** (확정된 제외 목록)
 - 쓰기·수정·삭제 전부 — 내업 기록 등록/수정/삭제, 사진 업로드/삭제
 - 첨부 파일 중계(`/map/qfield/.../media`) — QFieldCloud 계정이 필요하다
+- 내업 기록 조회 · 시설물 보고서 PDF — 담당자 이름 · 전화가 들어 있다(2026-12-24 확인)
 - 키 관리(`/open-api/keys/**`) — 공개 API가 아니라 본인 전용 관리 API다
 
 **겹치는 것의 보기**(2026-12-08 실제로 내린 것): 부동산의 시군구·읍면동 목록은 행정구역 묶음과
@@ -40,8 +43,8 @@
 `sj-lab-openapi/src/main/resources/catalog/api-catalog.json` **한 파일만** 고친다.
 컨트롤러·서비스를 새로 만들지 않는다 — 이 파일이 공개 범위이고, 활용 페이지 화면도 이 파일로 그려진다.
 
-**원천은 둘이다**(2026-12-08). 지도·시설물은 `mapservice-rest`, 부동산 실거래는 `sj-lab-estate` 다.
-항목의 `upstreamService` 가 어느 쪽인지 정하고 **적지 않으면 `map`** 이다. 새 원천을 더할 때는
+**원천은 셋이다**(2026-12-08 둘, 2026-12-24 셋). 지도·시설물은 `mapservice-rest`, 부동산 실거래는 `sj-lab-estate`,
+비슷한 단지(AI)는 `fast-api-ai` 다. 항목의 `upstreamService` 가 어느 쪽인지 정하고 **적지 않으면 `map`** 이다. 새 원천을 더할 때는
 `sj-lab-openapi` 의 `application.yml` 에 `openapi.upstream.services.<이름>` 도 함께 넣는다.
 
 ```json
@@ -70,7 +73,7 @@
 | `id` | 중복 불가. 영문 소문자·하이픈 |
 | `path` | **반드시 `/v1/` 로 시작**. 경로 변수는 `{totalId}` 형태 |
 | `upstream` | **원천 이름과 같은 접두어로 시작**(`map` → `/map/`, `estate` → `/estate/`). 그 서비스의 컨트롤러 매핑을 **그대로** 적는다(표기가 제각각이다: `/map/busStop-info`, `/map/governmentOffice-info`) |
-| `upstreamService` | 어느 원천이 가진 기능인지 — `map`(지도·시설물, 기본값이라 생략 가능) / `estate`(부동산 실거래) |
+| `upstreamService` | 어느 원천이 가진 기능인지 — `map`(지도·시설물, 기본값이라 생략 가능) / `estate`(부동산 실거래) / `fast-api-ai`(AI) |
 | `method` | `GET` 만 |
 | `summary` | 한 문장. 활용 페이지에 그대로 보인다 |
 | `params[].in` | 경로 변수면 `"path"`, 쿼리면 생략 |
@@ -82,18 +85,21 @@
 
 ### 2-2. 큰 응답이면 범위 파라미터를 필수로
 
-전국 단위 데이터는 `bbox` 같은 범위 파라미터를 `required: true` 로 둔다(공공데이터 6종이 그렇다).
+전국 단위 데이터는 `bbox` 같은 범위 파라미터를 `required: true` 로 둔다(공공데이터 11종이 그렇다).
 외부에 열린 API라 호출자 한 명이 서비스를 흔들 수 있다. 검증은 `ApiProxyService` 가 하고
 없으면 `400 MISSING_PARAMETER` 다.
 
 ### 2-3. 같은 작업에서 함께 고칠 것
 
 1. **카탈로그 버전** — `version` 을 올리고 `updatedAt` 을 그날 날짜로
-2. **`docs/system-architecture.md` API 계약 표** — `GET /open-api/v1/...` 줄 추가, 개수(현재 "12개") 갱신
+2. **`docs/system-architecture.md` API 계약 표** — `GET /open-api/v1/...` 줄 추가, 개수(2026-12-24 "31개") 갱신
 3. **`sj-lab-openapi/CLAUDE.md`** — 새 제약(필수 파라미터 등)이 생겼으면 그 이유까지
 4. **history 문서** — 무엇이 늘었는지, 외부에서 어떻게 부르는지
 
 **활용 페이지(`sj-lab-openapi-web`)는 고치지 않는다.** 카탈로그를 읽어 화면을 그리므로 항목이 자동으로 늘어난다.
+소개 화면의 숫자(열어 둔 API 개수 · 묶음 · 공공데이터 종류)도 2026-12-24 부터 카탈로그로 센다. 그 전에는 "12개 · 공공데이터 6종" 을
+손으로 적어 두어 API 가 31개로 늘어도 소개 화면만 그대로였다(사용자 지적: "api에 공원, 대형마트등등 추가되지않았어").
+`scripts/check-feature-sync.py` 가 화면 코드에 손으로 적은 개수가 있으면 실패로 잡는다.
 
 ### 2-4. 확인
 
@@ -136,3 +142,4 @@ curl -G "http://localhost:8100/open-api/v1/<새 경로>" \
 
 > 백엔드에 조회 API를 추가했는가? → 열 수 있는 기능인지 4가지로 판단 → 맞으면
 > `api-catalog.json` 에 항목 1개 추가 + 버전·계약 표·history 갱신 → `mvnw test` 와 실제 호출로 확인.
+> 열지 않기로 했으면 `scripts/check-feature-sync.py` 의 제외 목록에 까닭을 적는다.

@@ -53,6 +53,8 @@
    python C:\developer\workspace\sj-lab\scripts\check-layer-sync.py
    ```
    모든 저장소에서 `OK`가 나와야 작업 완료로 본다.
+   이어서 `python C:\developer\workspace\sj-lab\scripts\check-feature-sync.py` 도 통과해야 한다
+   (원천 GET 주소 · 표 생성 스크립트의 표가 공개 API · 관리자에 들어갔거나 제외 까닭이 있는지, `docs/feature-sync-checklist.md`).
 2. 각 서비스 테스트 실행:
    - `mapservice-rest`: `mvnw.cmd test`
    - `sj-lab-openapi`: `mvnw.cmd test`
