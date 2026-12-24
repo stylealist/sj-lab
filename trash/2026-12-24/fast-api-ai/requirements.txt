@@ -1,0 +1,45 @@
+# --- Web Framework ---
+fastapi>=0.109.0
+uvicorn[standard]>=0.27.0
+pydantic>=2.5.0
+python-multipart  # 파일 업로드를 위해 필요
+requests          # 외부 API 호출용 (RAG 구현 시 필요)
+
+# eureka
+py-eureka-client>=0.13.0
+pydantic-settings
+PyYAML  # ★ 추가
+
+# --- DB ---
+# 부동산 실거래 조회는 2026-10-12 에 sj-lab-estate(Spring Boot)로 옮겼다(조회 API 는 여기 없다).
+# 비슷한 단지 찾기(2026-12-24)가 실거래 · 주변 시설을 읽게 되어 다시 켰다(읽기 전용 연결, db/connection.py).
+psycopg[binary]>=3.1.0
+# psycopg_pool>=3.2.0
+
+# --- AI & Deep Learning (PyTorch) ---
+# 주의: Docker(Linux) 환경에서는 CPU/CUDA 버전을 명시하는 것이 좋습니다.
+# 아래는 일반적인 의존성입니다.
+#torch>=2.1.0
+#torchvision       # CNN 이미지 처리에 필수
+#torchaudio        # 필요 시 사용
+
+# --- sLLM & RAG ---
+#transformers      # Hugging Face 모델 로드용
+#openai            # ChatGPT API 연동용 (RAG)
+#tiktoken          # 토크나이저
+#accelerate        # 대규모 모델 추론 최적화
+
+# --- Data Processing ---
+numpy>=1.26.0      # Python 3.12 호환 버전 — 비슷한 단지 찾기(2026-12-24)
+#pandas>=2.1.0
+scikit-learn>=1.4.0  # 표준화 · k-평균 — 비슷한 단지 찾기(2026-12-24)
+
+# --- 단지 묻기(2026-12-24, 질문을 조건으로 바꾸는 문장 임베딩) ---
+# multilingual-e5-small 8비트 ONNX 를 직접 돌린다(유료 API 없음). torch · transformers 없이 메모리 약 175MB.
+onnxruntime>=1.18.0
+# tokenizer.json(메모리 약 260MB) 대신 sentencepiece 모델(약 40MB)로 같은 토큰 번호를 만든다
+sentencepiece>=0.2.0
+
+# --- Utilities ---
+#python-dotenv     # 환경변수(.env) 관리
+#httpx             # 비동기 HTTP 클라이언트 (FastAPI와 궁합 좋음)

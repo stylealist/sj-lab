@@ -1,0 +1,14 @@
+# 파이썬 캐시 파일 무시
+__pycache__/
+*.py[cod]
+*$py.class
+
+# 가상환경 폴더 무시
+.venv/
+venv/
+env/
+
+# (선택) 환경변수 파일 등 보안 파일도 무시하는 것이 좋습니다
+.env
+# 단지 묻기 문장 임베딩 모델(scripts/fetch_model.py 가 받는다, 약 118MB)
+models/

@@ -149,6 +149,86 @@
 
     <div class="card">
       <div class="ver-head">
+        <span class="tag">v4.203</span>
+        <span class="ver-title">단지 묻기 삭제 (올리기 전)<span class="ver-note">단지 묻기 삭제</span></span>
+        <span class="date">2026-12-24</span>
+      </div>
+      <ul>
+        <li>올리기 전의 AI 단지 묻기를 뺐습니다(코드는 trash 에 보관, AI 서버 메모리 768Mi 로 되돌림).</li>
+      </ul>
+      <p class="files"><b>fast-api-ai</b> · <b>sj-lab-estate-web</b> · <b>sj-lab-admin</b> · <b>sj-lab-admin-web</b> · <b>sj-lab-k8s-manifests</b> 마지막 저장 상태로 되돌림 · <b>sj-lab</b> history/history_v4.203.md(새 파일)</p>
+      <p><a href="../history_v4.203.md">history_v4.203.md 원문 보기</a></p>
+    </div>
+
+    <div class="card">
+      <div class="ver-head">
+        <span class="tag">v4.202</span>
+        <span class="ver-title">단지 묻기 작은 언어 모델 추가 (Qwen3 1.7B · 메모리 3Gi)<span class="ver-note">단지 묻기 언어 모델</span></span>
+        <span class="date">2026-12-24</span>
+      </div>
+      <ul>
+        <li>규칙이 못 읽은 말을 작은 언어 모델이 읽습니다(처음 보는 질문 42 → 44 / 50).</li>
+      </ul>
+      <p class="files"><b>fast-api-ai</b> llm_reader.py(새 파일) · fetch_llm.py(새 파일) · <b>sj-lab-k8s-manifests</b> fast-api-ai/values.yaml · <b>sj-lab</b> history/history_v4.202.md(새 파일)</p>
+      <p><a href="../history_v4.202.md">history_v4.202.md 원문 보기</a></p>
+    </div>
+
+    <div class="card">
+      <div class="ver-head">
+        <span class="tag">v4.201</span>
+        <span class="ver-title">단지 묻기 자연어 표현 확대 (산 · 하천 · 생활 상황 · 모르는 장소)<span class="ver-note">단지 묻기 자연어 확대</span></span>
+        <span class="date">2026-12-24</span>
+      </div>
+      <ul>
+        <li>산 주변 · 반려견 · 회사 근처 같은 다양한 질문을 알아듣습니다(처음 보는 질문 27/40 → 40/40).</li>
+      </ul>
+      <p class="files"><b>fast-api-ai</b> complex_ask.py · scripts/check_complex_ask.py · <b>sj-lab</b> history/history_v4.201.md(새 파일)</p>
+      <p><a href="../history_v4.201.md">history_v4.201.md 원문 보기</a></p>
+    </div>
+
+    <div class="card">
+      <div class="ver-head">
+        <span class="tag">v4.200</span>
+        <span class="ver-title">단지 묻기 공기 좋은 곳 대신 찾기 추가 (공원 거리로)<span class="ver-note">공기 좋은 곳 대신 찾기</span></span>
+        <span class="date">2026-12-24</span>
+      </div>
+      <ul>
+        <li>공기 좋은 곳을 물으면 공원 가까운 곳으로 대신 찾고 그 사실을 적습니다.</li>
+      </ul>
+      <p class="files"><b>fast-api-ai</b> complex_ask.py · <b>sj-lab-estate-web</b> ComplexAsk.js · <b>sj-lab</b> history/history_v4.200.md(새 파일)</p>
+      <p><a href="../history_v4.200.md">history_v4.200.md 원문 보기</a></p>
+    </div>
+
+    <div class="card">
+      <div class="ver-head">
+        <span class="tag">v4.199</span>
+        <span class="ver-title">AI 단지 묻기 인식률 개선 (처음 보는 질문 50% → 100%)<span class="ver-note">단지 묻기 인식률</span></span>
+        <span class="date">2026-12-24</span>
+      </div>
+      <ul>
+        <li>AI 단지 묻기가 흔히 쓰는 말을 낱말 규칙으로 먼저 알아듣습니다(처음 보는 질문 20/40 → 40/40).</li>
+        <li>시험 질문 204개를 검사 스크립트로 남겼습니다.</li>
+      </ul>
+      <p class="files"><b>fast-api-ai</b> complex_ask.py · scripts/check_complex_ask.py(새 파일) · <b>sj-lab</b> docs/system-architecture.md · history/history_v4.199.md(새 파일)</p>
+      <p><a href="../history_v4.199.md">history_v4.199.md 원문 보기</a></p>
+    </div>
+
+    <div class="card">
+      <div class="ver-head">
+        <span class="tag">v4.198</span>
+        <span class="ver-title">지도 AI 단지 묻기 추가 (탭 전체에서 말로 찾기)<span class="ver-note">AI 단지 묻기</span></span>
+        <span class="date">2026-12-24</span>
+      </div>
+      <ul>
+        <li>지도 주변시설 아래에서 말로 물으면 지금 탭의 단지 전체에서 골라 줍니다.</li>
+        <li>질문을 읽는 문장 임베딩 모델은 우리 서버에서 직접 돌립니다.</li>
+      </ul>
+      <p class="files"><b>fast-api-ai</b> complex_ask.py · text_embedder.py · routes/ask(새 파일) · <b>sj-lab-estate-web</b> ComplexAsk.js(새 파일) · App.js · <b>sj-lab-admin</b> AiIndexStatusService.java · <b>sj-lab</b> history/history_v4.198.md(새 파일)</p>
+      <p><a href="../history_v4.198.md">history_v4.198.md 원문 보기</a></p>
+    </div>
+
+    <div class="card">
+      <div class="ver-head">
         <span class="tag">v4.197</span>
         <span class="ver-title">API 센터 소개 화면 개수 수정 (공공데이터 6종 → 11종 · API 12개 → 31개)<span class="ver-note">API 센터 소개 개수</span></span>
         <span class="date">2026-12-24</span>

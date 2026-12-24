@@ -1,0 +1,4 @@
+# 로컬에서 받은 모델은 이미지에 넣지 않는다 — Dockerfile 이 판 · 해시를 고정해 따로 받는다
+models/
+.git/
+__pycache__/
