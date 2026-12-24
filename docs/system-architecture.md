@@ -115,6 +115,8 @@
 | `GET /estate/{propertyType}/map/regions?level=sido\|sgg\|emd&sidoCd=&sggCd=&fromYm=&toYm=&stats=` | 같음 | `public.g_sido/g_sgg/g_emd` + `estate.apt_trade` | 지도 경계 색칠(`EstateMap.js`) |
 | `GET /estate/{propertyType}/map/complexes?bbox=&fromYm=&toYm=&limit=` | 같음 | `estate.apt_complex` + `estate.apt_trade`, 매매가 없는 단지는 `estate.apt_rent` | 지도 아파트 핀(`EstateMap.js`, `trade_available`) |
 | `GET /estate/{propertyType}/map/facilities?bbox=&kinds=` | 같음 | `map.convenience_store`·`bus_stop_info`·`pharmacy`·`hospital`·`government_office`·`cctv_info`·**`school`**·**`park`**·**`daycare`**·**`library`**·**`market`**(읽기만) | 지도 주변시설 레이어(`FacilityLayers.js`·`EstateMap.js`) — **교통·의료·교육·생활·녹지로 묶여 있다**(11종류) |
+| `GET /fast-api-ai/similar/status` | `routes/similar/similar_complex.py`(fast-api-ai) | 없음(서버 메모리의 색인 상태) | 비슷한 단지 색인 준비 여부 · 단지 수 · 유형 8개(로그인 불필요, 2026-12-24) |
+| `GET /fast-api-ai/similar/apt/{aptSeq}?limit=` | 같음 → `service/similar_complex.py` | 하루 한 번 `estate.apt_complex`·`apt_trade`·`apt_rent` + `map.school`·`park`·`bus_stop_info`·`convenience_store`·`hospital` 을 읽어 만든 메모리 색인(읽기 전용 연결) | 단지 상세 "비슷한 단지"(`SimilarComplexes.js`) — **20km 안 한 목록**(가까울수록 · 같은 구일수록 앞, `scope` 는 같은 날 없앰) · 이유 · 단지 유형. 준비 전이면 200 + `ready:false` |
 | `GET /estate/member/status` | `MemberController`(sj-lab-estate) | 없음(표 유무 확인) | 회원 기능 켤지 판단(`App.js`) — **로그인 불필요** |
 | `GET /estate/member/me` | 같음 | `member.estate_*` | 내 정보(`MyEstate.js`) |
 | `GET /estate/member/favorites` · `/favorites/keys` | 같음 | `member.estate_favorite` + `estate.apt_trade`·`apt_rent`(새 거래 수) | 관심 단지 목록 · 별 모양 판단 |
@@ -800,6 +802,8 @@
 
 **뷰·테이블 컬럼 변경**
 - scheduler의 뷰 정의(`CREATE OR REPLACE VIEW`)나 적재 컬럼을 바꾸면 mapservice-rest 매퍼 XML과 프론트 속성 표시(팝업·스타일)까지 같은 작업에서 확인합니다. 뷰는 다음 배치 실행 때 재생성되므로, 배포 직후 기존 뷰와 코드가 어긋날 수 있습니다.
+
+**비슷한 단지 찾기(`fast-api-ai`, 2026-12-24)**: 임장 노트 단지 상세에서 "닮은 단지" 를 골라 준다. 유료 AI API 없이 우리 데이터로 직접 계산한다(사용자 지정). 기동하면 뒤쪽 스레드가 시군구 220곳을 차례로 읽어(전국을 한 문장으로 모으면 33초 · 시군구별은 0.2 ~ 2초) 단지마다 특징 12개(단지 규모는 세대수가 없어 단지 영역 넓이로 대신)를 만들고, 표준화 · 무게 · 최근접 이웃 · k-평균 유형으로 메모리 색인을 둔다(전국 약 2분, 매일 06:40 다시). 결과는 20km 안에서만 고른 한 목록이고, 특징 거리에 떨어진 거리 · 다른 시군구 · 다른 시도 벌점을 더해 순위를 매긴다(처음 판의 가까운 곳 · 같은 시도 · 전국 탭은 사용자 지적으로 같은 날 합쳤다). DB 접속은 sj-lab-estate 와 같은 Secret `openapi-db-credentials` 이고 연결마다 읽기 전용 트랜잭션을 건다. **가격을 예측하지 않는다.** 공개 API 카탈로그에는 아직 넣지 않았다(사용자 확인 전). 자세한 규칙은 `fast-api-ai/CLAUDE.md`.
 
 **fast-api-ai 라우트 추가**
 - `routes/<도메인>/`에 `APIRouter`를 만들고 `main.py`에서 `include_router()`로 등록해야 노출됩니다(그 저장소 `add-route` 스킬). 게이트웨이 경로는 `/fast-api-ai/...`.
