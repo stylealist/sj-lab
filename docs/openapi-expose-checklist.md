@@ -5,7 +5,8 @@
 어느 것이 공개 범위인지 아무도 모르게 된다.
 
 관련 문서: 전체 구조·API 계약 표는 `docs/system-architecture.md`, 공개 API 코드 규칙은
-`sj-lab-openapi/CLAUDE.md`.
+`sj-lab-openapi/CLAUDE.md`, 새 `map.*` 레이어 추가 시 공개 API·관리자 페이지 동시 반영 체크리스트는
+`docs/layer-add-checklist.md`(자동 검증: `python scripts/check-layer-sync.py`).
 
 ## 1. 먼저 판단: 이 기능은 열어도 되는가
 

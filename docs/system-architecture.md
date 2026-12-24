@@ -76,6 +76,11 @@
 | `GET /map/pharmacy-info?bbox=&limit=` | `WfsController` | `map.pharmacy`(bbox) / `map.v_pharmacy_info_geojson`(전체) | `map-wfs.js` |
 | `GET /map/hospital-info?bbox=&limit=` | `WfsController` | `map.hospital`(bbox) / `map.v_hospital_info_geojson`(전체) | `map-wfs.js` |
 | `GET /map/governmentOffice-info?bbox=&limit=` | `WfsController` | `map.government_office`(bbox) / `map.v_government_office_geojson`(전체) | `map-wfs.js` |
+| `GET /map/school-info?bbox=&limit=` | `WfsController` | `map.school`(bbox · 폐교 제외) | 공개 API `/v1/school` |
+| `GET /map/park-info?bbox=&limit=` | `WfsController` | `map.park`(bbox) | 공개 API `/v1/park` |
+| `GET /map/library-info?bbox=&limit=` | `WfsController` | `map.library`(bbox) | 공개 API `/v1/library` |
+| `GET /map/market-info?bbox=&limit=` | `WfsController` | `map.market`(bbox) | 공개 API `/v1/market` |
+| `GET /map/mart-info?bbox=&limit=` | `WfsController` | `map.mart`(bbox · 영업 중) | 공개 API `/v1/mart` |
 | `GET /map/qfield/facilities?sidoCd=&sggCd=&emdCd=` | `QfieldFacilityController` | `qfield.facility_total_view` + `public.g_emd` | `js/modules/map/map-facility.js` |
 | `GET /map/qfield/facilities/{totalId}` | `QfieldFacilityController` | `qfield.facility_total_view`, `public.g_emd/g_sgg/g_sido` | `map-facility.js` |
 | `GET /map/qfield/facilities/{totalId}/media?path=` | `QfieldFacilityController` → `QfieldMediaService` | `qfield.facility_total_view` + QFieldCloud 원본 파일 | `map-facility.js` (`buildFacilityMediaUrl`) |
@@ -90,9 +95,9 @@
 | `DELETE /map/qfield/office-works/{workId}/photos/{photoId}` | `QfieldOfficeWorkPhotoController` | `map.facility_office_work_photo` (소프트 삭제) | 프론트 내업 화면 |
 | `GET /check` | `GatewayCheckController`(sj-lab-apigateway) | 없음(게이트웨이가 직접 답함) | `sj-lab-hub` 첫 화면 상태 띠 |
 | `GET /open-api/catalog` | `ApiCatalogController`(sj-lab-openapi) | 없음(정적 JSON) | `sj-lab-openapi-web` 전체 화면 |
-| `GET /open-api/v1/...` (24개) | `ApiProxyController`(sj-lab-openapi) | mapservice-rest `/map/**` · sj-lab-estate `/estate/**` 중계 | `sj-lab-openapi-web` 실행해보기 |
+| `GET /open-api/v1/...` (29개) | `ApiProxyController`(sj-lab-openapi) | mapservice-rest `/map/**` · sj-lab-estate `/estate/**` 중계 | `sj-lab-openapi-web` 실행해보기 |
 | `GET /open-api/v1/estate/{propertyType}/...` (12개) | 같음 | sj-lab-estate 중계 — 매매·전월세·순위·단지(검색·상세·추세·내역·**주변 환경**) | **집계가 무거운 것은 `sggCd`·`sidoCd` 필수** |
-| `GET /open-api/v1/{편의점·버스정류장·CCTV·약국·병원·관공서}?bbox=&limit=` | `ApiProxyController` | 위와 같음 | **`bbox` 필수**(없으면 400 `MISSING_PARAMETER`) |
+| `GET /open-api/v1/{편의점·버스정류장·CCTV·약국·병원·관공서·학교·도시공원·도서관·전통시장·대형마트}?bbox=&limit=` | `ApiProxyController` | 위와 같음 (공공데이터 11종) | **`bbox` 필수**(없으면 400 `MISSING_PARAMETER`) |
 | `GET /map/admin-area/sido` | `QfieldFacilityController` | `public.g_sido` | `map-facility.js` |
 | `GET /map/admin-area/sgg?sidoCd=` | `QfieldFacilityController` | `public.g_sgg` | `map-facility.js` |
 | `GET /map/admin-area/emd?sggCd=` | `QfieldFacilityController` | `public.g_emd` | `map-facility.js` |
@@ -111,10 +116,10 @@
 | `GET /estate/{propertyType}/complexes/{aptSeq}/rent/monthly` | 같음 | `estate.apt_rent` | 단지(평형) 전월세 추세 |
 | `GET /estate/{propertyType}/complexes/{aptSeq}/trades` | 같음 | `estate.apt_trade` | 단지(평형) 매매 거래 내역 |
 | `GET /estate/{propertyType}/complexes/{aptSeq}/rent/trades` | 같음 | `estate.apt_rent` | 단지(평형) 전월세 거래 내역 |
-| `GET /estate/{propertyType}/complexes/{aptSeq}/nearby?radius=` | 같음 | `estate.apt_complex` + `map.school`·`park`·`bus_stop_info`·`convenience_store`·`pharmacy`·`hospital`·`government_office`·`cctv_info` | 단지 주변 환경 — **가장 가까운 한 곳의 이름·거리**(`ComplexDetail.js`) |
+| `GET /estate/{propertyType}/complexes/{aptSeq}/nearby?radius=` | 같음 | `estate.apt_complex` + `map.school`·`park`·`library`·`market`·`mart`·`bus_stop_info`·`convenience_store`·`pharmacy`·`hospital`·`government_office`·`cctv_info` | 단지 주변 환경 — **가장 가까운 한 곳의 이름·거리**(`ComplexDetail.js`) |
 | `GET /estate/{propertyType}/map/regions?level=sido\|sgg\|emd&sidoCd=&sggCd=&fromYm=&toYm=&stats=` | 같음 | `public.g_sido/g_sgg/g_emd` + `estate.apt_trade` | 지도 경계 색칠(`EstateMap.js`) |
 | `GET /estate/{propertyType}/map/complexes?bbox=&fromYm=&toYm=&limit=` | 같음 | `estate.apt_complex` + `estate.apt_trade`, 매매가 없는 단지는 `estate.apt_rent` | 지도 아파트 핀(`EstateMap.js`, `trade_available`) |
-| `GET /estate/{propertyType}/map/facilities?bbox=&kinds=` | 같음 | `map.convenience_store`·`bus_stop_info`·`pharmacy`·`hospital`·`government_office`·`cctv_info`·**`school`**·**`park`**·**`daycare`**·**`library`**·**`market`**(읽기만) | 지도 주변시설 레이어(`FacilityLayers.js`·`EstateMap.js`) — **교통·의료·교육·생활·녹지로 묶여 있다**(11종류) |
+| `GET /estate/{propertyType}/map/facilities?bbox=&kinds=` | 같음 | `map.convenience_store`·`bus_stop_info`·`pharmacy`·`hospital`·`government_office`·`cctv_info`·**`school`**·**`park`**·**`daycare`**·**`library`**·**`market`**·**`mart`**(읽기만) | 지도 주변시설 레이어(`FacilityLayers.js`·`EstateMap.js`) — **교통·의료·교육·생활·녹지로 묶여 있다**(12종류) |
 | `GET /fast-api-ai/similar/status` | `routes/similar/similar_complex.py`(fast-api-ai) | 없음(서버 메모리의 색인 상태) | 비슷한 단지 색인 준비 여부 · 단지 수 · 유형 8개(로그인 불필요, 2026-12-24) |
 | `GET /fast-api-ai/similar/apt/{aptSeq}?limit=` | 같음 → `service/similar_complex.py` | 하루 한 번 `estate.apt_complex`·`apt_trade`·`apt_rent` + `map.school`·`park`·`bus_stop_info`·`convenience_store`·`hospital` 을 읽어 만든 메모리 색인(읽기 전용 연결) | 단지 상세 "비슷한 단지"(`SimilarComplexes.js`) — **20km 안 한 목록**(가까울수록 · 같은 구일수록 앞, `scope` 는 같은 날 없앰) · 이유 · 단지 유형. 준비 전이면 200 + `ready:false` |
 | `GET /estate/member/status` | `MemberController`(sj-lab-estate) | 없음(표 유무 확인) | 회원 기능 켤지 판단(`App.js`) — **로그인 불필요** |
@@ -175,11 +180,11 @@
 - 실측(별도 포트 8101 격리 검증): `localhost:3000`·`sj-lab.co.kr` → 200 + `Access-Control-Allow-Origin`,
   허용 밖 오리진 → 403(기존 정책 유지), 기존 `/map/check` 라우팅도 그대로 200.
 **공개 API(`sj-lab-openapi`, 게이트웨이 `/open-api/**`)**: 지도·시설물 데이터를 외부에서 쓸 수 있게 여는 서비스다. `GET /open-api/catalog` 가 공개 API 목록(경로·파라미터·예시)을 내려주고, 활용 페이지는 그 JSON으로 화면을 그린다. `GET /open-api/v1/...` 는 카탈로그에 **정의된 경로·파라미터만** mapservice-rest 로 올려보내고 응답을 그대로 전달한다 (정의 밖은 404·400). **DB를 직접 읽지 않는다** — 같은 SQL이 두 저장소에 생기면 뷰가 바뀔 때 한쪽만 고쳐지기 때문이다.
-- 공개 범위는 `src/main/resources/catalog/api-catalog.json` 한 파일이 정한다(현재 24개, 모두 GET). 공공데이터 6종 · 시설물 목록/상세/아이콘 · 행정구역 3단계 · **부동산 실거래 12개**. **내업 쓰기·사진·첨부 중계는 열지 않는다.**
+- 공개 범위는 `src/main/resources/catalog/api-catalog.json` 한 파일이 정한다(현재 29개, 모두 GET). 공공데이터 11종(편의점·버스정류장·CCTV·약국·병원·관공서·학교·도시공원·도서관·전통시장·대형마트) · 시설물 목록/상세/아이콘 · 행정구역 3단계 · **부동산 실거래 12개**. **내업 쓰기·사진·첨부 중계는 열지 않는다.**
   - **원천이 둘이 됐다**(2026-12-08). 부동산은 `mapservice-rest` 가 아니라 `sj-lab-estate` 가 가지고 있어, 카탈로그 항목의 `upstreamService`(`map`/`estate`, 생략하면 `map`)가 어느 쪽을 부를지 정한다. 주소는 `openapi.upstream.base-url` 과 `openapi.upstream.services.<이름>` 이다. **DB 를 직접 읽지 않는 규칙은 그대로다** — 어느 쪽이든 그 서비스를 불러 중계한다.
   - **부동산에서 연 것과 열지 않은 것**: 매매 목록/월별 · 전월세 월별 · 지역 순위 · 단지(지역 목록·전국 검색·상세·평형 추세·거래 내역)를 열었다. **지역 코드·이름은 넣지 않는다** — 행정구역 묶음과 같은 값이라(강남구 읍면동 14개가 이름까지 일치) 같은 것이 두 군데 있으면 어느 쪽이 맞는지 고르는 일이 쓰는 사람 몫이 된다. 적재 현황(`/meta`)도 거래 자료가 아니라 수집이 언제 돌았는지 같은 운영 정보라 넣지 않는다(2026-12-08 사용자 지적). **회원 기능(`/estate/member/**`)은 로그인이 필요한 개인 기록이라 열지 않는다.** 지도용 경계·핀(`/estate/{type}/map/**`)도 열지 않았다 — 전국 시도 집계가 캐시에 없으면 28초라 외부에 열기에는 위험하다.
   - **집계가 무거운 API 는 지역이 필수다**: 매매 목록·매매 월별·전월세 월별은 `sggCd`, 지역 순위는 `sidoCd`. 공공데이터 6종의 `bbox` 와 같은 이유다(호출자 한 명이 서비스를 흔들 수 있다).
-- **공공데이터 6종은 `bbox` 필수(카탈로그 v1.1, 2026-09-30)** — 없이 부르면 `400 MISSING_PARAMETER`. 전국을 통째로 조립하면 응답이 수십 MB(버스정류장 85MB·병원 61MB)라 원천 호출이 `read-timeout-ms: 20000`을 넘기고, 외부에 열린 API라 호출자 한 명이 서비스를 흔들 수 있다. `limit`은 선택(기본 3000·최대 20000). 되돌리려면 `sj-lab-openapi/CLAUDE.md`의 같은 항목도 함께 볼 것.
+- **공공데이터 11종은 `bbox` 필수(카탈로그 v1.1→v1.3)** — 없이 부르면 `400 MISSING_PARAMETER`. 전국을 통째로 조립하면 응답이 수십 MB(버스정류장 85MB·병원 61MB)라 원천 호출이 `read-timeout-ms: 20000`을 넘기고, 외부에 열린 API라 호출자 한 명이 서비스를 흔들 수 있다. `limit`은 선택(기본 3000·최대 20000). 되돌리려면 `sj-lab-openapi/CLAUDE.md`의 같은 항목도 함께 볼 것.
 - **브라우저에서 부를 수 있다(2026-09-30)** — 게이트웨이가 `/open-api/**`에만 CORS 오리진을 열었다. `allowedOrigins: "*"` + `allowCredentials: false`, `GET`·`OPTIONS`만, 요청 헤더는 `Content-Type`·`X-API-Key`만. 그 밖의 경로는 종전처럼 sj-lab 도메인 3개만 허용(그 외 Origin은 403). 설정 맵에서 `'[/open-api/**]'`가 `'[/**]'`보다 **먼저** 와야 한다 — 처음 맞는 패턴이 이기므로 순서가 바뀌면 다시 403이 된다.
   - **키 API(`/open-api/keys`, `/open-api/keys/**`)는 그보다 더 앞에 따로 열어야 한다**(2026-10-01). 이 경로는 `POST`·`DELETE`와 `Authorization` 헤더를 쓰는데, 위의 공개 블록은 `GET`·`OPTIONS`에 헤더 2개만 허용하므로 `/open-api/**`에 먹히면 **예비요청이 403**이 되어 운영 화면에 "Failed to fetch"가 난다(실제 발생). 키 API 블록은 오리진을 sj-lab 도메인 + 로컬 4000·4100으로 두고 `allowCredentials: true`로 둔다.
 - **API 키·사용량(2026-09-29 구현, 2026-09-30 운영 켜짐, 2026-10-01 키 필수화)**: 운영은 차트 `sj-lab-openapi/values.yaml`의 `apiKey.enabled: true` + Secret `openapi-db-credentials`로 동작합니다(`GET /open-api/keys/status` → `ready: true`). 호출은 `api.openapi_api_usage` 에 기록되고 하루 한도(기본 1000회)를 넘으면 429. 로그인 확인은 authserver `/auth/me` 위임. 표는 **`api` 스키마**(`api.openapi_api_key`, `api.openapi_api_usage`)에 둔다 — 공개 API 관련 표는 지도 데이터(`map`)와 분리한다(2026-09-29). **표가 없거나 기능이 꺼져 있으면 키 API 만 503이고 공개 조회는 정상** — 생성 스크립트는 `sj-lab/db/api/openapi_api_key.sql`·`openapi_api_usage.sql`이며 DDL 실행은 담당자가 한다. 스키마 이름은 `OPENAPI_DB_SCHEMA`(기본 `api`)로 바꿀 수 있다.
@@ -781,14 +786,15 @@
 
 ## 저장소를 넘나드는 변경 체크리스트
 
-**새 지도 레이어 (DB → 프론트)**
+**새 지도 · 주변시설 레이어 (DB → 수집 → WFS/공개 API → 임장노트 → 관리자)** — 상세: `docs/layer-add-checklist.md`
 0. 데이터 수집(scheduler): 외부 API에서 새로 가져와야 하면 scheduler의 `add-data-scheduler` 스킬 패턴(그 저장소 `.claude/skills/`)으로 수집·적재 배치를 추가하고, cron 표에서 시간대가 겹치지 않는지 확인.
-1. DB 뷰: WFS 패턴이면 scheduler 매퍼 XML에 `CREATE OR REPLACE VIEW map.v_xxx_geojson`(`geojson` 컬럼)을 추가해 적재 직후 재생성되게 함. 뷰를 둘 수 없으면 mapservice-rest XML에서 `json_build_object`/`ST_AsGeoJSON`으로 조립. 개발 DB는 MCP로 읽기 전용 조회만 가능하므로 수동 DDL은 사용자에게 요청.
-2. 백엔드: `add-wfs-layer` 스킬 또는 `qfield-facility.xml` 패턴으로 Mapper·XML·Service·Controller 추가.
+1. DB 표·뷰: `db/map/map_<kind>.sql` 작성(`GRANT SELECT ON map.<kind> TO openapi_svc`). 개발 DB는 MCP로 읽기 전용 조회만 가능하므로 수동 DDL은 사용자에게 요청.
+2. 지도 WFS 백엔드(`mapservice-rest`): `WfsController` · `WfsService` · `WfsMapper` · `wfs-geojson.xml`에 `/<kind>-info` (`bbox` + `limit` 격자 샘플링 GeoJSON) 추가.
 3. 게이트웨이: `/map/**` 아래 경로면 변경 불필요.
-4. 프론트: `map-wfs.js`의 설정 배열에 `getApiUrl("/map/...")`로 추가하고, 인라인 HTML에서 부를 함수는 `map.js`에서 `window.*`에 등록. 레이어 패널 UI는 `docs/ui-conventions.md` 참고.
-5. **공개 API: 열 수 있는 조회 기능이면 `sj-lab-openapi`의 `catalog/api-catalog.json`에 항목 1개 추가**(활용 페이지는 자동 반영). 판단 기준·형식·확인 방법은 `docs/openapi-expose-checklist.md`. 쓰기·첨부 중계는 열지 않음.
-6. 이 문서의 API 계약 표 갱신.
+4. 임장노트(`sj-lab-estate` · `sj-lab-estate-web`): `EstateService`(`NEARBY_LABELS`, `FACILITY_KINDS`, `OPTIONAL_KIND_TABLES`), `EstateMapper.xml`, 아이콘 PNG + `FacilityLayers.js` 추가. (지도 사이트에 올릴 레이어면 `map-wfs.js`도 갱신.)
+5. **공개 API(`sj-lab-openapi`)**: 데이터가 적재된 조회 레이어면 `catalog/api-catalog.json`의 `public-data` 그룹에 항목 1개 추가(활용 페이지는 자동 반영). 판단 기준·형식·확인 방법은 `docs/openapi-expose-checklist.md`. 쓰기·첨부 중계는 열지 않음.
+6. **관리자 페이지(`sj-lab-admin`)**: `AdminService.MAP_TABLES`, `AdminMapper.xml`(`selectMapTableStats`), `DataBrowseCatalog.java`, `TourMasker.HIDE_IN_DATA`에 새 표와 마스킹 컬럼 추가(관리자 화면은 자동 반영).
+7. 동기화 검증 및 문서 갱신: `python scripts/check-layer-sync.py` 통과 확인 후 이 문서의 API 계약 표와 `history/history_v*.md` 갱신.
 
 **새 마이크로서비스 / 경로 prefix**
 - 서비스는 Eureka에 등록(`spring.application.name`), 게이트웨이 `application.yml`의 `spring.cloud.gateway.routes`에 `lb://SERVICE-ID` + `Path=/prefix/**` + `CustomFilter`·`PreserveHostHeader` 추가. `FilterConfig.java`(주석 처리된 예시)는 건드리지 않음.
