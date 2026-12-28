@@ -64,6 +64,8 @@
 | `/map/qfield/office-works/{id}/photos/**` | 현장 내부 사진 |
 | `/map/qfield/facilities/{id}/media` | QFieldCloud 계정이 필요한 첨부 중계 |
 | `/fast-api-ai/similar/status` | 운영 정보(색인 상태). 관리자 수집 현황에 있다 |
+| `/fast-api-ai/compare/status` | 운영 정보(언어 모델 상태, 2026-12-28). 관리자 수집 현황 "비교 요약 · 언어 모델" 줄에 있다 |
+| `POST /fast-api-ai/compare/summary` | 로그인한 사람의 임장 점수를 받고 CPU 를 한 번에 10초 넘게 쓴다(밖에 열면 호출자 한 명이 서버를 묶는다). 검사 스크립트는 GET 만 보므로 여기에만 적는다 |
 | `/*/internal/**` | 관리자 서버 전용. 게이트웨이가 404 로 막는다 |
 | `hello-world` · `check` · `test` 류 | 연결 확인용 |
 

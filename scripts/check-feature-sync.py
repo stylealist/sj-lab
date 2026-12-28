@@ -60,6 +60,9 @@ PUBLIC_API_EXCLUDED = {
     "/fast-api-ai/test/": "연결 확인용",
     "/fast-api-ai/test/health": "연결 확인용",
     "/fast-api-ai/similar/status": "운영 정보(색인 상태) — 관리자 수집 현황에 있음",
+    # 비교 요약(2026-12-28). 요약을 만드는 POST /fast-api-ai/compare/summary 는 로그인한 사람의 임장 점수를 받고
+    # CPU 를 10초 넘게 쓰므로 열지 않는다(이 검사는 GET 만 보지만 까닭은 docs/feature-sync-checklist.md 에 함께 적었다).
+    "/fast-api-ai/compare/status": "운영 정보(언어 모델 상태) — 관리자 수집 현황에 있음",
 }
 
 # ── 2) 관리자 화면에 두지 않기로 한 표 ────────────────────────────────────────────────

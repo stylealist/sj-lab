@@ -633,6 +633,29 @@ kubectl get apiservice v1beta1.metrics.k8s.io
 - 화면 맨 위 문구로 이유를 가른다: "권한이 없습니다" 는 2) 가 no, "API 에 묻지 못했습니다" 는 API 서버 연결 문제다.
 - 메모리 사용량만 "사용량 모름" 이면 4) 가 없거나 `False` 다. 판 · 재시작 · 한도는 그래도 보인다.
 
+## 5-8. 비교 요약 언어 모델 배포 뒤 확인 (2026-12-28)
+
+`fast-api-ai` 이미지에 작은 언어 모델(Qwen3 1.7B, 1.8GB)과 `llama-server` 가 들어가 이미지가 약 1.9GB 커졌고,
+차트 메모리가 요청 2560Mi · 한도 3Gi 로 올랐다(전에는 384Mi · 768Mi). Jenkins 가 이미지를 만들 때 모델을 내려받으므로
+그 잡은 전보다 몇 분 더 걸린다. ArgoCD 동기화 뒤 아래를 본다.
+
+```bash
+# 1) 파드가 떴는지 — Pending 이면 노드에 2560Mi 자리가 없는 것, OOMKilled 면 한도가 작은 것
+kubectl get pods -n sj-lab -l app=fast-api-ai -o wide
+kubectl get pods -n sj-lab -l app=fast-api-ai -o custom-columns="POD:.metadata.name,STATUS:.status.phase,RESTARTS:.status.containerStatuses[*].restartCount,LAST:.status.containerStatuses[*].lastState.terminated.reason"
+
+# 2) 언어 모델 서버가 떴는지 — 로그에 llama-server 준비 줄이 있고, 기동 1분 안팎 뒤 상태가 READY
+kubectl logs -n sj-lab deploy/fast-api-ai --tail=80 | grep -i -E "llm|llama"
+curl -s https://api.sj-lab.co.kr/fast-api-ai/compare/status
+
+# 3) 메모리 실제 사용량 — 3Gi 에 바짝 붙으면 values.yaml 의 requests · limits 를 함께 올린다
+kubectl top pods -n sj-lab -l app=fast-api-ai
+```
+
+- 2) 의 `llm.reason` 으로 가른다: `READY` 정상 · `STARTING` / `WARMING_UP` 뜨는 중 · `BINARY_MISSING` / `MODEL_MISSING` 이미지에 파일이 없음(Jenkins 빌드 로그의 `fetch_llm` 단계를 본다) · `START_FAILED` / `EXITED` 서버가 죽음(1) 의 로그). 어느 경우든 요약은 표 문장으로 나간다.
+- `Pending` 이면 `kubectl describe pod -n sj-lab -l app=fast-api-ai` 의 Events 에 `Insufficient memory` 가 있는지 본다.
+- 모델을 끄고 싶으면 차트 `env` 에 `LLM_ENABLED: "0"` 을 넣는다(요약은 표 문장만, 메모리 한도는 그대로 둬도 된다).
+
 ## 6. 참고 — 누가 무엇을 하는가
 
 | 작업 | 누가 |
