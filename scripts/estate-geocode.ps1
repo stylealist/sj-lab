@@ -162,7 +162,8 @@ while ($true) {
   Show-Stats $res.stats
 
   if ($res.quotaExceeded) {
-    # 한도다. **건너뛰지 않는다** — 건너뛰면 그만큼 좌표가 빈다(실거래에서 광주·전남이 그렇게 비었다).
+    # 한도다. **건너뛰지 않는다** — 건너뛰면 그만큼 좌표가 빈다.
+    # (광주·전남이 비었던 것은 이 탓이 아니라 원천이 시군구 코드를 바꾼 탓이었다, 2026-12-29)
     $quotaWaits++
     Write-Log ("  하루 한도에 걸렸습니다. {0}초 기다렸다가 같은 자리에서 다시 받습니다(대기 {1}회째)." -f $QuotaWaitSec, $quotaWaits)
     Start-Sleep -Seconds $QuotaWaitSec
