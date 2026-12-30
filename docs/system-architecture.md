@@ -141,6 +141,8 @@
 | `GET /estate/member/plans?status=&from=` · `POST /estate/member/plans/{aptSeq}` | 같음 | `member.estate_visit_plan` | 임장 계획 — 가 볼 단지·날짜. 저장 본문에 `notify_kakao` 가 있으면 임장 날 카카오톡 알림, **고칠 때는 `from_plan_id`**(날짜를 옮기면 옛 날짜 계획을 지운다)(`VisitPlans.js`) |
 | `PUT /estate/member/plans/{planId}/status` · `DELETE /estate/member/plans/{planId}` | 같음 | 같음 | 다녀옴 · 취소 · 되돌림 · 지우기 |
 | `PUT /estate/member/plans/{planId}/notify` | 같음 | `member.estate_visit_plan.notify_kakao` | 임장 날 카카오톡 알림 켜기·끄기. 갈 예정만. 다시 켜면 보낸 기록을 비운다 |
+| `POST`·`GET /estate/member/shares`, `DELETE /estate/member/shares/{shareId}` | `ShareController`(sj-lab-estate) | `member.estate_report_share` | 임장 보고서 링크 공유 만들기 · 내 링크 · 끄기(2026-12-30, `ShareLinkButton.js`·`SharedReports.js`). 열린 링크 한 사람 50개, 끈 링크는 다시 켜지 않는다 |
+| `GET /estate/share/{token}` · `GET /estate/share/{token}/files/{aptSeq}/{fileId}` | 같음 | `member.estate_report_share` + 주인의 `estate_review`·`estate_review_listing`·`estate_review_file`·`estate_note`(열 때마다 지금 값) | 링크로 받은 보고서 · 사진(`share.html` · `share.js`). **로그인 없이** 열린다. 주인 아이디는 싣지 않고, 사진은 링크에 담긴 단지 것만. 공개 API 에는 열지 않음 |
 | `GET /estate/member/route/status` | `RouteController`(sj-lab-estate) | 없음(TMAP 키 유무 · `bike_ready` · `transit_ready` · `intercity_ready`) | 동선 카드에 걷기 · 차 · 자전거 버튼을 그릴지 — **로그인 불필요** |
 | `POST /estate/member/route` (`{mode: walk\|car\|bike, stops:[{lon,lat}]}`) | 같음 | 없음 — 걷기 · 차는 **TMAP(SK open API) 중계**(구간마다 갈림길 안내 `guide`), 자전거는 **OpenStreetMap 자전거 길(OSRM)**, 10분 메모리 보관 | 임장 동선 · 단지까지 길찾기의 구간별 실제 길 · 거리 · 시간(`useRoadRoute.js`·`RouteCard.js`·`EstateMap.js`·`DirectionsDetail.js`) |
 | `GET /estate/member/route/places?q=&lon=&lat=` | 같음 | 없음 — **TMAP 장소 검색 중계** | 길찾기의 출발 · 도착 찾기(`DirectionsPicker.js`) |

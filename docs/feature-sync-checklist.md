@@ -59,6 +59,7 @@
 | `/estate/{t}/map/regions`, `/map/complexes` | 지도용 집계. 전국은 캐시에 없으면 28초 |
 | `/estate/{t}/map/facilities` | 공공데이터 11종과 같은 자료 |
 | `/estate/member/**` | 로그인이 필요한 개인 기록, 외부 키(TMAP · 카카오) 중계 |
+| `/estate/share/{token}`, `/estate/share/{token}/files/**` | 한 사람이 링크로 나눈 임장 기록과 사진(2026-12-30). 로그인 없이 열리지만 링크 값이 곧 열쇠라 목록 · 검색으로 열 수 없다. 관리자 회원 현황에 열린 링크 수 · 열람 수만 있다 |
 | `/map/qfield/facilities/{id}/office-works` | 내업 기록에 담당자 이름 · 전화가 있다 |
 | `/map/qfield/facilities/{id}/report/pdf`, `/facilities/report/pdf` | 보고서에 부서 · 담당자 이름 · 전화 · 업체 · 계약번호가 찍힌다 |
 | `/map/qfield/office-works/{id}/photos/**` | 현장 내부 사진 |

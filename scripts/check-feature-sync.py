@@ -42,6 +42,8 @@ PUBLIC_API_EXCLUDED = {
     "/estate/{}/map/complexes": "지도용 핀 · 화면 범위마다 무거운 집계",
     "/estate/{}/map/facilities": "공공데이터 11종(/v1/{편의점…})과 같은 자료",
     "/estate/member/**": "로그인이 필요한 개인 기록 · 외부 키(TMAP · 카카오) 중계",
+    "/estate/share/{}": "한 사람이 링크로 나눈 임장 기록(2026-12-30). 링크 값이 곧 열쇠라 목록으로 열 수 없다",
+    "/estate/share/{}/files/{}/{}": "같은 링크의 임장 사진(2026-12-30)",
     "/estate/internal/**": "관리자 서버 전용(게이트웨이가 404 로 막음)",
     "/map/internal/**": "관리자 서버 전용(게이트웨이가 404 로 막음)",
     "/map/hello-world": "연결 확인용",
